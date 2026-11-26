@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local screenshots (headless capture)
 /.screenshots/
+
+# local reports (작업 보고서)
+/.reports/

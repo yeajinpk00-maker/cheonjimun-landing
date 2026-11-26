@@ -1,0 +1,152 @@
+/* 디자인 토큰과 전역 기본 스타일 — 토큰은 이 파일에서만 정의한다 (docs/STYLE_GUIDE.md) */
+@import "tailwindcss";
+
+@theme {
+  /* 기본 팔레트를 지워 STYLE_GUIDE 2장의 11색 외 색 유틸리티가 생성되지 않게 한다 */
+  --color-*: initial;
+  --color-primary: #7053C7;
+  --color-primary-strong: #564395;
+  --color-primary-soft: #EFEBFA;
+  --color-ink: #282C37;
+  --color-ink-sub: #6F6F77;
+  --color-surface: #F6F5FA;
+  --color-line: #F2F3F7;
+  --color-white: #FFFFFF;
+  --color-success: #2D7368;
+  --color-success-soft: #EAF5F1;
+  --color-danger: #D14343;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 1000px;
+
+  --shadow-card: 0 4px 20px rgba(40, 44, 55, 0.06);
+}
+
+/* next/font가 <html>에 주입하는 변수를 참조하므로 inline으로 값 자체를 펼친다 */
+@theme inline {
+  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+}
+
+/*
+ * 글자 7단계 (STYLE_GUIDE 3장): 크기·줄 높이·굵기를 반응형까지 한 utility에 묶어
+ * 컴포넌트는 `text-display`처럼 이름 하나만 쓴다. @variant md/lg는 md:/lg: 클래스와 같은 경계(768/1024)다.
+ */
+@utility text-display {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 800;
+
+  @variant md {
+    font-size: 40px;
+    line-height: 52px;
+  }
+
+  @variant lg {
+    font-size: 48px;
+    line-height: 60px;
+  }
+}
+
+@utility text-title-1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 800;
+
+  @variant md {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  @variant lg {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+@utility text-title-2 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+
+  @variant md {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  @variant lg {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+@utility text-body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+
+  @variant md {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+@utility text-body {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+
+  @variant md {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+@utility text-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+@utility text-caption {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+
+  @variant lg {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-ink);
+    background-color: var(--color-white);
+    word-break: keep-all;
+  }
+
+  /* 링크·버튼·입력 모두 같은 포커스 표시 (STYLE_GUIDE 7장) */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* base 레이어의 !important는 utilities 레이어의 transition 클래스보다 우선한다 */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+    }
+  }
+}

@@ -61,8 +61,7 @@ app/
   page.tsx                    # /      서비스 랜딩 (섹션 조립만)
   event/page.tsx              # /event 챌린지 (섹션 조립만)
   api/applications/route.ts   # POST 핸들러 — HTTP 처리만, 로직은 lib로
-  globals.css                 # Tailwind + @theme 디자인 토큰 (유일한 토큰 정의 위치)
-  fonts/                      # Pretendard 폰트 파일
+  globals.css                 # Tailwind + @theme 디자인 토큰 (유일한 토큰 정의 위치), Pretendard dynamic-subset @import
 components/
   layout/                     # Header, Footer
   ui/                         # 재사용 UI: Button, Card, Pill, Container, Section, PhoneFrame ...

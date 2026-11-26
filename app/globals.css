@@ -1,5 +1,7 @@
 /* 디자인 토큰과 전역 기본 스타일 — 토큰은 이 파일에서만 정의한다 (docs/STYLE_GUIDE.md) */
 @import "tailwindcss";
+/* unicode-range로 나뉜 조각 중 화면에 쓰인 글자의 조각만 내려받는다 (STYLE_GUIDE 3장) */
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 @theme {
   /* 기본 팔레트를 지워 STYLE_GUIDE 2장의 11색 외 색 유틸리티가 생성되지 않게 한다 */
@@ -24,9 +26,9 @@
   --shadow-card: 0 4px 20px rgba(40, 44, 55, 0.06);
 }
 
-/* next/font가 <html>에 주입하는 변수를 참조하므로 inline으로 값 자체를 펼친다 */
-@theme inline {
-  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+@theme {
+  /* family 이름은 위에서 불러온 pretendard CSS의 @font-face 이름과 같아야 한다 */
+  --font-sans: "Pretendard Variable", system-ui, sans-serif;
 }
 
 /*

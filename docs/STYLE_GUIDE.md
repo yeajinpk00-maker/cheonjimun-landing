@@ -126,7 +126,7 @@
 | 텍스트 링크 | `primary`, hover 시 밑줄 |
 | 라벨 pill | `primary-soft` + `primary` 글자(`label`). 연보라 배경 위에서는 `white` + `primary` |
 | 카드 | `surface` 배경, `radius-xl`, 그림자 없음 |
-| 발자국 7칸 | 원 40(모바일)/48(데스크톱). 완료 = `primary` + `white` 숫자, 미완료 = `primary-soft` + `primary` 숫자 |
+| 발자국 7칸 | 원 36(모바일 <768)/48(768 이상), 원 사이 간격 최소 8. 완료 = `primary` + `white` 숫자, 미완료 = `primary-soft` + `primary` 숫자. 연보라 배경 위에서는 흰 카드(`shadow-card`) 안에 둔다 |
 | 문단 체류 막대 | 트랙 `primary-soft`, 채움 `primary`, 높이 10, `radius-full`, 오른쪽 % (`primary` 700). "예시" 표기 |
 | 입력창 | 높이 ≥ 48, 테두리 1px `ink-sub`, `radius-md`, 라벨은 위에(placeholder로 대체 금지) |
 | 오류 상태 | 테두리·문구 `danger`, `aria-invalid` + `aria-describedby` |

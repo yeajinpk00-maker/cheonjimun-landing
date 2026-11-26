@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 
-import { Container } from "@/components/ui/Container";
+import { ApplySection } from "@/components/event/ApplySection";
+import { CourseSection } from "@/components/event/CourseSection";
+import { EventHeroSection } from "@/components/event/EventHeroSection";
+import { NoticeSection } from "@/components/event/NoticeSection";
+import { ParticipationSection } from "@/components/event/ParticipationSection";
+import { RewardSection } from "@/components/event/RewardSection";
 
 export const metadata: Metadata = {
   title: "7일 발자국 챌린지",
@@ -9,8 +14,13 @@ export const metadata: Metadata = {
 
 export default function EventPage() {
   return (
-    <Container className="py-16 md:py-20 lg:py-24">
-      <h1 className="text-display">7일 발자국 챌린지</h1>
-    </Container>
+    <>
+      <EventHeroSection />
+      <ParticipationSection />
+      <CourseSection />
+      <RewardSection />
+      <ApplySection />
+      <NoticeSection />
+    </>
   );
 }

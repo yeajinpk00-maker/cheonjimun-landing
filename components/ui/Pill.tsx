@@ -1,10 +1,24 @@
-// 라벨 pill — primary-soft 바탕 + primary 글자 (STYLE_GUIDE 6장). 이벤트 카드 라벨·분야 목록에 쓴다
+// 라벨 pill — 흰 바탕에서는 soft, 연보라 배경 위에서는 white (STYLE_GUIDE 6장)
 import type { ReactNode } from "react";
+
+import { cn } from "@/lib/utils/cn";
+
+const PILL_VARIANT_CLASS_NAMES = {
+  soft: "bg-primary-soft text-primary",
+  white: "bg-white text-primary",
+} as const;
+
+type PillVariant = keyof typeof PILL_VARIANT_CLASS_NAMES;
 
 type PillProps = {
   children: ReactNode;
+  variant?: PillVariant;
 };
 
-export function Pill({ children }: PillProps) {
-  return <span className="inline-flex rounded-full bg-primary-soft px-3 py-1 text-label text-primary">{children}</span>;
+export function Pill({ children, variant = "soft" }: PillProps) {
+  return (
+    <span className={cn("inline-flex rounded-full px-3 py-1 text-label", PILL_VARIANT_CLASS_NAMES[variant])}>
+      {children}
+    </span>
+  );
 }

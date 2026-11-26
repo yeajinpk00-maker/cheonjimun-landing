@@ -1,0 +1,30 @@
+// 페이지 섹션 틀 — <section aria-labelledby> + Container + 상하 여백 (STYLE_GUIDE 4장)
+import type { ReactNode } from "react";
+
+import { Container } from "@/components/ui/Container";
+import { cn } from "@/lib/utils/cn";
+
+// cn()은 같은 속성의 클래스 충돌을 풀지 않으므로, 여백은 className 덮어쓰기 대신 변형으로 고른다
+const SECTION_SPACING_CLASS_NAMES = {
+  default: "py-16 md:py-20 lg:py-24",
+  // 첫 화면은 이벤트 카드 버튼까지 스크롤 없이 보이도록 여백을 줄인다
+  hero: "py-10 md:py-16",
+} as const;
+
+type SectionSpacing = keyof typeof SECTION_SPACING_CLASS_NAMES;
+
+type SectionProps = {
+  titleId: string;
+  children: ReactNode;
+  id?: string;
+  spacing?: SectionSpacing;
+  className?: string;
+};
+
+export function Section({ titleId, children, id, spacing = "default", className }: SectionProps) {
+  return (
+    <section id={id} aria-labelledby={titleId} className={cn(SECTION_SPACING_CLASS_NAMES[spacing], className)}>
+      <Container>{children}</Container>
+    </section>
+  );
+}

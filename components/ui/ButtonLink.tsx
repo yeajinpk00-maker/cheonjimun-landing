@@ -27,7 +27,7 @@ export function ButtonLink({ href, children, variant = "primary", className }: B
     <Link
       href={href}
       className={cn(
-        "inline-flex h-12 items-center justify-center rounded-lg px-6 text-body-lg font-bold transition duration-150 ease-out md:h-13",
+        "inline-flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-body-lg font-bold transition duration-150 ease-out md:h-13",
         BUTTON_VARIANT_CLASS_NAMES[variant],
         className,
       )}

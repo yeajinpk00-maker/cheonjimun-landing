@@ -1,9 +1,17 @@
-import { Container } from "@/components/ui/Container";
+import { HabitSection } from "@/components/home/HabitSection";
+import { HeroSection } from "@/components/home/HeroSection";
+import { PassageSection } from "@/components/home/PassageSection";
+import { ReadingFlowSection } from "@/components/home/ReadingFlowSection";
+import { StudyModeSection } from "@/components/home/StudyModeSection";
 
 export default function HomePage() {
   return (
-    <Container className="py-16 md:py-20 lg:py-24">
-      <h1 className="text-display">눈을 맞추면, 읽는 흐름이 보여요</h1>
-    </Container>
+    <>
+      <HeroSection />
+      <ReadingFlowSection />
+      <StudyModeSection />
+      <PassageSection />
+      <HabitSection />
+    </>
   );
 }

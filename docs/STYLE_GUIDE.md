@@ -119,7 +119,7 @@
 | 컴포넌트 | 규칙 |
 |---|---|
 | 주 버튼 | `primary` + `white` 글자 700, 높이 48(모바일)/52(데스크톱), `radius-lg`. hover `primary-strong` |
-| 보조 버튼 | `primary-soft` + `primary` 글자 |
+| 보조 버튼 | `primary-soft` + `primary` 글자. hover = 안쪽 2px `primary` 테두리(ring, 레이아웃 변화 없음) + 글자 `primary-strong` |
 | 텍스트 링크 | `primary`, hover 시 밑줄 |
 | 라벨 pill | `primary-soft` + `primary` 글자(`label`). 연보라 배경 위에서는 `white` + `primary` |
 | 카드 | `surface` 배경, `radius-xl`, 그림자 없음 |

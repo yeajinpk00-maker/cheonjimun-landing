@@ -1,5 +1,5 @@
-# CI — main push와 모든 PR에서 lint → typecheck → test → build를 검사한다.
-# 9단계 배포 job은 `needs: ci`로 이 job이 통과한 뒤에만 실행되게 붙인다.
+# CI·배포 — main push와 모든 PR에서 lint → typecheck → test → build를 검사하고,
+# 검사를 통과한 main push만 Vercel production에 배포한다 (Vercel Git 자동 배포는 vercel.json에서 끔).
 name: CI
 
 on:
@@ -7,10 +7,11 @@ on:
     branches: [main]
   pull_request:
 
-# 같은 브랜치(PR)에 새 커밋이 오면 이전 실행은 결과가 의미 없으므로 취소한다
+# PR은 새 커밋이 오면 이전 실행이 의미 없으므로 취소한다.
+# main은 배포가 중간에 끊기지 않도록 취소하지 않고 줄 세운다 (대기열에는 가장 최근 실행만 남는다)
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # 최소 권한: 코드를 읽기만 한다
 permissions:
@@ -22,7 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     # 로컬에서 캐시 없이 npm ci부터 build까지 102초. 러너가 2배 느려도 4분 안쪽이라,
     # 멈춘 실행이 기본 6시간 동안 러너를 붙잡지 않도록 그보다 넉넉한 상한만 둔다
-
     timeout-minutes: 10
     env:
       # CI에서는 Next.js 익명 사용 통계를 보내지 않는다 (빌드 결과에는 영향 없음)
@@ -55,3 +55,86 @@ jobs:
 
       - name: 빌드
         run: npm run build
+
+  deploy:
+    name: 배포 (Vercel production)
+    # 검사를 통과한 main push만 배포한다. PR에서는 이 job을 건너뛴다
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # 배포 인증은 GitHub 토큰이 아니라 VERCEL_TOKEN으로 하므로 코드 읽기 권한만 둔다
+    permissions:
+      contents: read
+    # production 배포는 한 번에 하나만, 진행 중인 배포는 취소하지 않는다
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: ${{ steps.production-url.outputs.url }}
+    env:
+      # 시크릿은 env로만 넘기고 run 안에서는 셸 변수로 쓴다 (GitHub이 로그에서 *** 로 가린다)
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # Vercel CLI는 프로젝트 의존성에 넣지 않고 이 버전으로만 실행한다 (배포 2주 지난 최신, 2026-11-14)
+      VERCEL_CLI_VERSION: 65.16.0
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Node 설정 (.nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # vercel build가 실행하는 next build의 의존성을 lock 그대로 맞춘다
+      - name: 의존성 설치 (lock 그대로)
+        run: npm ci
+
+      - name: Vercel 환경 정보 받기
+        run: npx --yes "vercel@$VERCEL_CLI_VERSION" pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      # Vercel 출력 형식(.vercel/output)으로 여기서 빌드해, 배포 때 Vercel이 다시 빌드하지 않게 한다 (--prebuilt)
+      - name: 빌드 (Vercel 출력 형식)
+        run: npx --yes "vercel@$VERCEL_CLI_VERSION" build --prod --token="$VERCEL_TOKEN"
+
+      - name: 배포 (prebuilt)
+        run: npx --yes "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # 배포별 URL은 Deployment Protection(Standard)에서 로그인이 필요할 수 있어, 공개 production 도메인을 찾는다.
+      # 프로젝트의 production 별칭 중 가장 짧은 것(<프로젝트>.vercel.app 형태)을 고른다
+      - name: 공개 production 도메인 확인
+        id: production-url
+        run: |
+          team_query=""
+          if [[ "$VERCEL_ORG_ID" == team_* ]]; then
+            team_query="?teamId=$VERCEL_ORG_ID"
+          fi
+          domain="$(curl --silent --show-error --fail \
+            --header "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$team_query" \
+            | node scripts/pick-production-domain.mjs)"
+          if [[ -z "$domain" ]]; then
+            echo "production 도메인을 찾지 못했습니다" >&2
+            exit 1
+          fi
+          echo "url=https://$domain" >> "$GITHUB_OUTPUT"
+
+      - name: 스모크 테스트 (공개 URL)
+        run: bash scripts/smoke-test.sh "${{ steps.production-url.outputs.url }}"
+
+      - name: 배포 요약
+        run: |
+          {
+            echo "### 배포 완료"
+            echo ""
+            echo "- 공개 URL: ${{ steps.production-url.outputs.url }}"
+            echo "- 커밋: \`${GITHUB_SHA::7}\`"
+            echo "- 스모크 테스트: 통과"
+          } >> "$GITHUB_STEP_SUMMARY"

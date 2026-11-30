@@ -72,7 +72,11 @@ jobs:
       cancel-in-progress: false
     environment:
       name: production
-      url: ${{ steps.production-url.outputs.url }}
+      url: ${{ vars.PRODUCTION_URL }}
+    # 명시적 shell: bash는 -eo pipefail로 실행되어, 파이프 중간 명령의 실패도 step 실패가 된다
+    defaults:
+      run:
+        shell: bash
     env:
       # 시크릿은 env로만 넘기고 run 안에서는 셸 변수로 쓴다 (GitHub이 로그에서 *** 로 가린다)
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -81,7 +85,13 @@ jobs:
       # Vercel CLI는 프로젝트 의존성에 넣지 않고 이 버전으로만 실행한다 (배포 2주 지난 최신, 2026-11-14)
       VERCEL_CLI_VERSION: 65.16.0
       NEXT_TELEMETRY_DISABLED: 1
+      # 공개 production 도메인 (저장소 Variables에 등록한 고정값, 비밀 아님)
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
     steps:
+      # 배포 후 확인할 주소가 없으면 배포 전에 멈춘다
+      - name: 공개 URL 변수 확인
+        run: '[[ -n "$PRODUCTION_URL" ]] || { echo "::error::저장소 변수 PRODUCTION_URL이 비어 있습니다 (Settings → Secrets and variables → Actions → Variables)"; exit 1; }'
+
       - name: 코드 받기
         uses: actions/checkout@v7
         with:
@@ -107,34 +117,16 @@ jobs:
       - name: 배포 (prebuilt)
         run: npx --yes "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
-      # 배포별 URL은 Deployment Protection(Standard)에서 로그인이 필요할 수 있어, 공개 production 도메인을 찾는다.
-      # 프로젝트의 production 별칭 중 가장 짧은 것(<프로젝트>.vercel.app 형태)을 고른다
-      - name: 공개 production 도메인 확인
-        id: production-url
-        run: |
-          team_query=""
-          if [[ "$VERCEL_ORG_ID" == team_* ]]; then
-            team_query="?teamId=$VERCEL_ORG_ID"
-          fi
-          domain="$(curl --silent --show-error --fail \
-            --header "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$team_query" \
-            | node scripts/pick-production-domain.mjs)"
-          if [[ -z "$domain" ]]; then
-            echo "production 도메인을 찾지 못했습니다" >&2
-            exit 1
-          fi
-          echo "url=https://$domain" >> "$GITHUB_OUTPUT"
-
+      # 배포별 URL은 Deployment Protection(Standard)에서 로그인이 필요할 수 있어 공개 production 도메인으로 확인한다
       - name: 스모크 테스트 (공개 URL)
-        run: bash scripts/smoke-test.sh "${{ steps.production-url.outputs.url }}"
+        run: bash scripts/smoke-test.sh "$PRODUCTION_URL"
 
       - name: 배포 요약
         run: |
           {
             echo "### 배포 완료"
             echo ""
-            echo "- 공개 URL: ${{ steps.production-url.outputs.url }}"
+            echo "- 공개 URL: $PRODUCTION_URL"
             echo "- 커밋: \`${GITHUB_SHA::7}\`"
             echo "- 스모크 테스트: 통과"
           } >> "$GITHUB_STEP_SUMMARY"

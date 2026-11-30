@@ -10,11 +10,17 @@ export const GRADES = [
   { value: "H3", label: "고3" },
 ] as const;
 
+/** 학년 API 허용값 (M1~H3) */
+export type GradeValue = (typeof GRADES)[number]["value"];
+
 /** 챌린지 코스 목록. value는 API 허용값(SPEC 6·7장), label·description은 화면 문구 */
 export const COURSES = [
   { value: "socratic_ai", label: "소크라테스 AI 코스", description: "AI와 지문을 같이 읽고 문제를 풀어요." },
   { value: "past_exam", label: "기출 문제 코스", description: "지문을 읽고 바로 문제를 풀어요." },
 ] as const;
+
+/** 코스 API 허용값 */
+export type CourseValue = (typeof COURSES)[number]["value"];
 
 /** 닉네임 길이 범위 (앞뒤 공백 제거 후) */
 export const NICKNAME_MIN_LENGTH = 2;

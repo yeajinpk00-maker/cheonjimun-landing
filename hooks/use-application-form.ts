@@ -1,16 +1,13 @@
 // 신청 폼 상태와 제출 — 입력값·필드 오류·전송 상태·서버 메시지를 관리한다. DOM(포커스)은 화면 컴포넌트가 맡는다
 import { useRef, useState } from "react";
 
-import type { COURSES, GRADES } from "@/lib/application/constants";
+import type { CourseValue, GradeValue } from "@/lib/application/constants";
 import { submitApplication } from "@/lib/application/submit-application";
 import {
   validateApplication,
   type ApplicationField,
   type ApplicationFieldErrors,
 } from "@/lib/application/validate-application";
-
-type GradeValue = (typeof GRADES)[number]["value"];
-type CourseValue = (typeof COURSES)[number]["value"];
 
 /** 화면의 입력값. 선택하지 않은 학년·코스는 빈 문자열로 둔다 */
 export type ApplicationFormValues = {

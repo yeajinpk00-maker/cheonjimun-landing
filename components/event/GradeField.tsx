@@ -1,9 +1,7 @@
 // 학년 선택 — 첫 선택지(빈 값)는 "학년을 선택해 주세요", 나머지는 GRADES 상수 (SPEC 6장)
 import { FormField, getInputClassName } from "@/components/ui/FormField";
 import { APPLICATION_FORM } from "@/content/event";
-import { GRADES } from "@/lib/application/constants";
-
-type GradeValue = (typeof GRADES)[number]["value"];
+import { GRADES, type GradeValue } from "@/lib/application/constants";
 
 type GradeFieldProps = {
   id: string;

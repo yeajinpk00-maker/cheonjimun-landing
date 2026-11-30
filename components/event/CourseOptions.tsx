@@ -3,10 +3,8 @@
 import { FieldErrorMessage } from "@/components/ui/FieldErrorMessage";
 import { getDescribedBy } from "@/components/ui/form-field-ids";
 import { APPLICATION_FORM } from "@/content/event";
-import { COURSES } from "@/lib/application/constants";
+import { COURSES, type CourseValue } from "@/lib/application/constants";
 import { cn } from "@/lib/utils/cn";
-
-type CourseValue = (typeof COURSES)[number]["value"];
 
 type CourseOptionsProps = {
   groupId: string;

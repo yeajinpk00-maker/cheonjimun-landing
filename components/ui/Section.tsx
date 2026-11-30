@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils/cn";
 
 // cn()은 같은 속성의 클래스 충돌을 풀지 않으므로, 여백은 className 덮어쓰기 대신 변형으로 고른다
 const SECTION_SPACING_CLASS_NAMES = {
-  default: "py-16 md:py-20 lg:py-24",
+  // 모바일은 짧은 섹션 사이가 화면 절반 가까이 비어 보여 64가 아닌 48로 둔다
+  default: "py-12 md:py-20 lg:py-24",
   // 첫 화면은 이벤트 카드 버튼까지 스크롤 없이 보이도록 여백을 줄인다
   hero: "py-10 md:py-16",
 } as const;

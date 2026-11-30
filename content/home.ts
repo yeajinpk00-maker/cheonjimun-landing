@@ -1,5 +1,6 @@
 // `/` 서비스 랜딩 문구·목록·이미지 정보 (SPEC 5-1, 이미지 alt는 STYLE_GUIDE 8장)
 import type { NavigationItem } from "@/content/site";
+import { GRADES } from "@/lib/application/constants";
 
 export type ImageAsset = {
   src: string;
@@ -113,8 +114,42 @@ export const PASSAGE = {
   label: "지문",
   title: "중1부터 고3까지, 분야별 지문",
   description: "학년과 분야, 글자 수와 문항 수를 보고 나에게 맞는 글을 골라요.",
-  fields: ["사회 · 경제", "예술 · 미술", "기술"],
-  fieldsSuffix: "등 다양한 분야",
+};
+
+export type PassageFilterGroup = {
+  id: string;
+  label: string;
+  options: readonly string[];
+  selectedOption: string;
+};
+
+const ALL_OPTION = "전체";
+
+/** 앱 "내게 맞는 글 찾기" 필터 — 누를 수 없는 표시용 예시라 각 그룹은 "전체"만 선택된 상태로 그린다 */
+export const PASSAGE_FILTER = {
+  title: "내게 맞는 글 찾기",
+  // 선택 상태를 색만이 아니라 스크린리더에도 전달하는 숨김 글자
+  selectedLabel: "선택됨",
+  groups: [
+    {
+      id: "field",
+      label: "분야",
+      options: [ALL_OPTION, "인문", "사회", "과학", "기술", "예술", "융합"],
+      selectedOption: ALL_OPTION,
+    },
+    {
+      id: "grade",
+      label: "학년",
+      options: [ALL_OPTION, ...GRADES.map((grade) => grade.label)],
+      selectedOption: ALL_OPTION,
+    },
+    {
+      id: "source",
+      label: "출처",
+      options: [ALL_OPTION, "학평", "평가원", "생성"],
+      selectedOption: ALL_OPTION,
+    },
+  ] satisfies PassageFilterGroup[],
 };
 
 export const HABIT = {

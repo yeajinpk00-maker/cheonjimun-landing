@@ -22,7 +22,7 @@
 
 1. **계획 먼저**: 작업 전 `목표 / 바꿀 파일 / 이유 / 확인 방법`을 제시하고 승인 후 구현한다.
 2. **범위 지키기**: 요청받은 단계 밖의 파일·기능은 수정하지 않는다. 필요하면 보고만 한다.
-3. **패키지 추가는 사전 승인**: 승인된 패키지 — `zod`, `vitest`(+ Next.js 공식 Vitest 가이드가 요구하는 개발 의존성). 그 외는 묻는다.
+3. **패키지 추가는 사전 승인**: 승인된 패키지 — `zod`, `vitest`, 폼 테스트용 `jsdom`·`@testing-library/react`·`@testing-library/dom`·`@testing-library/user-event`(+ JSX 변환에 꼭 필요하면 `@vitejs/plugin-react`). 그 외는 묻는다.
 4. **검증 후 보고**: 변경 뒤 아래 명령을 실행하고 결과를 그대로 보고한다.
 5. **Next.js 16 기준**: API·설정이 불확실하면 기억에 의존하지 말고 `node_modules/next/dist/docs/` 또는 공식 문서로 확인한다.
 6. **커밋은 반자동**: 작업 후 lint·typecheck·test·build가 모두 통과하면 완료 보고에 **커밋 메시지 초안**을 붙인다. 사용자가 화면을 확인하고 "커밋해"라고 하면 그때 커밋한다. 검증이 하나라도 실패하면 커밋을 제안하지 않는다.
@@ -84,6 +84,8 @@ types/
 tests/
   api/applications.test.ts    # SPEC 8장 API 테스트
   lib/schema.test.ts          # 스키마 단위 테스트
+  lib/submit-application.test.ts  # 응답 해석 테스트
+  components/application-form.test.tsx  # 폼 동작 테스트 (jsdom)
 public/images/                # 앱 캡처 (WebP)
 docs/                         # SPEC.md, STYLE_GUIDE.md
 ```
@@ -142,7 +144,7 @@ docs/                         # SPEC.md, STYLE_GUIDE.md
 ## 7. API 규칙 (`POST /api/applications`)
 
 - 요청·응답·상태 코드·에러 코드는 **SPEC 7장 그대로**. 바꾸려면 먼저 보고.
-- 처리 순서: Content-Type 확인(415) → JSON 파싱(400 `INVALID_JSON`) → 객체 여부(400 `INVALID_BODY`) → zod 검증(400 `VALIDATION_ERROR` + 필드별 메시지) → 200.
+- 처리 순서: Content-Type 확인(415) → 본문 크기(413 `PAYLOAD_TOO_LARGE`) → JSON 파싱(400 `INVALID_JSON`) → 객체 여부(400 `INVALID_BODY`) → zod 검증(400 `VALIDATION_ERROR` + 필드별 메시지) → 200.
 - 예상 못 한 오류는 `try/catch`로 잡아 500 `INTERNAL_ERROR`, 내부 정보(스택 등) 노출 금지.
 - 응답은 항상 `lib/api/response.ts` 헬퍼로 만들어 형식을 통일한다.
 - **이메일은 응답·로그 어디에도 남기지 않는다.** 데이터는 저장하지 않는다.

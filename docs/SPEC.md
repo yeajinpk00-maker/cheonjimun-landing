@@ -177,6 +177,7 @@
 | 본문이 객체가 아님(배열, null 등) | 400 | `INVALID_BODY` | 없음 |
 | 필수값 누락·형식 오류·허용값 아님·동의 안 함 | 400 | `VALIDATION_ERROR` | 필드별 메시지 |
 | Content-Type이 JSON 아님 | 415 | `UNSUPPORTED_MEDIA_TYPE` | 없음 |
+| 본문이 10KB(10,240바이트) 초과 | 413 | `PAYLOAD_TOO_LARGE` | 없음 |
 | 예상치 못한 서버 오류 | 500 | `INTERNAL_ERROR` | 없음(내부 정보 노출 금지) |
 
 **에러 메시지 (사용자에게 그대로 보여주는 한국어)**
@@ -195,11 +196,16 @@
 | `INVALID_JSON` | 공통 | 요청 형식이 올바르지 않습니다. |
 | `INVALID_BODY` | 공통 | 요청 형식이 올바르지 않습니다. |
 | `UNSUPPORTED_MEDIA_TYPE` | 공통 | 요청 형식이 올바르지 않습니다. |
+| `PAYLOAD_TOO_LARGE` | 공통 | 요청 형식이 올바르지 않습니다. |
 | `INTERNAL_ERROR` | 공통 | 잠시 후 다시 시도해 주세요. |
 
 - 필드마다 메시지는 1개(첫 번째 위반)만 응답한다.
 - `Content-Type`은 `application/json`이면 허용(`; charset=utf-8` 같은 매개변수 포함 허용).
+- 처리 순서: Content-Type(415) → 크기(413) → JSON 파싱(400) → 객체 여부(400) → 검증(400) → 200. 크기는 `Content-Length`로 먼저 거르고, 실제로 읽은 본문 바이트 수로 다시 확인한다(헤더 없이 오는 요청 대비).
+- 모든 API 응답에 `Cache-Control: no-store` (신청 결과가 캐시되지 않게).
 - POST 외 메서드는 Next.js가 405로 응답(핸들러 미정의)
+
+**보안 헤더 (모든 페이지·API, `next.config.ts`)**: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`. CSP는 Next.js 인라인 스크립트와 충돌 위험이 있어 이번 범위에서 제외(README에 명시).
 - 정의되지 않은 필드는 무시
 - 서버 로그·응답에 이메일 원문을 남기지 않음
 
@@ -218,6 +224,16 @@
 7. 배열/null 본문 → 400, `INVALID_BODY`
 8. Content-Type 누락·불일치 → 415
 9. 닉네임 공백만 / 길이 초과 → 400
+10. 본문 10KB 초과(Content-Length 있음 / 없음) → 413
+11. 성공·실패 응답 모두 `Cache-Control: no-store`
+
+**폼 동작 테스트 (jsdom + React Testing Library)**
+- 빈 채로 제출하면 필드 오류 5개가 보이고 API를 호출하지 않는다
+- 오류 난 필드를 고치면 그 필드 오류만 사라진다
+- 전송 중 두 번 제출해도 API는 1번만 호출된다
+- 서버가 필드 오류를 돌려주면 해당 필드에 표시된다
+- 네트워크 오류면 안내가 보이고 입력값이 유지된다
+- 성공하면 성공 안내가 보이고, "다시 신청하기"로 빈 폼이 된다
 
 ---
 

@@ -1,0 +1,57 @@
+# CI — main push와 모든 PR에서 lint → typecheck → test → build를 검사한다.
+# 9단계 배포 job은 `needs: ci`로 이 job이 통과한 뒤에만 실행되게 붙인다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 같은 브랜치(PR)에 새 커밋이 오면 이전 실행은 결과가 의미 없으므로 취소한다
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# 최소 권한: 코드를 읽기만 한다
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: 검사 (lint·typecheck·test·build)
+    runs-on: ubuntu-latest
+    # 로컬에서 캐시 없이 npm ci부터 build까지 102초. 러너가 2배 느려도 4분 안쪽이라,
+    # 멈춘 실행이 기본 6시간 동안 러너를 붙잡지 않도록 그보다 넉넉한 상한만 둔다
+
+    timeout-minutes: 10
+    env:
+      # CI에서는 Next.js 익명 사용 통계를 보내지 않는다 (빌드 결과에는 영향 없음)
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+        with:
+          # 이 job은 push하지 않으므로 git 토큰을 작업 공간에 남기지 않는다
+          persist-credentials: false
+
+      - name: Node 설정 (.nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # package.json에 packageManager 필드가 없어 자동 캐시가 꺼지므로 명시한다
+          cache: npm
+
+      - name: 의존성 설치 (lock 그대로)
+        run: npm ci
+
+      - name: 린트
+        run: npm run lint
+
+      - name: 타입 검사
+        run: npm run typecheck
+
+      - name: 테스트
+        run: npm test
+
+      - name: 빌드
+        run: npm run build

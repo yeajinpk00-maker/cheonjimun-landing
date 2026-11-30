@@ -1,4 +1,5 @@
-// Vitest 설정 — API·lib 테스트만 있어 node 환경으로 충분하다 (jsdom·React 플러그인 불필요)
+// Vitest 설정 — 기본은 node 환경. 폼 테스트 파일만 상단 주석(@vitest-environment jsdom)으로 jsdom을 쓴다
+// TSX는 Vite 내장 변환이 tsconfig의 "jsx": "react-jsx"를 따르므로 React 플러그인이 필요 없다
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -8,6 +9,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["tests/**/*.test.ts"],
+    include: ["tests/**/*.test.{ts,tsx}"],
   },
 });

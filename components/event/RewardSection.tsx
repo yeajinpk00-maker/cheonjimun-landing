@@ -1,28 +1,33 @@
-// `/event` 보상과 놓친 날 — 보상 카드에는 예시임을 알리는 pill을 항상 붙인다. 768부터 2열
-import { Card } from "@/components/ui/Card";
+// `/event` 보상 — 위: "예시" pill + 선물 칸이 표시된 7일 발자국, 아래: 보상 단계 목록(데스크톱 3열)
+import { FootprintTrack } from "@/components/event/FootprintTrack";
+import { RewardMilestoneItem } from "@/components/event/RewardMilestoneItem";
 import { Pill } from "@/components/ui/Pill";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TitledCard } from "@/components/ui/TitledCard";
-import { REWARD } from "@/content/event";
+import { REWARD, REWARD_MILESTONES } from "@/content/event";
 
 const REWARD_TITLE_ID = "reward-title";
+const REWARD_DAYS = REWARD_MILESTONES.map((milestone) => milestone.day);
 
 export function RewardSection() {
   return (
     <Section titleId={REWARD_TITLE_ID}>
       <SectionHeading label={REWARD.label} title={REWARD.title} titleId={REWARD_TITLE_ID} />
-      <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-5">
-        <li>
-          <Card className="flex h-full flex-col items-start gap-2">
-            <Pill>{REWARD.reward.exampleLabel}</Pill>
-            <h3 className="text-title-2 text-ink">{REWARD.reward.title}</h3>
-          </Card>
-        </li>
-        <li>
-          <TitledCard title={REWARD.missedDay.title} description={REWARD.missedDay.description} />
-        </li>
-      </ul>
+      <div className="mt-8 flex flex-col gap-8 md:mt-10">
+        <div className="flex flex-col items-start gap-4">
+          <Pill>{REWARD.exampleLabel}</Pill>
+          <div className="w-full">
+            <FootprintTrack rewardDays={REWARD_DAYS} />
+          </div>
+        </div>
+        <ul className="grid gap-3 lg:grid-cols-3 lg:gap-5">
+          {REWARD_MILESTONES.map((milestone) => (
+            <li key={milestone.id}>
+              <RewardMilestoneItem milestone={milestone} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

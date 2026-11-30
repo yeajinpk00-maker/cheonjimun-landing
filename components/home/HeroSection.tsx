@@ -1,4 +1,4 @@
-// `/` 첫 화면 — 서비스 정체(라벨·H1·설명) + 이벤트 카드 | 휴대폰 틀. 모바일은 텍스트 → 카드 → 휴대폰 순 1열
+// `/` 첫 화면 — 서비스 정체(라벨·H1·설명) + 이벤트 카드 | 휴대폰 틀. 1024 미만은 텍스트 → 카드 1열이고 휴대폰 틀은 숨긴다
 import { Fragment } from "react";
 
 import { HeroEventCard } from "@/components/home/HeroEventCard";
@@ -34,7 +34,9 @@ export function HeroSection() {
           </div>
           <HeroEventCard />
         </div>
-        <PhoneFrame {...HERO.image} isAboveFold className="mx-auto" />
+        {/* 1열에서는 이벤트 카드 바로 뒤에 와서 이벤트 화면처럼 보이므로 숨긴다(시선추적 화면은 읽는 흐름 ②에 있음).
+            preload는 <head>에서 폭과 상관없이 내려받으므로 쓰지 않고, 기본 lazy로 숨겨진 폭에서는 요청하지 않게 한다 */}
+        <PhoneFrame {...HERO.image} className="mx-auto hidden lg:block" />
       </div>
     </Section>
   );

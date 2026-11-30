@@ -1,4 +1,5 @@
 // `/event` 7일 발자국 챌린지 문구·목록 (SPEC 4장·5-2·6장). 코스·학년 선택지는 lib/application/constants.ts
+import type { ImageAsset } from "@/content/home";
 import { DEMO_NOTICE, type NavigationItem } from "@/content/site";
 import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/lib/application/constants";
 
@@ -14,6 +15,18 @@ export type SummaryItem = {
   value: string;
 };
 
+// 아이콘 모양은 컴포넌트(reward-icons)가 그리고, 문구 쪽은 어떤 아이콘인지 이름만 고른다
+export type RewardIconName = "seed" | "flame" | "frame";
+
+export type RewardMilestone = {
+  id: string;
+  // 발자국 트랙에서 선물을 표시할 칸
+  day: number;
+  title: string;
+  rewards: readonly string[];
+  icon: RewardIconName;
+};
+
 // 첫 화면 "지금 신청하기" 링크와 신청 섹션 id가 같은 값을 쓰도록 상수로 둔다
 export const APPLY_SECTION_ID = "apply";
 
@@ -26,12 +39,16 @@ export const EVENT_HERO = {
     { term: "기간", value: "신청 후 7일" },
   ] satisfies SummaryItem[],
   cta: { href: `#${APPLY_SECTION_ID}`, label: "지금 신청하기" } satisfies NavigationItem,
+  // 직접 만든 챌린지 시안 (STYLE_GUIDE 8장)
+  image: {
+    src: "/images/event-challenge-home.webp",
+    alt: "천지문 앱 홈에 나의 7일 발자국이 1일차부터 7일차까지 표시된 챌린지 예시 화면",
+    width: 720,
+    height: 1242,
+  } satisfies ImageAsset,
 };
 
 export const FOOTPRINT_DAY_COUNT = 7;
-
-// 발자국 원 7개는 장식이라 하나의 이름으로만 읽히게 한다
-export const FOOTPRINT_TRACK_LABEL = "7일 발자국 7칸";
 
 export const PARTICIPATION = {
   label: "참여 방법",
@@ -53,9 +70,20 @@ export const REWARD = {
   label: "보상",
   title: "완주하면 받아요",
   // 보상은 확정된 내용이 아니라 예시이므로 화면에 반드시 "예시"를 함께 표시한다 (SPEC 4장)
-  reward: { title: "씨앗과 챌린지 한정 프로필 테두리", exampleLabel: "예시" },
-  missedDay: { title: "하루를 놓쳤나요?", description: "불꽃 복원권으로 놓친 하루를 이어갈 수 있어요." },
+  exampleLabel: "예시",
 };
+
+/** 보상 단계 (SPEC 4장, 예시). 앱 "학습 챌린지" 목록처럼 아이콘 + 제목 + 보상 칩으로 보여준다 */
+export const REWARD_MILESTONES: readonly RewardMilestone[] = [
+  { id: "day-3", day: 3, title: "3일째", rewards: ["씨앗 10개"], icon: "seed" },
+  { id: "day-5", day: 5, title: "5일째", rewards: ["불꽃 복원권 2장"], icon: "flame" },
+  { id: "day-7", day: 7, title: "7일 완주", rewards: ["씨앗 15개", "챌린지 한정 프로필 테두리"], icon: "frame" },
+];
+
+const REWARD_DAYS = REWARD_MILESTONES.map((milestone) => milestone.day);
+
+// 발자국 원 7개는 장식이라 하나의 이름으로만 읽히게 하고, 선물 표시가 있는 칸도 이름에 함께 적는다
+export const FOOTPRINT_TRACK_LABEL = `${FOOTPRINT_DAY_COUNT}일 발자국 ${FOOTPRINT_DAY_COUNT}칸, ${REWARD_DAYS.join("·")}일차에 보상`;
 
 export const APPLY = {
   label: "신청",
@@ -79,5 +107,7 @@ export const APPLICATION_FORM = {
 
 export const NOTICE = {
   title: "유의사항",
+  // 놓친 날 안내는 보상이 아니라 챌린지 규칙이라 유의사항에 둔다 (SPEC 4장)
+  missedDay: { title: "하루를 놓쳤나요?", description: "불꽃 복원권으로 놓친 하루를 이어갈 수 있어요." },
   items: [DEMO_NOTICE, "보상 내용은 예시입니다.", UNDER_14_NOTICE],
 };

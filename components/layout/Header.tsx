@@ -1,10 +1,10 @@
-// 모든 페이지 상단 — 로고, 메뉴(768px 이상), 챌린지 CTA. 현재 메뉴 표시만 NavigationLink(클라이언트)가 맡는다
+// 모든 페이지 상단 — 로고, 메뉴(768px 이상), 챌린지 CTA. 현재 경로에 따라 달라지는 메뉴 표시·CTA 주소만 클라이언트 컴포넌트가 맡는다
 import Link from "next/link";
 
+import { HeaderCtaLink } from "@/components/layout/HeaderCtaLink";
 import { NavigationLink } from "@/components/layout/NavigationLink";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { HEADER_CTA, NAVIGATION_ITEMS, SITE_NAME } from "@/content/site";
+import { NAVIGATION_ITEMS, SITE_NAME } from "@/content/site";
 
 export function Header() {
   return (
@@ -24,7 +24,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <ButtonLink href={HEADER_CTA.href}>{HEADER_CTA.label}</ButtonLink>
+          <HeaderCtaLink />
         </div>
       </Container>
     </header>

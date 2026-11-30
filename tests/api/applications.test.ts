@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/api/applications/route";
+import { MAX_REQUEST_BODY_BYTES } from "@/lib/api/request-body";
 import * as validateApplicationModule from "@/lib/application/validate-application";
 
 const API_URL = "http://localhost/api/applications";
@@ -186,6 +187,74 @@ describe("POST /api/applications 요청 형식 오류", () => {
 
     expect(response.status).toBe(415);
     expect(json.error.code).toBe("UNSUPPORTED_MEDIA_TYPE");
+  });
+});
+
+describe("POST /api/applications 본문 크기 제한", () => {
+  const encoder = new TextEncoder();
+
+  it("Content-Length가 10KB를 넘으면 본문을 읽기 전에 413 PAYLOAD_TOO_LARGE를 반환한다", async () => {
+    // 실제 본문은 작아도 헤더가 한도를 넘으면 읽지 않고 거른다
+    const request = new Request(API_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": String(MAX_REQUEST_BODY_BYTES + 1) },
+      body: JSON.stringify(VALID_BODY),
+    });
+
+    const response = await POST(request);
+    const json = await response.json();
+
+    expect(response.status).toBe(413);
+    expect(json).toEqual({ ok: false, error: { code: "PAYLOAD_TOO_LARGE", message: "요청 형식이 올바르지 않습니다." } });
+  });
+
+  it("Content-Length 없이 본문이 10KB를 넘으면 413 PAYLOAD_TOO_LARGE를 반환한다", async () => {
+    const oversizedBody = JSON.stringify({ ...VALID_BODY, padding: "a".repeat(MAX_REQUEST_BODY_BYTES) });
+    const request = createRawRequest(oversizedBody, "application/json");
+    expect(request.headers.get("content-length")).toBeNull();
+
+    const response = await POST(request);
+    const json = await response.json();
+
+    expect(response.status).toBe(413);
+    expect(json.error.code).toBe("PAYLOAD_TOO_LARGE");
+  });
+
+  it("본문이 정확히 10KB면 크기 제한에 걸리지 않는다", async () => {
+    // JSON 뒤 공백은 파싱에 영향이 없어 바이트 수만 한도에 맞춘다
+    const json = JSON.stringify(VALID_BODY);
+    const body = json + " ".repeat(MAX_REQUEST_BODY_BYTES - encoder.encode(json).byteLength);
+    expect(encoder.encode(body).byteLength).toBe(MAX_REQUEST_BODY_BYTES);
+
+    const response = await POST(createRawRequest(body, "application/json"));
+
+    expect(response.status).toBe(200);
+  });
+
+  it("본문이 비어 있으면 400 INVALID_JSON을 반환한다", async () => {
+    const request = new Request(API_URL, { method: "POST", headers: { "content-type": "application/json" } });
+
+    const response = await POST(request);
+    const json = await response.json();
+
+    expect(response.status).toBe(400);
+    expect(json.error.code).toBe("INVALID_JSON");
+  });
+});
+
+describe("POST /api/applications 캐시", () => {
+  it("성공 응답에는 Cache-Control: no-store가 붙는다", async () => {
+    const response = await POST(createJsonRequest(VALID_BODY));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("실패 응답에는 Cache-Control: no-store가 붙는다", async () => {
+    const response = await POST(createJsonRequest(withoutField("email")));
+
+    expect(response.status).toBe(400);
+    expect(response.headers.get("cache-control")).toBe("no-store");
   });
 });
 

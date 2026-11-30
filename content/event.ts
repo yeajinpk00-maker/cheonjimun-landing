@@ -1,5 +1,6 @@
-// `/event` 7일 발자국 챌린지 문구·목록 (SPEC 4장·5-2). 코스 목록은 lib/application/constants.ts의 COURSES
+// `/event` 7일 발자국 챌린지 문구·목록 (SPEC 4장·5-2·6장). 코스·학년 선택지는 lib/application/constants.ts
 import { DEMO_NOTICE, type NavigationItem } from "@/content/site";
+import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/lib/application/constants";
 
 export type ParticipationStep = {
   id: string;
@@ -62,7 +63,21 @@ export const APPLY = {
   description: "공개 데모예요. 테스트용 이메일로 신청해 주세요.",
 };
 
+// 유의사항과 신청 폼의 동의 체크박스 아래에 같은 문구를 보여준다
+export const UNDER_14_NOTICE = "만 14세 미만은 보호자의 동의를 받은 뒤 신청해 주세요.";
+
+/** 신청 폼 화면 문구 (SPEC 6장 "폼 화면 문구"). 오류 문구는 lib/application/schema.ts, 성공 본문은 API 메시지 */
+export const APPLICATION_FORM = {
+  nickname: { label: "닉네임", help: `${NICKNAME_MIN_LENGTH}~${NICKNAME_MAX_LENGTH}자로 입력해 주세요.` },
+  email: { label: "이메일", help: "테스트용 이메일을 입력해 주세요." },
+  grade: { label: "학년", placeholder: "학년을 선택해 주세요" },
+  course: { legend: "코스" },
+  privacyConsent: { label: "[필수] 챌린지 안내를 위한 개인정보(닉네임, 이메일, 학년) 수집·이용에 동의해요." },
+  submit: { label: "신청하기", submittingLabel: "신청 중…" },
+  success: { title: "신청이 확인되었어요", resetLabel: "다시 신청하기" },
+};
+
 export const NOTICE = {
   title: "유의사항",
-  items: [DEMO_NOTICE, "보상 내용은 예시입니다.", "만 14세 미만은 보호자의 동의를 받은 뒤 신청해 주세요."],
+  items: [DEMO_NOTICE, "보상 내용은 예시입니다.", UNDER_14_NOTICE],
 };

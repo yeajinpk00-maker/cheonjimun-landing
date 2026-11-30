@@ -3,6 +3,7 @@ import { ERROR_CODES } from "@/lib/api/error-codes";
 import { createErrorResponse, createSuccessResponse } from "@/lib/api/response";
 import { APPLICATION_SUCCESS_MESSAGE } from "@/lib/application/constants";
 import { validateApplication } from "@/lib/application/validate-application";
+import type { ApplicationSuccessData } from "@/types/api";
 
 const JSON_MEDIA_TYPE = "application/json";
 
@@ -41,7 +42,8 @@ export async function POST(request: Request): Promise<Response> {
 
     // 이메일은 응답에 넣지 않는다 (개인정보 최소 노출)
     const { nickname, grade, course } = result.data;
-    return createSuccessResponse({ nickname, grade, course, stored: false }, APPLICATION_SUCCESS_MESSAGE);
+    const data = { nickname, grade, course, stored: false } satisfies ApplicationSuccessData;
+    return createSuccessResponse(data, APPLICATION_SUCCESS_MESSAGE);
   } catch (error) {
     // 오류 메시지에 입력값(이메일)이 섞일 수 있어 오류 이름만 남긴다
     console.error("[POST /api/applications] unexpected error:", error instanceof Error ? error.name : "UnknownError");

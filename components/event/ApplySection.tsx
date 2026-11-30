@@ -1,4 +1,5 @@
-// `/event` 신청(#apply) — 이번 단계는 제목 블록만. 신청 폼은 5단계에서 이 섹션 안에 들어간다
+// `/event` 신청(#apply) — 서버 컴포넌트로 제목을 그리고, 상태가 필요한 신청 폼만 클라이언트 컴포넌트로 둔다
+import { ApplicationForm } from "@/components/event/ApplicationForm";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { APPLY, APPLY_SECTION_ID } from "@/content/event";
@@ -15,6 +16,7 @@ export function ApplySection() {
         description={APPLY.description}
         isOnSoftBackground
       />
+      <ApplicationForm />
     </Section>
   );
 }

@@ -1,4 +1,4 @@
-// 둥근 카드 — 회색 카드(surface)와 연보라 배경 위 흰 카드(elevated) (STYLE_GUIDE 5·6장)
+// 둥근 카드 — 회색 카드(surface), 연보라 배경 위 흰 카드(elevated), 신청 성공 카드(success) (STYLE_GUIDE 5·6장)
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils/cn";
@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils/cn";
 const CARD_VARIANT_CLASS_NAMES = {
   surface: "bg-surface",
   elevated: "bg-white shadow-card",
+  // 연보라 배경과 success-soft는 색 차이가 거의 없어(1.05:1) 그림자로 카드 경계를 유지한다
+  success: "bg-success-soft shadow-card",
 } as const;
 
 // 이미지를 카드 끝까지 붙이는 카드는 hasPadding={false}로 두고 글자 영역에만 이 여백을 쓴다

@@ -25,3 +25,6 @@ export const EMAIL_MAX_LENGTH = 254;
 
 /** 신청 성공 응답 메시지 — 저장하지 않는 데모임을 함께 알린다 */
 export const APPLICATION_SUCCESS_MESSAGE = "데모 신청이 확인되었습니다. 신청 정보는 저장되지 않습니다.";
+
+/** 요청이 서버에 닿지 못했을 때(fetch 실패) 화면에 보여주는 안내 (SPEC 6장) */
+export const NETWORK_ERROR_MESSAGE = "네트워크 연결을 확인하고 다시 시도해 주세요.";

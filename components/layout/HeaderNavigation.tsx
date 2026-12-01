@@ -26,10 +26,10 @@ export function HeaderNavigation({ cta }: HeaderNavigationProps) {
     <>
       <AppMenu
         onUnavailableSelect={handleUnavailableSelect}
-        className="order-last w-full md:order-none md:w-auto lg:self-stretch"
+        className="order-last w-full md:order-none md:w-auto lg:self-stretch lg:justify-self-center"
       />
-      <div className="flex items-center gap-4">
-        <HeaderUtilityLinks onUnavailableSelect={handleUnavailableSelect} className="hidden xl:flex" />
+      <div className="flex items-center gap-4 lg:justify-self-end">
+        <HeaderUtilityLinks onUnavailableSelect={handleUnavailableSelect} className="hidden 2xl:flex" />
         {cta}
       </div>
       <p

@@ -1,6 +1,6 @@
 // 헤더 CTA 왼쪽의 작은 보조 링크 "로그인 | 회원가입 | 문의하기" — 기능이 없어 누르면 준비 중 안내를 띄운다 (SPEC 5장, STYLE_GUIDE 6장)
-// CTA보다 훨씬 약하게 보이도록 caption 글자·ink-sub 색만 쓰고, 1280 이상에서만 보인다
-// (1024~1279는 로고·메뉴 7열·CTA만으로 한 줄이 차서 넣으면 로고가 가려진다)
+// CTA보다 훨씬 약하게 보이도록 caption 글자·ink-sub 색만 쓰고, 1536 이상에서만 보인다
+// (그보다 좁으면 정중앙 메뉴와 오른쪽 묶음 사이가 16까지 줄어 빠듯하다)
 import { HEADER_UTILITY_LINKS } from "@/content/site";
 import { cn } from "@/lib/utils/cn";
 

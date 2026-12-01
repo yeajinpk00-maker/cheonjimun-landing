@@ -1,5 +1,6 @@
 // 모든 페이지 상단 — 로고(→ `/`), 앱 메뉴(데스크톱 펼침 메뉴), 보조 링크(데스크톱), CTA. 데스크톱에서는 화면 위에 붙어 있다 (SPEC 5장, STYLE_GUIDE 4장)
-// 모바일은 1줄 로고 + CTA, 2줄 앱 메뉴. 768 이상은 한 줄(로고 · 메뉴 · CTA)
+// 모바일은 1줄 로고 + CTA, 2줄 앱 메뉴. 768 이상은 한 줄(로고 · 메뉴 · CTA).
+// 데스크톱은 본문보다 넓은 3칸(왼쪽 로고 / 화면 정중앙 메뉴 / 오른쪽 보조 링크·CTA)
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,8 +15,14 @@ export function Header() {
   // sticky라 펼침 패널(absolute)의 기준이 되고, z-10으로 아래 화면 위에 덮인다
   return (
     <header className="border-b border-line bg-white lg:sticky lg:top-0 lg:z-10 lg:h-header">
-      <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:h-full lg:py-0">
-        <Link href={HOME_PATH} className="flex items-center gap-2 text-title-2 font-extrabold text-ink">
+      <Container
+        width="header"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:grid lg:h-full lg:grid-cols-header lg:py-0"
+      >
+        <Link
+          href={HOME_PATH}
+          className="flex items-center gap-2 text-title-2 font-extrabold text-ink lg:justify-self-start"
+        >
           {/* 원본 비율(788:712)에 가까운 짝수 칸 36×32 안에 맞춘다. 장식이라 링크 이름은 "천지문" 글자가 전달 */}
           <Image
             src={LOGO_CHARACTER_IMAGE.src}

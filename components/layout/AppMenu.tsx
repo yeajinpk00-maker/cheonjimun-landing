@@ -1,40 +1,59 @@
 "use client";
 
-// 헤더의 앱 메뉴 6개 — 앱 하단 메뉴를 보여주는 표시용이라 누를 수 없다(aria-disabled, 클릭 동작 없음) (SPEC 5장)
-// `/`에서만 "홈"을 현재 페이지로 표시하며, 현재 경로(usePathname)는 클라이언트 훅이라 이 목록만 클라이언트 컴포넌트로 둔다
+// 헤더의 앱 메뉴 7개와 데스크톱 펼침 패널 — "홈"만 `/`로 이동하고, 나머지 상위·하위 메뉴는 준비 중 안내를 띄운다 (SPEC 5장)
+// 현재 경로(usePathname)와 열림 상태가 필요해 클라이언트 컴포넌트로 둔다
 import { usePathname } from "next/navigation";
 
+import { AppMenuItem } from "@/components/layout/AppMenuItem";
+import { MENU_PANEL_VISIBILITY_CLASS_NAMES } from "@/components/layout/app-menu-class-names";
 import { APP_MENU, HOME_PATH } from "@/content/site";
+import { useAppMenu } from "@/hooks/use-app-menu";
 import { cn } from "@/lib/utils/cn";
 
 type AppMenuProps = {
+  onUnavailableSelect: () => void;
   className?: string;
 };
 
-export function AppMenu({ className }: AppMenuProps) {
+export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
   const isHomePage = usePathname() === HOME_PATH;
+  const menu = useAppMenu();
 
   return (
-    <ul aria-label={APP_MENU.label} className={cn("flex items-center justify-between md:gap-1", className)}>
-      {APP_MENU.items.map((item) => {
-        const isCurrent = isHomePage && item.id === APP_MENU.currentItemId;
-        return (
-          <li key={item.id}>
-            {/* 누를 수 없는 버튼이라 hover 반응 없이 기본 커서를 쓴다 */}
-            <button
-              type="button"
-              aria-disabled="true"
-              aria-current={isCurrent ? "page" : undefined}
-              className={cn(
-                "cursor-default rounded-full px-3 py-2 text-label lg:px-4",
-                isCurrent ? "bg-primary-soft text-primary" : "text-ink-sub",
-              )}
-            >
-              {item.label}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <nav
+      aria-label={APP_MENU.label}
+      className={className}
+      onPointerEnter={menu.handleMenuPointerEnter}
+      onPointerLeave={menu.handleMenuPointerLeave}
+      onBlur={menu.handleMenuBlur}
+      onKeyDown={menu.handleMenuKeyDown}
+    >
+      {/* 헤더 아래 전체 폭 흰 배경. 헤더 안에 겹쳐 띄워 아래 화면을 밀지 않고 덮는다.
+          높이는 가장 긴 하위 목록(탐색 6개) = 6 × 36(label 글자 20 + 위아래 16) + 위아래 32 = 248.
+          하위 목록보다 앞에 두어 같은 쌓임 순서에서 목록이 배경 위에 그려지게 한다 */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-0 top-full hidden h-62 border-t border-line bg-white shadow-card transition duration-150 ease-out lg:block",
+          menu.isOpen ? MENU_PANEL_VISIBILITY_CLASS_NAMES.open : MENU_PANEL_VISIBILITY_CLASS_NAMES.closed,
+        )}
+      />
+      <ul className="flex items-center justify-between md:gap-1 lg:h-full">
+        {APP_MENU.items.map((item) => (
+          <AppMenuItem
+            key={item.id}
+            item={item}
+            isCurrent={isHomePage && item.id === APP_MENU.currentItemId}
+            isMenuOpen={menu.isOpen}
+            isActive={menu.activeItemId === item.id}
+            registerTopItem={menu.registerTopItem(item.id)}
+            onPointerEnter={(event) => menu.handleItemPointerEnter(item.id, event)}
+            onFocus={() => menu.handleItemFocus(item.id)}
+            onUnavailableSelect={onUnavailableSelect}
+          />
+        ))}
+      </ul>
+    </nav>
   );
 }
+

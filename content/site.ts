@@ -1,4 +1,4 @@
-// 사이트 공통 문구·링크 — 헤더 앱 메뉴·CTA, 푸터 링크·고지, 앱 링크, 기본 metadata
+// 사이트 공통 문구·링크 — 헤더 앱 메뉴(상위·하위)·보조 링크·CTA, 푸터 링크·고지, 앱 링크, 기본 metadata
 
 export type NavigationItem = {
   href: string;
@@ -17,26 +17,92 @@ export const HOME_PATH = "/";
 
 export const EVENT_PATH = "/event";
 
-// 헤더 앱 메뉴는 표시용이라 두 페이지 사이 이동은 푸터 링크와 본문 CTA가 맡는다
+// 헤더 앱 메뉴는 "홈" 말고는 실제 페이지가 없어, 두 페이지 사이 이동은 푸터 링크와 본문 CTA가 맡는다
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: HOME_PATH, label: "서비스 소개" },
   { href: EVENT_PATH, label: "7일 발자국 챌린지" },
 ];
 
-/** 헤더의 앱 메뉴 — 앱 하단 메뉴를 보여주는 표시용이라 누를 수 없다 (SPEC 5장) */
+export type AppSubMenuItem = {
+  id: string;
+  label: string;
+};
+
+export type AppMenuItem = {
+  id: string;
+  label: string;
+  /** 실제로 이동하는 메뉴만 가진다. 없으면 누를 때 "준비 중" 안내를 띄운다 */
+  href?: string;
+  /** 데스크톱 펼침 메뉴에서 이 메뉴 열에 세로로 놓이는 하위 메뉴 */
+  subItems: readonly AppSubMenuItem[];
+};
+
+/** 헤더의 앱 메뉴(상위·하위) — "홈"만 `/`로 이동하고 나머지는 준비 중 안내를 띄운다 (SPEC 5장) */
 export const APP_MENU = {
   label: "앱 메뉴",
   items: [
-    { id: "home", label: "홈" },
-    { id: "explore", label: "탐색" },
-    { id: "group", label: "그룹" },
-    { id: "ranking", label: "랭킹" },
-    { id: "shop", label: "상점" },
-    { id: "profile", label: "내정보" },
-  ],
+    { id: "home", label: "홈", href: HOME_PATH, subItems: [] },
+    {
+      id: "journey",
+      label: "나의 여정",
+      subItems: [
+        { id: "journey-forest", label: "나의 숲" },
+        { id: "journey-growth", label: "나의 성장" },
+        { id: "journey-study-info", label: "학습 정보" },
+        { id: "journey-quest", label: "퀘스트" },
+        { id: "journey-challenge", label: "챌린지" },
+      ],
+    },
+    {
+      id: "explore",
+      label: "탐색",
+      subItems: [
+        { id: "explore-humanities", label: "인문" },
+        { id: "explore-society", label: "사회" },
+        { id: "explore-science", label: "과학" },
+        { id: "explore-technology", label: "기술" },
+        { id: "explore-art", label: "예술" },
+        { id: "explore-convergence", label: "융합" },
+      ],
+    },
+    { id: "group", label: "그룹", subItems: [{ id: "group-mine", label: "나의 그룹" }] },
+    { id: "ranking", label: "랭킹", subItems: [{ id: "ranking-mine", label: "나의 랭킹" }] },
+    {
+      id: "shop",
+      label: "상점",
+      subItems: [
+        { id: "shop-decoration", label: "꾸미기" },
+        { id: "shop-study-help", label: "학습 도움" },
+      ],
+    },
+    {
+      id: "profile",
+      label: "내 정보",
+      subItems: [
+        { id: "profile-profile", label: "프로필" },
+        { id: "profile-study-info", label: "학습 정보" },
+        { id: "profile-membership", label: "멤버십" },
+        { id: "profile-friends", label: "친구 관리" },
+        { id: "profile-settings", label: "설정" },
+      ],
+    },
+  ] satisfies readonly AppMenuItem[],
   // `/`에서만 이 메뉴를 현재 페이지로 표시한다
   currentItemId: "home",
 } as const;
+
+/** 헤더 CTA 왼쪽의 작은 보조 링크 — 기능이 없어 누르면 메뉴와 같은 준비 중 안내를 띄운다 (SPEC 5장) */
+export const HEADER_UTILITY_LINKS = {
+  label: "계정·문의",
+  items: [
+    { id: "login", label: "로그인" },
+    { id: "sign-up", label: "회원가입" },
+    { id: "contact", label: "문의하기" },
+  ],
+} as const;
+
+// 실제 페이지가 없는 메뉴·보조 링크를 누르면 잠깐 보여주는 안내
+export const UNAVAILABLE_MENU_NOTICE = "준비 중인 메뉴예요";
 
 export const DEMO_NOTICE = "과제용 데모이며 신청 정보는 저장되지 않습니다.";
 

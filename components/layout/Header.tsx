@@ -1,16 +1,17 @@
-// 모든 페이지 상단 — 로고(→ `/`), 앱 메뉴(표시용), CTA. 데스크톱에서는 화면 위에 붙어 있다 (SPEC 5장, STYLE_GUIDE 4장)
+// 모든 페이지 상단 — 로고(→ `/`), 앱 메뉴(데스크톱 펼침 메뉴), 보조 링크(데스크톱), CTA. 데스크톱에서는 화면 위에 붙어 있다 (SPEC 5장, STYLE_GUIDE 4장)
 // 모바일은 1줄 로고 + CTA, 2줄 앱 메뉴. 768 이상은 한 줄(로고 · 메뉴 · CTA)
 import Image from "next/image";
 import Link from "next/link";
 
-import { AppMenu } from "@/components/layout/AppMenu";
 import { HeaderCtaLink } from "@/components/layout/HeaderCtaLink";
+import { HeaderNavigation } from "@/components/layout/HeaderNavigation";
 import { Container } from "@/components/ui/Container";
 import { LOGO_CHARACTER_IMAGE } from "@/content/home";
 import { HOME_PATH, SITE_NAME } from "@/content/site";
 
 export function Header() {
-  // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, 화면 섹션의 scroll-mt-header와 정확히 맞춘다
+  // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, 화면 섹션의 scroll-mt-header와 정확히 맞춘다.
+  // sticky라 펼침 패널(absolute)의 기준이 되고, z-10으로 아래 화면 위에 덮인다
   return (
     <header className="border-b border-line bg-white lg:sticky lg:top-0 lg:z-10 lg:h-header">
       <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:h-full lg:py-0">
@@ -27,8 +28,7 @@ export function Header() {
           />
           {SITE_NAME}
         </Link>
-        <AppMenu className="order-last w-full md:order-none md:w-auto" />
-        <HeaderCtaLink />
+        <HeaderNavigation cta={<HeaderCtaLink />} />
       </Container>
     </header>
   );

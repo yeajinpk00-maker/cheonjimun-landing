@@ -5,7 +5,7 @@ export const BUTTON_BASE_CLASS_NAME =
   "inline-flex h-12 items-center justify-center gap-2 px-6 text-body-lg font-bold transition duration-150 ease-out md:h-13";
 
 // cn()은 같은 속성의 클래스 충돌을 풀지 않으므로 모서리는 className 덮어쓰기 대신 변형으로 고른다
-// pill은 신청 버튼처럼 앱의 알약형 버튼 모양이 필요한 곳에만 쓴다 (STYLE_GUIDE 6장)
+// pill은 신청 버튼·랜딩 버튼처럼 앱의 알약형 버튼 모양이 필요한 곳에 쓴다 (STYLE_GUIDE 6장)
 export const BUTTON_SHAPE_CLASS_NAMES = {
   default: "rounded-lg",
   pill: "rounded-full",
@@ -19,6 +19,8 @@ export const BUTTON_VARIANT_CLASS_NAMES = {
   primary: "bg-primary text-white hover:bg-primary-strong active:bg-primary-strong",
   secondary:
     "bg-primary-soft text-primary hover:text-primary-strong hover:inset-ring-2 hover:inset-ring-primary",
+  // 연보라 배경 위에서는 secondary(연보라 면)가 묻히므로 흰 면 + primary 링을 쓴다
+  outline: "bg-white text-primary inset-ring-2 inset-ring-primary hover:bg-primary-soft",
 } as const;
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANT_CLASS_NAMES;

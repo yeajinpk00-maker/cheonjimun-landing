@@ -1,17 +1,17 @@
-import { HabitSection } from "@/components/home/HabitSection";
-import { HeroSection } from "@/components/home/HeroSection";
-import { PassageSection } from "@/components/home/PassageSection";
-import { ReadingFlowSection } from "@/components/home/ReadingFlowSection";
-import { StudyModeSection } from "@/components/home/StudyModeSection";
+import { ApplyLearningSection } from "@/components/home/ApplyLearningSection";
+import { EyeTrackingSection } from "@/components/home/EyeTrackingSection";
+import { FeaturesSection } from "@/components/home/FeaturesSection";
+import { HeroCarouselSection } from "@/components/home/HeroCarouselSection";
+import { TechnologySection } from "@/components/home/TechnologySection";
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <ReadingFlowSection />
-      <StudyModeSection />
-      <PassageSection />
-      <HabitSection />
+      <HeroCarouselSection />
+      <FeaturesSection />
+      <EyeTrackingSection />
+      <ApplyLearningSection />
+      <TechnologySection />
     </>
   );
 }

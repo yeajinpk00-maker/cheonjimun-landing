@@ -1,6 +1,6 @@
-// `/` 서비스 랜딩 문구·목록·이미지 정보 (SPEC 5-1, 이미지 alt는 STYLE_GUIDE 8장)
-import type { NavigationItem } from "@/content/site";
-import { GRADES } from "@/lib/application/constants";
+// `/` 서비스 랜딩 문구·목록·이미지 정보 — 랜딩 시안 문구 그대로 (SPEC 5-1, 외부 근거 출처는 SPEC 3장, 이미지 alt는 STYLE_GUIDE 8장)
+import { APPLY, APPLY_SECTION_ID, EVENT_HERO, REWARD_MILESTONES } from "@/content/event";
+import { APP_STORE_LINK, EVENT_PATH, type NavigationItem } from "@/content/site";
 
 export type ImageAsset = {
   src: string;
@@ -9,157 +9,303 @@ export type ImageAsset = {
   height: number;
 };
 
-export type ReadingStep = {
+/** 강조(primary)할 부분이 있는 한 줄. 줄 사이는 <br />로 잇는다 */
+export type HighlightedLine = {
   id: string;
-  number: string;
-  name: string;
-  title: string;
-  description: string;
-  // 세 캡처 모두 카드 줄 높이가 맞도록 파일 자체를 5:4(720×576)로 잘라 두었다
-  image: ImageAsset;
-  caption?: string;
+  before?: string;
+  highlight?: string;
+  after?: string;
 };
 
-export type TitledItem = {
+/** 아이콘(장식) + 글자 항목. 아이콘 이름은 components/home/home-icons.tsx의 HOME_ICONS 키 */
+export type HomeIconName =
+  | "document"
+  | "pencil"
+  | "puzzle"
+  | "chart"
+  | "search"
+  | "rewind"
+  | "note"
+  | "seed"
+  | "book"
+  | "flame"
+  | "trophy"
+  | "folder"
+  | "school"
+  | "medal";
+
+export type IconTextItem = {
   id: string;
+  icon: HomeIconName;
   title: string;
   description: string;
 };
 
-export const HERO = {
-  label: "천지문 · 시선추적 기반 국어 비문학 학습 앱",
-  // 모든 폭에서 쉼표 뒤에서 줄을 바꾸도록 줄 단위로 둔다 (HeroSection에서 <br />로 잇는다)
-  titleLines: ["눈을 맞추면,", "읽는 흐름이 보여요"],
-  description: "중1부터 고3까지, 비문학 지문을 읽는 동안 어느 문단에 오래 머물렀는지 확인해요.",
-  image: {
+// 화면 2·3으로 가는 첫 화면 버튼과 각 화면 id가 같은 값을 쓰도록 상수로 둔다
+export const FEATURES_SECTION_ID = "features";
+export const EYE_TRACKING_SECTION_ID = "eye-tracking";
+
+// 캐릭터 일러스트(직접 만든 시안). 쓰는 곳마다 장식이라 alt는 비운다 (STYLE_GUIDE 8장)
+const CHARACTER_IMAGE = {
+  src: "/images/character-reading.webp",
+  alt: "",
+  width: 788,
+  height: 712,
+} satisfies ImageAsset;
+
+export const LOGO_CHARACTER_IMAGE = CHARACTER_IMAGE;
+
+/* 화면 1 — 첫 화면 캐러셀 */
+
+export const HOME_CAROUSEL = {
+  label: "천지문 소개와 진행 중인 이벤트",
+  previousLabel: "이전 장 보기",
+  nextLabel: "다음 장 보기",
+  // 1장에서 2장(챌린지)으로 바로 넘기는 칩. 화살표(→)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
+  shortcutLabel: "진행 중: 7일 발자국 챌린지",
+};
+
+export const SERVICE_SLIDE = {
+  id: "service",
+  name: "서비스 소개",
+  tag: "수능 국어 비문학 · 시선추적 학습",
+  titleLines: [
+    { id: "line-1", before: "새 지문만 나오면," },
+    { id: "line-2", before: "왜 ", highlight: "같은 실수", after: "를 할까요?" },
+  ] satisfies HighlightedLine[],
+  descriptionLines: ["기출을 읽고 해설을 확인한 뒤,", "시선이 머문 문단과 읽은 구간을 기록해요."],
+  bubbleLines: ["읽는 과정도", "같이 돌아봐요!"],
+  character: CHARACTER_IMAGE,
+  phoneImage: {
     src: "/images/reading-tracking.webp",
     alt: "천지문 앱에서 '시선 추적 중' 상태로 비문학 지문을 읽는 화면",
     width: 720,
     height: 1410,
   } satisfies ImageAsset,
+  // 화살표(→, ↓)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
+  primaryCta: { href: APP_STORE_LINK.href, label: "앱에서 오늘의 지문 읽기" } satisfies NavigationItem,
+  secondaryCta: { href: `#${EYE_TRACKING_SECTION_ID}`, label: "리포트 예시 보기" } satisfies NavigationItem,
+  moreLink: { href: `#${FEATURES_SECTION_ID}`, label: "학습 방법 살펴보기" } satisfies NavigationItem,
+  stats: [
+    { id: "passages", icon: "document", title: "600여 편", description: "고3 비문학 기출 지문" },
+    { id: "questions", icon: "pencil", title: "2,300여 개", description: "기출 문항" },
+    { id: "fields", icon: "puzzle", title: "6개 영역", description: "인문·사회·과학·기술·예술·융합" },
+  ] satisfies IconTextItem[],
+  source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
 };
 
-export const READING_FLOW_SECTION_ID = "how";
+const REWARD_DAYS_LABEL = REWARD_MILESTONES.map((milestone) => milestone.day).join("·");
 
-export const HERO_EVENT_CARD = {
-  label: "하루 한 지문",
-  title: "7일 발자국 챌린지",
-  description: "일주일 동안 나만의 읽는 흐름 만들기",
-  // 화살표(→)는 장식이라 HeroEventCard에서 aria-hidden으로 붙인다
-  primaryCta: { href: "/event", label: "챌린지 참여하기" } satisfies NavigationItem,
-  secondaryCta: { href: `#${READING_FLOW_SECTION_ID}`, label: "천지문 알아보기" } satisfies NavigationItem,
+export const CHALLENGE_SLIDE = {
+  id: "challenge",
+  name: EVENT_HERO.title,
+  tag: "진행 중인 이벤트 · 하루 한 지문",
+  title: EVENT_HERO.title,
+  description: EVENT_HERO.description,
+  summary: [...EVENT_HERO.summary, { term: "방법", value: "하루 한 지문, 7칸 채우기" }],
+  primaryCta: { href: `${EVENT_PATH}#${APPLY_SECTION_ID}`, label: "지금 신청하기" } satisfies NavigationItem,
+  secondaryCta: { href: EVENT_PATH, label: "챌린지 자세히 보기" } satisfies NavigationItem,
+  demoNotice: APPLY.description,
+  phoneImage: EVENT_HERO.image,
+  rewardBadge: `${REWARD_DAYS_LABEL}일차 보상`,
+  // 보상은 /event와 같은 데이터를 쓴다 (SPEC 4장, 예시)
+  rewards: REWARD_MILESTONES,
+  rewardNotice: "보상은 이벤트 예시예요.",
 };
 
-export const READING_FLOW = {
-  label: "읽는 흐름",
-  title: "세 단계로 내 읽기를 돌아봐요",
+/* 화면 2 — 천지문은 이렇게 도와드려요 */
+
+// 카드마다 그리는 미니 화면이 다르므로 id를 정해 둔다 (FeaturesSection의 미니 화면 맵 키)
+export type FeatureId = "practice" | "explanation" | "record";
+
+export type FeatureCardContent = {
+  id: FeatureId;
+  number: string;
+  title: string;
+  descriptionLines: readonly string[];
 };
 
-export const READING_STEPS: readonly ReadingStep[] = [
-  {
-    id: "eye-contact",
-    number: "01",
-    name: "눈 맞추기",
-    title: "화면의 점을 바라봐요",
-    description: "밝은 곳에서 휴대폰을 눈높이에 두고 시선을 맞춰요.",
-    image: {
-      src: "/images/eye-contact-ready.webp",
-      alt: "아이컨택 준비 화면: 휴대폰을 눈높이에 두고 시선을 맞추는 안내",
-      width: 720,
-      height: 576,
-    },
-  },
-  {
-    id: "reading",
-    number: "02",
-    name: "지문 읽기",
-    title: "'시선 추적 중'으로 읽어요",
-    description: "평소처럼 지문을 읽고 문제를 풀면 돼요.",
-    image: {
-      src: "/images/reading-passage-top.webp",
-      alt: "시선 추적 중 표시와 함께 지문 첫 문단이 보이는 화면",
-      width: 720,
-      height: 576,
-    },
-  },
-  {
-    id: "review",
-    number: "03",
-    name: "다시 보기",
-    title: "오래 머문 문단을 살펴봐요",
-    description: "어느 문단을 오래 읽었는지 확인하고 다시 읽어요.",
-    image: {
-      src: "/images/result-paragraphs.webp",
-      alt: "학습 결과: 읽기 시간과 문단별로 오래 머문 비율 (예시)",
-      width: 720,
-      height: 576,
-    },
-    caption: "결과 화면은 예시예요.",
-  },
-];
-
-export const STUDY_MODE = {
-  label: "학습 방식",
-  title: "AI와 함께, 또는 기출로",
-  image: {
-    src: "/images/study-mode-select.webp",
-    // 두 방식의 설명을 텍스트 카드 대신 이 캡처가 전달하므로 alt에 설명까지 담는다 (STYLE_GUIDE 8장)
-    alt: "학습 방식 선택 화면: 소크라테스 AI 학습(AI와 지문을 같이 읽고 문제를 풀어요)과 기출 문제 학습(지문을 읽고 바로 문제를 풀어요) 중 하나를 고른다",
-    width: 720,
-    height: 500,
-  } satisfies ImageAsset,
+export const FEATURES = {
+  tag: "천지문은 이렇게 도와드려요",
+  titleLines: [{ id: "line-1", before: "기출과 해설, ", highlight: "내 읽기 기록", after: "까지 한 번에" }] satisfies HighlightedLine[],
+  cards: [
+    { id: "practice", number: "01", title: "기출 읽고 문제 풀기", descriptionLines: ["학평·평가원 기출 지문을", "원하는 제재로 골라요."] },
+    { id: "explanation", number: "02", title: "선택지별 해설 확인", descriptionLines: ["내가 고른 답이 왜 맞고", "틀렸는지 확인해요."] },
+    { id: "record", number: "03", title: "내 읽기 기록", descriptionLines: ["읽은 시간과 오래 머문 문단을", "문단별로 살펴봐요."] },
+  ] satisfies FeatureCardContent[],
+  // 미니 화면의 수치는 모두 예시 값이다 (SPEC 3장 표현 규칙)
+  caption: "학습 화면 예시",
 };
 
-export const PASSAGE = {
-  label: "지문",
-  title: "중1부터 고3까지, 분야별 지문",
-  description: "학년과 분야, 글자 수와 문항 수를 보고 나에게 맞는 글을 골라요.",
+export const PRACTICE_MINI = {
+  fields: ["인문", "사회", "과학"],
+  selectedField: "인문",
+  buttonLabel: "다 읽었어요",
 };
 
-export type PassageFilterGroup = {
+export type ChoiceExplanation = {
   id: string;
-  label: string;
-  options: readonly string[];
-  selectedOption: string;
+  isCorrect: boolean;
+  title: string;
+  description: string;
 };
 
-const ALL_OPTION = "전체";
-
-/** 앱 "내게 맞는 글 찾기" 필터 — 누를 수 없는 표시용 예시라 각 그룹은 "전체"만 선택된 상태로 그린다 */
-export const PASSAGE_FILTER = {
-  title: "내게 맞는 글 찾기",
-  // 선택 상태를 색만이 아니라 스크린리더에도 전달하는 숨김 글자
-  selectedLabel: "선택됨",
-  groups: [
-    {
-      id: "field",
-      label: "분야",
-      options: [ALL_OPTION, "인문", "사회", "과학", "기술", "예술", "융합"],
-      selectedOption: ALL_OPTION,
-    },
-    {
-      id: "grade",
-      label: "학년",
-      options: [ALL_OPTION, ...GRADES.map((grade) => grade.label)],
-      selectedOption: ALL_OPTION,
-    },
-    {
-      id: "source",
-      label: "출처",
-      options: [ALL_OPTION, "학평", "평가원", "생성"],
-      selectedOption: ALL_OPTION,
-    },
-  ] satisfies PassageFilterGroup[],
+export const EXPLANATION_MINI = {
+  title: "선택지 해설",
+  choices: [
+    { id: "choice-1", isCorrect: true, title: "① 정답 선택지", description: "지문 내용과 일치합니다." },
+    { id: "choice-2", isCorrect: false, title: "② 오답 선택지", description: "지문에서 그렇게 말하지 않습니다." },
+    { id: "choice-3", isCorrect: false, title: "③ 오답 선택지", description: "2문단의 조건을 놓쳤어요." },
+  ] satisfies ChoiceExplanation[],
 };
 
-export const HABIT = {
-  label: "꾸준함",
-  title: "읽는 습관은 발자국처럼 쌓여요",
-  cta: { href: "/event", label: "7일 발자국 챌린지 보러 가기" } satisfies NavigationItem,
+// 막대 길이는 컴포넌트의 폭 클래스 맵에서 고른다
+export type ParagraphShare = 40 | 60;
+
+export const READING_RECORD_MINI = {
+  stats: [
+    { id: "reading-time", label: "읽기 시간", value: "10분" },
+    { id: "rereading", label: "되돌아 읽기", value: "45%" },
+  ],
+  paragraphs: [
+    { id: "paragraph-1", label: "1문단 · 6분", share: 60 },
+    { id: "paragraph-2", label: "2문단 · 4분", share: 40 },
+  ] satisfies { id: string; label: string; share: ParagraphShare }[],
+  gazeTitle: "나의 시선 지표들은 어떨까요?",
+  gazeMetrics: ["시선 고정 8회", "시선 이동 4회", "평균 시선 고정 시간 250ms", "읽기 속도 분당 500단어"],
 };
 
-export const HABIT_ITEMS: readonly TitledItem[] = [
-  { id: "weekly-footprint", title: "이번 주의 발자국", description: "하루 한 편씩, 일주일 7칸을 채워요." },
-  { id: "attendance-flame", title: "출석 불꽃", description: "읽은 날마다 불꽃이 이어져요." },
-  { id: "my-forest", title: "나의 숲", description: "지문을 끝낼 때마다 나무가 자라요." },
-];
+/* 화면 3 — 시선추적은 이렇게 동작해요 */
+
+export type EyeTrackingStep = {
+  id: string;
+  number: string;
+  title: string;
+  // 세 캡처 모두 카드 줄 높이가 맞도록 파일 자체를 5:4(720×576)로 잘라 두었다
+  image: ImageAsset;
+  caption?: string;
+};
+
+export const EYE_TRACKING = {
+  tag: "시선추적은 이렇게 동작해요",
+  titleLines: [{ id: "line-1", before: "별도 장비 없이, ", highlight: "휴대폰 전면 카메라", after: "로" }] satisfies HighlightedLine[],
+  description: "지문을 읽는 동안 시선이 머문 위치와 시간, 다시 읽은 구간을 문단 단위로 기록해요.",
+  steps: [
+    {
+      id: "eye-contact",
+      number: "1",
+      title: "눈 맞추기",
+      image: {
+        src: "/images/eye-contact-ready.webp",
+        alt: "아이컨택 준비 화면: 휴대폰을 눈높이에 두고 시선을 맞추는 안내",
+        width: 720,
+        height: 576,
+      },
+    },
+    {
+      id: "reading",
+      number: "2",
+      title: "지문 읽고 풀기",
+      image: {
+        src: "/images/reading-passage-top.webp",
+        alt: "시선 추적 중 표시와 함께 지문 첫 문단이 보이는 화면",
+        width: 720,
+        height: 576,
+      },
+    },
+    {
+      id: "report",
+      number: "3",
+      title: "리포트 확인",
+      image: {
+        src: "/images/result-paragraphs.webp",
+        alt: "학습 결과: 읽기 시간과 문단별로 오래 머문 비율 (예시)",
+        width: 720,
+        height: 576,
+      },
+      // 캡처 속 수치를 바꾼 예시 값이라 반드시 함께 표기한다 (STYLE_GUIDE 8장)
+      caption: "결과 화면은 예시예요.",
+    },
+  ] satisfies EyeTrackingStep[],
+  reportTitle: "리포트에서 확인할 수 있어요",
+  reportItems: [
+    {
+      id: "dwell-time",
+      icon: "chart",
+      title: "문단별 시선 체류 시간",
+      description: "어느 문단에 시선이 오래 머물렀는지 막대그래프로 봐요.",
+    },
+    {
+      id: "key-sentences",
+      icon: "search",
+      title: "핵심 문장 3가지 비교",
+      description: "내가 고른 문장 · 정답 근거 문장 · 가장 오래 본 문장을 나란히 봐요.",
+    },
+    {
+      id: "rereading",
+      icon: "rewind",
+      title: "다시 읽은 구간",
+      description: "돌아가 읽은 곳이 어디였는지 문단 단위로 남아요.",
+    },
+  ] satisfies IconTextItem[],
+};
+
+/* 화면 4 — 왜 천지문으로 학습할까요? */
+
+export type ApplyStep = {
+  id: string;
+  icon: HomeIconName;
+  lines: readonly string[];
+};
+
+export const APPLY_LEARNING = {
+  tag: "왜 천지문으로 학습할까요?",
+  titleLines: [
+    { id: "line-1", before: "해설에서 배운 것을," },
+    { id: "line-2", highlight: "내 읽기", after: "에 적용할 수 있도록" },
+  ] satisfies HighlightedLine[],
+  description: "내가 놓친 부분을 확인하고, 다음 지문에서 점검할 기준을 찾아요.",
+  character: CHARACTER_IMAGE,
+  flowTitle: "핵심 문장을 다르게 골랐다면?",
+  flowSteps: [
+    { id: "compare", icon: "note", lines: ["정답 문장·", "해설 비교"] },
+    { id: "check-record", icon: "search", lines: ["내 읽기", "기록 확인"] },
+    { id: "apply-next", icon: "seed", lines: ["다음 지문에", "적용"] },
+  ] satisfies ApplyStep[],
+  notice: "시선 기록은 정오답·해설과 함께 살펴보는 학습 자료예요.",
+  habitTitleLines: [
+    { id: "line-1", before: "오늘의 한 지문을 내일도 이어가도록, ", highlight: "읽는 습관도 차곡차곡" },
+  ] satisfies HighlightedLine[],
+  habits: [
+    { id: "daily-passage", icon: "book", title: "오늘의 지문", description: "매일 새로운 기출 지문으로 꾸준히 읽어요." },
+    { id: "streak-flame", icon: "flame", title: "연속 학습 불꽃", description: "매일 학습을 이어가는 습관을 만들어요." },
+    { id: "seed-challenge", icon: "trophy", title: "씨앗과 챌린지", description: "작은 미션을 완료하며 학습을 이어가요." },
+  ] satisfies IconTextItem[],
+};
+
+/* 화면 5 — 천지문을 만든 기술 */
+
+export const TECHNOLOGY = {
+  tag: "천지문을 만든 기술",
+  titleLines: [{ id: "line-1", before: "시선추적 전문기업 ", highlight: "비주얼캠프" }] satisfies HighlightedLine[],
+  achievements: [
+    { id: "assessment-data", icon: "folder", title: "30만 명+", description: "누적 문해력 평가 데이터" },
+    {
+      id: "institutions",
+      icon: "school",
+      title: "1,500여 곳",
+      description: "문해력 솔루션 공급 교육기관 (초·중·고 500여 곳 포함)",
+    },
+    { id: "award", icon: "medal", title: "최우수상", description: "MWC 2021 글로모어워즈 모바일 시선추적 상용화" },
+  ] satisfies IconTextItem[],
+  // 비주얼캠프 실적이 천지문 실적처럼 보이지 않게 같은 화면에 붙인다 (SPEC 3장)
+  notice: "비주얼캠프 문해력 솔루션 전체 실적이며, 천지문 이용자·성적 개선 인원과는 다릅니다. 출처: 동행일보, ITWorld",
+};
+
+export const FINAL_CTA = {
+  title: "오늘 한 지문, 내 읽기부터 확인해 볼까요?",
+  description: "앱 다운로드 · 7일 발자국 챌린지 신청",
+  character: CHARACTER_IMAGE,
+  appCta: { href: APP_STORE_LINK.href, label: "Google Play에서 받기" } satisfies NavigationItem,
+  challengeCta: { href: `${EVENT_PATH}#${APPLY_SECTION_ID}`, label: "챌린지 신청" } satisfies NavigationItem,
+};

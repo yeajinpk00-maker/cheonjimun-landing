@@ -1,30 +1,8 @@
-// 보상 목록·발자국 선물 표시용 선 아이콘 — 아이콘 패키지 없이 인라인 SVG로 그리고, 색은 글자 색(currentColor)을 따른다
-// 모두 장식이라 aria-hidden. 뜻은 옆의 제목·보상 칩 글자와 트랙 이름이 전달한다 (STYLE_GUIDE 6장)
+// 보상 목록·발자국 선물 표시용 선 아이콘. 뜻은 옆의 제목·보상 칩 글자와 트랙 이름이 전달한다 (STYLE_GUIDE 6장)
 import type { ReactNode } from "react";
 
+import { type IconProps, LineIcon } from "@/components/ui/LineIcon";
 import type { RewardIconName } from "@/content/event";
-
-type IconProps = {
-  className?: string;
-};
-
-function LineIcon({ className, children }: IconProps & { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      {children}
-    </svg>
-  );
-}
 
 /** 씨앗(새싹) */
 export function SeedIcon({ className }: IconProps) {

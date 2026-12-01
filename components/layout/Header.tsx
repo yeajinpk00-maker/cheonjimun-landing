@@ -1,31 +1,34 @@
-// 모든 페이지 상단 — 로고, 메뉴(768px 이상), 챌린지 CTA. 현재 경로에 따라 달라지는 메뉴 표시·CTA 주소만 클라이언트 컴포넌트가 맡는다
+// 모든 페이지 상단 — 로고(→ `/`), 앱 메뉴(표시용), CTA. 데스크톱에서는 화면 위에 붙어 있다 (SPEC 5장, STYLE_GUIDE 4장)
+// 모바일은 1줄 로고 + CTA, 2줄 앱 메뉴. 768 이상은 한 줄(로고 · 메뉴 · CTA)
+import Image from "next/image";
 import Link from "next/link";
 
+import { AppMenu } from "@/components/layout/AppMenu";
 import { HeaderCtaLink } from "@/components/layout/HeaderCtaLink";
-import { NavigationLink } from "@/components/layout/NavigationLink";
 import { Container } from "@/components/ui/Container";
-import { NAVIGATION_ITEMS, SITE_NAME } from "@/content/site";
+import { LOGO_CHARACTER_IMAGE } from "@/content/home";
+import { HOME_PATH, SITE_NAME } from "@/content/site";
 
 export function Header() {
+  // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, 화면 섹션의 scroll-mt-header와 정확히 맞춘다
   return (
-    <header className="border-b border-line">
-      <Container className="flex items-center justify-between gap-4 py-3">
-        <Link href="/" className="text-title-2 font-extrabold text-ink">
+    <header className="border-b border-line bg-white lg:sticky lg:top-0 lg:z-10 lg:h-header">
+      <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:h-full lg:py-0">
+        <Link href={HOME_PATH} className="flex items-center gap-2 text-title-2 font-extrabold text-ink">
+          {/* 원본 비율(788:712)에 가까운 짝수 칸 36×32 안에 맞춘다. 장식이라 링크 이름은 "천지문" 글자가 전달 */}
+          <Image
+            src={LOGO_CHARACTER_IMAGE.src}
+            alt={LOGO_CHARACTER_IMAGE.alt}
+            width={LOGO_CHARACTER_IMAGE.width}
+            height={LOGO_CHARACTER_IMAGE.height}
+            sizes="36px"
+            preload
+            className="h-8 w-9 object-contain"
+          />
           {SITE_NAME}
         </Link>
-        <div className="flex items-center gap-8">
-          {/* 메뉴가 2개뿐이라 모바일은 햄버거 없이 숨기고 푸터 링크로 이동한다 (STYLE_GUIDE 4장) */}
-          <nav aria-label="주요 메뉴" className="hidden md:block">
-            <ul className="flex items-center gap-8">
-              {NAVIGATION_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <NavigationLink href={item.href}>{item.label}</NavigationLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <HeaderCtaLink />
-        </div>
+        <AppMenu className="order-last w-full md:order-none md:w-auto" />
+        <HeaderCtaLink />
       </Container>
     </header>
   );

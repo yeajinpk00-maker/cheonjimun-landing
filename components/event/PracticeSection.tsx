@@ -1,4 +1,4 @@
-// `/event` 연습 내용 — 첫 화면 바로 아래. 챌린지가 연습하는 두 가지(이해 확인·읽은 날 기록)와 근거 연구 (SPEC 5-2, 3장 외부 근거)
+// `/event` 연습 내용 — 첫 화면 바로 아래. 챌린지가 연습하는 두 가지(이해 확인·읽은 날 기록) (SPEC 5-2)
 // 아래 참여 방법 섹션이 연보라라 이 섹션은 흰 배경 + 연보라 카드로 구분한다. 데스크톱 2열, 모바일 세로
 import type { ReactNode } from "react";
 
@@ -9,7 +9,6 @@ import { Pill } from "@/components/ui/Pill";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PRACTICE, REWARD, type PracticeCard as PracticeCardContent } from "@/content/event";
-import { NEW_TAB_NOTICE } from "@/content/site";
 
 const PRACTICE_TITLE_ID = "practice-title";
 
@@ -28,15 +27,6 @@ function PracticeCard({ card, visual }: PracticeCardProps) {
         {/* 연보라 면 위라 보조 글자도 ink로 쓴다 (STYLE_GUIDE 2장) */}
         <p className="text-body text-ink">{card.description}</p>
       </div>
-      <a
-        href={card.source.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-auto text-caption text-ink underline underline-offset-2 transition-colors duration-150 hover:text-primary"
-      >
-        출처: {card.source.label}
-        <span className="sr-only"> {NEW_TAB_NOTICE}</span>
-      </a>
     </Card>
   );
 }
@@ -77,7 +67,6 @@ export function PracticeSection() {
           />
         </li>
       </ul>
-      <p className="mt-6 text-caption text-ink-sub">{PRACTICE.note}</p>
     </Section>
   );
 }

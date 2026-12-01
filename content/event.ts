@@ -28,6 +28,8 @@ export type RewardMilestone = {
   day: number;
   title: string;
   rewards: readonly string[];
+  // 보상을 어디에 쓰는지 한 문장. `/event` 보상 카드에만 보이고 `/` 보상 띠에는 쓰지 않는다
+  description: string;
   icon: RewardIconName;
 };
 
@@ -63,19 +65,12 @@ export const EVENT_HERO = {
 
 export const FOOTPRINT_DAY_COUNT = 7;
 
-export type ExternalSource = {
-  label: string;
-  href: string;
-};
-
 export type PracticeCard = {
   title: string;
   description: string;
-  // 카드 내용의 근거 연구. 화면에 출처로 표기하고 새 탭 외부 링크로 연결한다 (SPEC 3장 외부 근거)
-  source: ExternalSource;
 };
 
-/** 첫 화면 아래 "일주일 동안 무엇을 연습할까요?" — 챌린지가 연습하는 두 가지와 근거 연구 (SPEC 5-2) */
+/** 첫 화면 아래 "일주일 동안 무엇을 연습할까요?" — 챌린지가 연습하는 두 가지 (SPEC 5-2) */
 export const PRACTICE = {
   tag: "천지문 7일 발자국 챌린지",
   title: "일주일 동안 무엇을 연습할까요?",
@@ -83,20 +78,11 @@ export const PRACTICE = {
   comprehension: {
     title: "읽고 이해한 내용을 확인해요",
     description: "지문을 읽고 문제를 풀며, 헷갈린 부분을 다시 살펴봐요.",
-    source: {
-      label: "미국 교육과학연구소(IES) 읽기 지도 가이드 · 2022",
-      href: "https://ies.ed.gov/ncee/wwc/PracticeGuide/29",
-    },
   } satisfies PracticeCard,
   record: {
     title: "읽은 날을 눈으로 확인해요",
     description: "발자국을 보며 오늘까지 읽은 날과 남은 날을 확인해요.",
-    source: {
-      label: "Harkin 외 · 목표 진행 점검 메타분석 · 2016",
-      href: "https://doi.org/10.1037/bul0000025",
-    },
   } satisfies PracticeCard,
-  note: "읽기 지도와 목표 점검에 관한 연구를 참고했어요.",
 };
 
 export const PARTICIPATION = {
@@ -140,11 +126,32 @@ export const REWARD = {
   exampleLabel: "학습 기록 예시",
 };
 
-/** 보상 단계 (SPEC 4장, 예시). 앱 "학습 챌린지" 목록처럼 아이콘 + 제목 + 보상 칩으로 보여준다 */
+/** 보상 단계 (SPEC 4장, 예시). 앱 "학습 챌린지" 목록처럼 아이콘 + 제목 + 보상 칩, 아래 보상 설명으로 보여준다 */
 export const REWARD_MILESTONES: readonly RewardMilestone[] = [
-  { id: "day-3", day: 3, title: "3일째", rewards: ["씨앗 10개"], icon: "seed" },
-  { id: "day-5", day: 5, title: "5일째", rewards: ["불꽃 복원권 2장"], icon: "flame" },
-  { id: "day-7", day: 7, title: "7일 완주", rewards: ["씨앗 15개", "챌린지 한정 프로필 테두리"], icon: "frame" },
+  {
+    id: "day-3",
+    day: 3,
+    title: "3일째",
+    rewards: ["씨앗 10개"],
+    description: "모은 씨앗은 상점에서 꾸미기·학습 도움 아이템으로 바꿀 수 있어요.",
+    icon: "seed",
+  },
+  {
+    id: "day-5",
+    day: 5,
+    title: "5일째",
+    rewards: ["불꽃 복원권 2장"],
+    description: "하루를 놓쳐도 불꽃 복원권으로 연속 학습 기록을 이어갈 수 있어요.",
+    icon: "flame",
+  },
+  {
+    id: "day-7",
+    day: 7,
+    title: "7일 완주",
+    rewards: ["씨앗 15개", "챌린지 한정 프로필 테두리"],
+    description: "완주한 친구만 받는 테두리로 내 프로필을 꾸며 보세요.",
+    icon: "frame",
+  },
 ];
 
 const REWARD_DAYS = REWARD_MILESTONES.map((milestone) => milestone.day);

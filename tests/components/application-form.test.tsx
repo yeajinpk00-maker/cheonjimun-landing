@@ -8,7 +8,7 @@ import { ApplicationForm } from "@/components/event/ApplicationForm";
 import { APPLICATION_SUCCESS_MESSAGE, NETWORK_ERROR_MESSAGE } from "@/lib/application/constants";
 import { APPLICATION_ERROR_MESSAGES } from "@/lib/application/schema";
 
-const VALID_INPUT = { nickname: "읽는새싹", email: "test@example.com", grade: "M2" };
+const VALID_INPUT = { nickname: "읽는새싹", email: "test@example.com", grade: "M2", gradeLabel: "중2" };
 
 const REQUIRED_FIELD_MESSAGES = [
   APPLICATION_ERROR_MESSAGES.nicknameRequired,
@@ -26,8 +26,8 @@ function getNicknameInput(): HTMLInputElement {
 function getEmailInput(): HTMLInputElement {
   return screen.getByLabelText<HTMLInputElement>("이메일");
 }
-function getGradeSelect(): HTMLSelectElement {
-  return screen.getByLabelText<HTMLSelectElement>("학년");
+function getGradeRadio(): HTMLInputElement {
+  return screen.getByRole<HTMLInputElement>("radio", { name: VALID_INPUT.gradeLabel });
 }
 function getSocraticCourseRadio(): HTMLInputElement {
   return screen.getByRole<HTMLInputElement>("radio", { name: /소크라테스 AI 코스/ });
@@ -42,7 +42,7 @@ function getSubmitButton(): HTMLButtonElement {
 async function fillValidForm(user: UserEvent) {
   await user.type(getNicknameInput(), VALID_INPUT.nickname);
   await user.type(getEmailInput(), VALID_INPUT.email);
-  await user.selectOptions(getGradeSelect(), VALID_INPUT.grade);
+  await user.click(getGradeRadio());
   await user.click(getSocraticCourseRadio());
   await user.click(getConsentCheckbox());
 }
@@ -148,7 +148,7 @@ describe("ApplicationForm", () => {
     expect(alert.textContent).toBe(NETWORK_ERROR_MESSAGE);
     expect(getNicknameInput().value).toBe(VALID_INPUT.nickname);
     expect(getEmailInput().value).toBe(VALID_INPUT.email);
-    expect(getGradeSelect().value).toBe(VALID_INPUT.grade);
+    expect(getGradeRadio().checked).toBe(true);
     expect(getSocraticCourseRadio().checked).toBe(true);
     expect(getConsentCheckbox().checked).toBe(true);
   });
@@ -166,7 +166,7 @@ describe("ApplicationForm", () => {
 
     expect(getNicknameInput().value).toBe("");
     expect(getEmailInput().value).toBe("");
-    expect(getGradeSelect().value).toBe("");
+    expect(getGradeRadio().checked).toBe(false);
     expect(getSocraticCourseRadio().checked).toBe(false);
     expect(getConsentCheckbox().checked).toBe(false);
   });

@@ -13,3 +13,8 @@ export function getDescribedBy(fieldId: string, { hasHelp, hasError }: { hasHelp
   const ids = [hasHelp && getHelpId(fieldId), hasError && getErrorId(fieldId)].filter(Boolean);
   return ids.length > 0 ? ids.join(" ") : undefined;
 }
+
+/** 라디오 묶음에서 선택지 하나의 id. 오류 시 첫 선택지로 포커스를 옮길 때도 쓴다 */
+export function getOptionId(groupId: string, value: string): string {
+  return `${groupId}-${value}`;
+}

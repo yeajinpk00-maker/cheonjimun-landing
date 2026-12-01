@@ -110,8 +110,8 @@
 
 | 토큰 | 값 | 쓰는 곳 |
 |---|---|---|
-| `radius-md` | 12px | 입력창, 라디오 옵션 |
-| `radius-lg` | 16px | 버튼 |
+| `radius-md` | 12px | 입력창 |
+| `radius-lg` | 16px | 버튼, 코스 선택 카드 |
 | `radius-xl` | 24px | 카드, 폼 박스 |
 | `radius-full` | 1000px | pill, 발자국 원 |
 | `shadow-card` | `0 4px 20px rgba(40,44,55,0.06)` | 연보라 배경 위 흰 카드(이벤트 카드, 폼)만 |
@@ -130,9 +130,9 @@
 | 발자국 7칸 | 원 36(모바일 <768)/48(768 이상), 원 사이 간격 최소 8. 완료 = `primary` + `white` 숫자, 미완료 = `primary-soft` + `primary` 숫자. 연보라 배경 위에서는 흰 카드(`shadow-card`) 안에 둔다. `/event` 보상 섹션에서만 쓴다 |
 | 문단 체류 막대 | 트랙 `primary-soft`, 채움 `primary`, 높이 10, `radius-full`, 오른쪽 % (`primary` 700). "예시" 표기 |
 | 입력창 | 높이 ≥ 48, **테두리 없이 `primary-soft` 면 채움**(앱 입력 방식), `radius-md`, 라벨은 위에(placeholder로 대체 금지). focus-visible = 공통 `primary` 2px 링 |
-| 오류 상태 | 입력·칩 묶음에 안쪽 2px `danger` 링, 문구 `danger`, `aria-invalid` + `aria-describedby` |
+| 오류 상태 | 입력칸·체크박스는 안쪽 2px `danger` 링. 학년 칩·코스 카드는 칩·카드마다가 아니라 **묶음 바깥에 링 하나**(2px `danger`, 간격 4) — 빨간 테두리가 여러 개 겹쳐 보이지 않게. 문구 `danger`, `aria-invalid` + `aria-describedby` |
 | 학년 칩 | 6개(중1~고3) 단일 선택. `fieldset` + `legend`, 실제 `input type=radio`는 시각적으로만 숨김(화살표 키 이동 유지). 높이 48, `radius-full`. 미선택 `primary-soft` + `primary` 글자, 선택 `primary` + `white` 글자. 포커스는 칩에 공통 링. 모바일 3열 / 768 이상 6열 |
-| 라디오 옵션(코스) | 카드형, 동그라미 숨김(라디오는 시각적으로만 숨김). 미선택 `surface`, 선택 = 안쪽 2px `primary` 링 + 배경 `primary-soft`(색과 테두리 두께로 함께 구분) |
+| 라디오 옵션(코스) | 카드형 `radius-lg`, 동그라미 숨김(라디오는 시각적으로만 숨김). 미선택 `surface`, 선택 = 안쪽 2px `primary` 링 + 배경 `primary-soft`(색과 테두리 두께로 함께 구분) |
 | 체크박스(동의) | 원형 24, 미선택 `white` + 2px `ink-sub` 테두리(4.98:1), 선택 `primary` 채움 + 흰 체크(장식 SVG) |
 | 신청 버튼 | 주 버튼과 같되 `radius-full`(알약형) |
 | 필터 칩(표시용) | 지문 섹션의 "내게 맞는 글 찾기" 예시. 누를 수 없으므로 button·hover·cursor 없음. 선택 `primary` + `white`, 나머지 `white` + `ink-sub`. 선택 상태는 시각적으로 숨긴 "선택됨" 글자로 스크린리더에도 전달 |

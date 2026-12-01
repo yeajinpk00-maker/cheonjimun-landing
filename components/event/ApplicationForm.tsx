@@ -4,15 +4,16 @@
 import { useEffect, useState, type FormEvent } from "react";
 
 import { ApplicationSuccess } from "@/components/event/ApplicationSuccess";
-import { CourseOptions, getCourseOptionId } from "@/components/event/CourseOptions";
+import { CourseOptions } from "@/components/event/CourseOptions";
 import { GradeField } from "@/components/event/GradeField";
 import { PrivacyConsentField } from "@/components/event/PrivacyConsentField";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { getOptionId } from "@/components/ui/form-field-ids";
 import { TextField } from "@/components/ui/TextField";
 import { APPLICATION_FORM } from "@/content/event";
 import { useApplicationForm, type SubmitOutcome } from "@/hooks/use-application-form";
-import { COURSES } from "@/lib/application/constants";
+import { COURSES, GRADES } from "@/lib/application/constants";
 import type { ApplicationField } from "@/lib/application/validate-application";
 
 const FIELD_IDS = {
@@ -26,10 +27,11 @@ const FIELD_IDS = {
 const SUBMIT_BUTTON_ID = "application-submit";
 const SUCCESS_TITLE_ID = "application-success-title";
 
-// 코스는 그룹이라 포커스를 받을 수 없어 첫 번째 라디오로 보낸다
+// 학년·코스는 묶음(fieldset)이라 포커스를 받을 수 없어 첫 번째 라디오로 보낸다
 const FOCUS_TARGET_IDS: Record<ApplicationField, string> = {
   ...FIELD_IDS,
-  course: getCourseOptionId(FIELD_IDS.course, COURSES[0].value),
+  grade: getOptionId(FIELD_IDS.grade, GRADES[0].value),
+  course: getOptionId(FIELD_IDS.course, COURSES[0].value),
 };
 
 /** 제출 결과마다 포커스를 옮길 요소. 공통 오류는 버튼이 비활성화되며 잃은 포커스를 버튼으로 되돌린다 */
@@ -74,7 +76,7 @@ export function ApplicationForm() {
 
   return (
     // 섹션 제목과 같은 왼쪽 선에 맞춘다 (가운데 정렬하면 넓은 화면에서 제목과 어긋난다)
-    <Card variant={status === "success" ? "success" : "elevated"} className="mt-8 w-full max-w-140 md:mt-10">
+    <Card variant={status === "success" ? "success" : "elevated"} className="w-full max-w-140">
       {/* 성공 안내가 나타날 때 읽히도록 상태 영역은 항상 그려 둔다 */}
       <div role="status">
         {status === "success" && serverMessage && (
@@ -110,7 +112,7 @@ export function ApplicationForm() {
           />
 
           <GradeField
-            id={FIELD_IDS.grade}
+            groupId={FIELD_IDS.grade}
             value={values.grade}
             error={fieldErrors.grade}
             onChange={(grade) => updateField("grade", grade)}
@@ -137,7 +139,7 @@ export function ApplicationForm() {
                 <p className="mb-3 text-body font-bold text-danger">{serverMessage}</p>
               )}
             </div>
-            <Button id={SUBMIT_BUTTON_ID} type="submit" isDisabled={isSubmitting} className="w-full">
+            <Button id={SUBMIT_BUTTON_ID} type="submit" shape="pill" isDisabled={isSubmitting} className="w-full">
               {isSubmitting ? APPLICATION_FORM.submit.submittingLabel : APPLICATION_FORM.submit.label}
             </Button>
           </div>

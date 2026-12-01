@@ -98,12 +98,20 @@ export const UNDER_14_NOTICE = "만 14세 미만은 보호자의 동의를 받�
 export const APPLICATION_FORM = {
   nickname: { label: "닉네임", help: `${NICKNAME_MIN_LENGTH}~${NICKNAME_MAX_LENGTH}자로 입력해 주세요.` },
   email: { label: "이메일", help: "테스트용 이메일을 입력해 주세요." },
-  grade: { label: "학년", placeholder: "학년을 선택해 주세요" },
+  grade: { legend: "학년" },
   course: { legend: "코스" },
   privacyConsent: { label: "[필수] 챌린지 안내를 위한 개인정보(닉네임, 이메일, 학년) 수집·이용에 동의해요." },
   submit: { label: "신청하기", submittingLabel: "신청 중…" },
   success: { title: "신청이 확인되었어요", resetLabel: "다시 신청하기" },
 };
+
+// 신청 완료 화면의 캐릭터 — 장식이라 alt는 비운다(완료 안내는 제목·본문 글자가 전달). 표시 크기 160×144 (STYLE_GUIDE 8장)
+export const SUCCESS_CHARACTER_IMAGE = {
+  src: "/images/character-reading.webp",
+  alt: "",
+  width: 788,
+  height: 712,
+} satisfies ImageAsset;
 
 export const NOTICE = {
   title: "유의사항",

@@ -1,4 +1,4 @@
-// `/event` 보상 — 위: "예시" pill + 선물 칸이 표시된 7일 발자국, 아래: 보상 단계 목록(데스크톱 3열)
+// `/event` 보상 — 위: "학습 기록 예시" pill + 진행 상태·선물 칸이 표시된 7칸 트랙, 아래: 보상 단계 목록(데스크톱 3열)
 import { FootprintTrack } from "@/components/event/FootprintTrack";
 import { RewardMilestoneItem } from "@/components/event/RewardMilestoneItem";
 import { Pill } from "@/components/ui/Pill";

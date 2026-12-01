@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
-import { APPLICATION_FORM, SUCCESS_CHARACTER_IMAGE } from "@/content/event";
+import { APPLICATION_FORM, EVENT_CHARACTER_IMAGE } from "@/content/event";
 
 // 표시 크기 160×144와 같은 값으로 맞춰 필요한 크기의 이미지만 받는다
 const SUCCESS_CHARACTER_SIZES = "160px";
@@ -20,10 +20,10 @@ export function ApplicationSuccess({ titleId, message, onReset }: ApplicationSuc
     <div className="flex flex-col items-start gap-4 text-success transition-opacity duration-200 ease-out starting:opacity-0">
       {/* 원본 비율(788:712)대로 높이를 계산하면 소수 px가 되므로 160×144 칸을 정하고 그 안에 맞춘다 */}
       <Image
-        src={SUCCESS_CHARACTER_IMAGE.src}
-        alt={SUCCESS_CHARACTER_IMAGE.alt}
-        width={SUCCESS_CHARACTER_IMAGE.width}
-        height={SUCCESS_CHARACTER_IMAGE.height}
+        src={EVENT_CHARACTER_IMAGE.src}
+        alt={EVENT_CHARACTER_IMAGE.alt}
+        width={EVENT_CHARACTER_IMAGE.width}
+        height={EVENT_CHARACTER_IMAGE.height}
         sizes={SUCCESS_CHARACTER_SIZES}
         className="h-36 w-40 object-contain"
       />

@@ -1,4 +1,4 @@
-// 보상 목록·발자국 선물 표시용 선 아이콘. 뜻은 옆의 제목·보상 칩 글자와 트랙 이름이 전달한다 (STYLE_GUIDE 6장)
+// 보상 목록·학습 기록 트랙(선물·완료 체크)용 선 아이콘. 뜻은 옆의 제목·보상 칩 글자와 트랙 이름이 전달한다 (STYLE_GUIDE 6장)
 import type { ReactNode } from "react";
 
 import { type IconProps, LineIcon } from "@/components/ui/LineIcon";
@@ -43,6 +43,15 @@ export function GiftIcon({ className }: IconProps) {
       <path d="M5 14v6h14v-6" />
       <path d="M12 10v10" />
       <path d="M12 10c-2 0-4-1-4-3s3-1 4 3c1-4 4-5 4-3s-2 3-4 3Z" />
+    </LineIcon>
+  );
+}
+
+/** 체크(학습 기록 트랙의 완료 칸) */
+export function CheckIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="m5 12 5 5 9-10" />
     </LineIcon>
   );
 }

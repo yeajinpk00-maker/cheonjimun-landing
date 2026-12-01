@@ -3,11 +3,15 @@ import type { ImageAsset } from "@/content/home";
 import { DEMO_NOTICE, type NavigationItem } from "@/content/site";
 import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/lib/application/constants";
 
+// 아이콘 모양은 컴포넌트(event-icons)가 그리고, 문구 쪽은 어떤 아이콘인지 이름만 고른다
+export type ParticipationIconName = "graduation-cap" | "open-book" | "footprints";
+
 export type ParticipationStep = {
   id: string;
   label: string;
   title: string;
   description: string;
+  icon: ParticipationIconName;
 };
 
 export type SummaryItem = {
@@ -30,6 +34,14 @@ export type RewardMilestone = {
 // 첫 화면 "지금 신청하기" 링크와 신청 섹션 id가 같은 값을 쓰도록 상수로 둔다
 export const APPLY_SECTION_ID = "apply";
 
+// 첫 화면(휴대폰 옆)과 신청 완료 화면의 캐릭터 — 장식이라 alt는 비운다(뜻은 옆 글자가 전달) (STYLE_GUIDE 8장)
+export const EVENT_CHARACTER_IMAGE = {
+  src: "/images/character-reading.webp",
+  alt: "",
+  width: 788,
+  height: 712,
+} satisfies ImageAsset;
+
 export const EVENT_HERO = {
   label: "하루 한 지문",
   title: "7일 발자국 챌린지",
@@ -46,6 +58,7 @@ export const EVENT_HERO = {
     width: 720,
     height: 1242,
   } satisfies ImageAsset,
+  character: EVENT_CHARACTER_IMAGE,
 };
 
 export const FOOTPRINT_DAY_COUNT = 7;
@@ -56,9 +69,27 @@ export const PARTICIPATION = {
 };
 
 export const PARTICIPATION_STEPS: readonly ParticipationStep[] = [
-  { id: "sign-up", label: "STEP 1", title: "신청하기", description: "학년과 코스를 골라 신청해요." },
-  { id: "daily-reading", label: "STEP 2", title: "하루 한 지문", description: "눈을 맞추고 매일 지문 한 편을 읽어요." },
-  { id: "complete", label: "STEP 3", title: "7일 발자국 완성", description: "일주일 7칸을 모두 채우면 완주예요." },
+  {
+    id: "sign-up",
+    label: "STEP 1",
+    title: "신청하기",
+    description: "학년과 코스를 골라 신청해요.",
+    icon: "graduation-cap",
+  },
+  {
+    id: "daily-reading",
+    label: "STEP 2",
+    title: "하루 한 지문",
+    description: "눈을 맞추고 매일 지문 한 편을 읽어요.",
+    icon: "open-book",
+  },
+  {
+    id: "complete",
+    label: "STEP 3",
+    title: "7일 발자국 완성",
+    description: "일주일 7칸을 모두 채우면 완주예요.",
+    icon: "footprints",
+  },
 ];
 
 export const COURSE_SECTION = {
@@ -68,9 +99,9 @@ export const COURSE_SECTION = {
 
 export const REWARD = {
   label: "보상",
-  title: "완주하면 받아요",
-  // 보상은 확정된 내용이 아니라 예시이므로 화면에 반드시 "예시"를 함께 표시한다 (SPEC 4장)
-  exampleLabel: "예시",
+  title: "오늘 한 칸, 일주일이면 일곱 칸",
+  // 트랙의 진행 상태와 보상은 확정된 내용이 아니라 예시이므로 화면에 반드시 "예시"를 함께 표시한다 (SPEC 4장)
+  exampleLabel: "학습 기록 예시",
 };
 
 /** 보상 단계 (SPEC 4장, 예시). 앱 "학습 챌린지" 목록처럼 아이콘 + 제목 + 보상 칩으로 보여준다 */
@@ -82,8 +113,15 @@ export const REWARD_MILESTONES: readonly RewardMilestone[] = [
 
 const REWARD_DAYS = REWARD_MILESTONES.map((milestone) => milestone.day);
 
-// 발자국 원 7개는 장식이라 하나의 이름으로만 읽히게 하고, 선물 표시가 있는 칸도 이름에 함께 적는다
-export const FOOTPRINT_TRACK_LABEL = `${FOOTPRINT_DAY_COUNT}일 발자국 ${FOOTPRINT_DAY_COUNT}칸, ${REWARD_DAYS.join("·")}일차에 보상`;
+/** 학습 기록 트랙 예시 상태 — 3칸 완료, 오늘 4일차 (진행 데이터가 없는 소개용 예시, SPEC 5-2) */
+export const FOOTPRINT_EXAMPLE = {
+  completedDayCount: 3,
+  todayDay: 4,
+  todayLabel: "오늘",
+};
+
+// 원 7개는 장식이라 하나의 이름으로만 읽히게 하고, 진행 상태와 선물 표시가 있는 칸도 이름에 함께 적는다
+export const FOOTPRINT_TRACK_LABEL = `학습 기록 예시: ${FOOTPRINT_DAY_COUNT}칸 중 ${FOOTPRINT_EXAMPLE.completedDayCount}칸 완료, ${FOOTPRINT_EXAMPLE.todayLabel}은 ${FOOTPRINT_EXAMPLE.todayDay}일차. ${REWARD_DAYS.join("·")}일차에 보상`;
 
 export const APPLY = {
   label: "신청",
@@ -104,14 +142,6 @@ export const APPLICATION_FORM = {
   submit: { label: "신청하기", submittingLabel: "신청 중…" },
   success: { title: "신청이 확인되었어요", resetLabel: "다시 신청하기" },
 };
-
-// 신청 완료 화면의 캐릭터 — 장식이라 alt는 비운다(완료 안내는 제목·본문 글자가 전달). 표시 크기 160×144 (STYLE_GUIDE 8장)
-export const SUCCESS_CHARACTER_IMAGE = {
-  src: "/images/character-reading.webp",
-  alt: "",
-  width: 788,
-  height: 712,
-} satisfies ImageAsset;
 
 export const NOTICE = {
   title: "유의사항",

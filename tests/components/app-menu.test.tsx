@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// 헤더 펼침 메뉴 테스트 — 포커스로 열리고, Esc로 닫히며 포커스가 상위 메뉴로 돌아오는지 확인한다 (SPEC 8장 헤더 펼침 메뉴)
+// 헤더 펼침 메뉴 테스트 — 포커스로 열리고, Esc로 닫히며 포커스가 상위 메뉴로 돌아오고, 탐색 분야의 학교급·학년이 펼쳐지는지 확인한다 (SPEC 8장 헤더 펼침 메뉴)
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -53,5 +53,21 @@ describe("AppMenu", () => {
 
     expect(journeyButton.getAttribute("aria-expanded")).toBe("false");
     expect(journeyButton).toBe(document.activeElement);
+  });
+
+  it("탐색 분야 → 학교급을 누르면 그 아래 학년 버튼이 보이고 두 버튼의 aria-expanded가 true가 된다", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    // 접힌 단계는 hidden이라 처음에는 학년 버튼이 없다
+    expect(screen.queryByRole("button", { name: "중2" })).toBeNull();
+
+    const humanitiesButton = screen.getByRole("button", { name: "인문" });
+    await user.click(humanitiesButton);
+    const middleSchoolButton = screen.getByRole("button", { name: "중등" });
+    await user.click(middleSchoolButton);
+
+    expect(screen.getByRole("button", { name: "중2" })).toBeDefined();
+    expect(humanitiesButton.getAttribute("aria-expanded")).toBe("true");
+    expect(middleSchoolButton.getAttribute("aria-expanded")).toBe("true");
   });
 });

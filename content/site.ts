@@ -1,4 +1,5 @@
 // 사이트 공통 문구·링크 — 헤더 앱 메뉴(상위·하위)·보조 링크·CTA, 푸터 링크·고지, 앱 링크, 기본 metadata
+import { GRADES } from "@/lib/application/constants";
 
 export type NavigationItem = {
   href: string;
@@ -26,7 +27,26 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
 export type AppSubMenuItem = {
   id: string;
   label: string;
+  /** 누르면 같은 열 아래로 학교급 → 학년 2단계 선택을 펼친다 (탐색 분야) */
+  hasGradeSteps?: boolean;
 };
+
+export type SchoolLevel = {
+  id: string;
+  label: string;
+  grades: readonly string[];
+};
+
+// 학년 라벨은 신청 폼과 같은 GRADES에서 가져와 글자를 맞춘다. API 값(M1 등)은 메뉴에 쓰지 않는다
+function getGradeLabels(valuePrefix: string): string[] {
+  return GRADES.filter((grade) => grade.value.startsWith(valuePrefix)).map((grade) => grade.label);
+}
+
+/** 탐색 분야 아래 학교급 → 학년 묶음 (메뉴 전용 구조, SPEC 5장) */
+export const SCHOOL_LEVELS: readonly SchoolLevel[] = [
+  { id: "middle", label: "중등", grades: getGradeLabels("M") },
+  { id: "high", label: "고등", grades: getGradeLabels("H") },
+];
 
 export type AppMenuItem = {
   id: string;
@@ -48,7 +68,7 @@ export const APP_MENU = {
       subItems: [
         { id: "journey-forest", label: "나의 숲" },
         { id: "journey-growth", label: "나의 성장" },
-        { id: "journey-study-info", label: "학습 정보" },
+        { id: "journey-study-direction", label: "학습 방향" },
         { id: "journey-quest", label: "퀘스트" },
         { id: "journey-challenge", label: "챌린지" },
       ],
@@ -57,12 +77,12 @@ export const APP_MENU = {
       id: "explore",
       label: "탐색",
       subItems: [
-        { id: "explore-humanities", label: "인문" },
-        { id: "explore-society", label: "사회" },
-        { id: "explore-science", label: "과학" },
-        { id: "explore-technology", label: "기술" },
-        { id: "explore-art", label: "예술" },
-        { id: "explore-convergence", label: "융합" },
+        { id: "explore-humanities", label: "인문", hasGradeSteps: true },
+        { id: "explore-society", label: "사회", hasGradeSteps: true },
+        { id: "explore-science", label: "과학", hasGradeSteps: true },
+        { id: "explore-technology", label: "기술", hasGradeSteps: true },
+        { id: "explore-art", label: "예술", hasGradeSteps: true },
+        { id: "explore-convergence", label: "융합", hasGradeSteps: true },
       ],
     },
     { id: "group", label: "그룹", subItems: [{ id: "group-mine", label: "나의 그룹" }] },

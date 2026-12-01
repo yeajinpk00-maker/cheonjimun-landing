@@ -4,7 +4,8 @@
 import Link from "next/link";
 import type { PointerEvent } from "react";
 
-import { MENU_PANEL_VISIBILITY_CLASS_NAMES } from "@/components/layout/app-menu-class-names";
+import { AppMenuFieldItem, type FieldStepControls } from "@/components/layout/AppMenuFieldItem";
+import { MENU_PANEL_VISIBILITY_CLASS_NAMES, SUB_ITEM_CLASS_NAME } from "@/components/layout/app-menu-class-names";
 import type { AppMenuItem as AppMenuItemContent } from "@/content/site";
 import { cn } from "@/lib/utils/cn";
 
@@ -16,6 +17,8 @@ type AppMenuItemProps = {
   isMenuOpen: boolean;
   isActive: boolean;
   registerTopItem: (element: HTMLElement | null) => void;
+  // 탐색 분야의 학교급·학년 펼침 상태와 핸들러
+  fieldSteps: FieldStepControls;
   onPointerEnter: (event: PointerEvent) => void;
   onFocus: () => void;
   onUnavailableSelect: () => void;
@@ -27,6 +30,7 @@ export function AppMenuItem({
   isMenuOpen,
   isActive,
   registerTopItem,
+  fieldSteps,
   onPointerEnter,
   onFocus,
   onUnavailableSelect,
@@ -86,13 +90,17 @@ export function AppMenuItem({
           >
             {item.subItems.map((subItem) => (
               <li key={subItem.id}>
-                <button
-                  type="button"
-                  className="block w-full cursor-pointer rounded-md px-3 py-2 text-center text-label whitespace-nowrap text-ink-sub transition-colors duration-150 hover:bg-surface hover:text-primary focus-visible:bg-surface focus-visible:text-primary"
-                  onClick={onUnavailableSelect}
-                >
-                  {subItem.label}
-                </button>
+                {subItem.hasGradeSteps ? (
+                  <AppMenuFieldItem field={subItem} steps={fieldSteps} onUnavailableSelect={onUnavailableSelect} />
+                ) : (
+                  <button
+                    type="button"
+                    className={cn(SUB_ITEM_CLASS_NAME, "text-ink-sub")}
+                    onClick={onUnavailableSelect}
+                  >
+                    {subItem.label}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

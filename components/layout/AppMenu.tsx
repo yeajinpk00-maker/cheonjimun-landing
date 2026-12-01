@@ -38,7 +38,8 @@ export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
           menu.isOpen ? MENU_PANEL_VISIBILITY_CLASS_NAMES.open : MENU_PANEL_VISIBILITY_CLASS_NAMES.closed,
         )}
       />
-      <ul className="flex items-center justify-between md:gap-1 lg:h-full">
+      {/* 데스크톱은 같은 폭 열(1fr) — 열 폭은 가장 넓은 열(상위 또는 하위 메뉴)에 맞춰져 상위 줄 간격이 고르다 */}
+      <ul className="flex items-center justify-between md:gap-1 lg:grid lg:h-full lg:auto-cols-fr lg:grid-flow-col">
         {APP_MENU.items.map((item) => (
           <AppMenuItem
             key={item.id}

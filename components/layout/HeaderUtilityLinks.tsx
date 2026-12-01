@@ -14,7 +14,8 @@ export function HeaderUtilityLinks({ onUnavailableSelect, className }: HeaderUti
     <ul aria-label={HEADER_UTILITY_LINKS.label} className={cn("items-center", className)}>
       {HEADER_UTILITY_LINKS.items.map((item, index) => (
         <li key={item.id} className="flex items-center">
-          {index > 0 && <span aria-hidden="true" className="h-3 w-px bg-line" />}
+          {/* 장식용 구분선이라 대비 기준은 적용하지 않고, line(흰 배경에서 거의 안 보임) 대신 ink-sub 30%를 쓴다 */}
+          {index > 0 && <span aria-hidden="true" className="h-3 w-px bg-ink-sub/30" />}
           <button
             type="button"
             className="cursor-pointer rounded-md px-2 py-1 text-caption whitespace-nowrap text-ink-sub transition-colors duration-150 hover:text-ink"

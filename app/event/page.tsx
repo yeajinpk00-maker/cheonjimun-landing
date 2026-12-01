@@ -5,6 +5,7 @@ import { CourseSection } from "@/components/event/CourseSection";
 import { EventHeroSection } from "@/components/event/EventHeroSection";
 import { NoticeSection } from "@/components/event/NoticeSection";
 import { ParticipationSection } from "@/components/event/ParticipationSection";
+import { PracticeSection } from "@/components/event/PracticeSection";
 import { RewardSection } from "@/components/event/RewardSection";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function EventPage() {
   return (
     <>
       <EventHeroSection />
+      <PracticeSection />
       <ParticipationSection />
       <CourseSection />
       <RewardSection />

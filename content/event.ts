@@ -63,6 +63,42 @@ export const EVENT_HERO = {
 
 export const FOOTPRINT_DAY_COUNT = 7;
 
+export type ExternalSource = {
+  label: string;
+  href: string;
+};
+
+export type PracticeCard = {
+  title: string;
+  description: string;
+  // 카드 내용의 근거 연구. 화면에 출처로 표기하고 새 탭 외부 링크로 연결한다 (SPEC 3장 외부 근거)
+  source: ExternalSource;
+};
+
+/** 첫 화면 아래 "일주일 동안 무엇을 연습할까요?" — 챌린지가 연습하는 두 가지와 근거 연구 (SPEC 5-2) */
+export const PRACTICE = {
+  tag: "천지문 7일 발자국 챌린지",
+  title: "일주일 동안 무엇을 연습할까요?",
+  description: "하루 한 지문을 읽고, 이해한 내용을 확인하고, 읽은 날을 기록해요.",
+  comprehension: {
+    title: "읽고 이해한 내용을 확인해요",
+    description: "지문을 읽고 문제를 풀며, 헷갈린 부분을 다시 살펴봐요.",
+    source: {
+      label: "미국 교육과학연구소(IES) 읽기 지도 가이드 · 2022",
+      href: "https://ies.ed.gov/ncee/wwc/PracticeGuide/29",
+    },
+  } satisfies PracticeCard,
+  record: {
+    title: "읽은 날을 눈으로 확인해요",
+    description: "발자국을 보며 오늘까지 읽은 날과 남은 날을 확인해요.",
+    source: {
+      label: "Harkin 외 · 목표 진행 점검 메타분석 · 2016",
+      href: "https://doi.org/10.1037/bul0000025",
+    },
+  } satisfies PracticeCard,
+  note: "읽기 지도와 목표 점검에 관한 연구를 참고했어요.",
+};
+
 export const PARTICIPATION = {
   label: "참여 방법",
   title: "하루 한 지문으로 7칸을 채워요",
@@ -121,6 +157,9 @@ export const FOOTPRINT_EXAMPLE = {
 };
 
 // 원 7개는 장식이라 하나의 이름으로만 읽히게 하고, 진행 상태와 선물 표시가 있는 칸도 이름에 함께 적는다
+// 연습 섹션의 작은 트랙은 "오늘"·선물 없이 완료 칸만 보여주므로 이름도 완료 칸만 적는다
+export const FOOTPRINT_SMALL_TRACK_LABEL = `학습 기록 예시: ${FOOTPRINT_DAY_COUNT}칸 중 ${FOOTPRINT_EXAMPLE.completedDayCount}칸 완료`;
+
 export const FOOTPRINT_TRACK_LABEL = `학습 기록 예시: ${FOOTPRINT_DAY_COUNT}칸 중 ${FOOTPRINT_EXAMPLE.completedDayCount}칸 완료, ${FOOTPRINT_EXAMPLE.todayLabel}은 ${FOOTPRINT_EXAMPLE.todayDay}일차. ${REWARD_DAYS.join("·")}일차에 보상`;
 
 export const APPLY = {

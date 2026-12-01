@@ -1,4 +1,4 @@
-// `/event` 참여 방법·코스 카드의 두 톤 아이콘(면 primary-soft + 선 primary)과 첫 화면 캐릭터 옆 반짝임 (STYLE_GUIDE 6장)
+// `/event` 연습·참여 방법·코스 카드의 두 톤 아이콘(면 primary-soft + 선 primary)과 첫 화면 캐릭터 옆 반짝임 (STYLE_GUIDE 6장)
 // 모두 장식이라 aria-hidden. 뜻은 옆 제목·설명 글자가 전달한다
 import type { ReactNode } from "react";
 
@@ -93,6 +93,19 @@ export function ChecklistDocumentIcon({ className }: IconProps) {
     <DuotoneIcon className={className}>
       <rect x="10" y="6" width="28" height="36" rx="4" className="fill-primary-soft" />
       <path d="m15 16 2 2 4-4M25 16h8M15 24l2 2 4-4M25 24h8M15 32l2 2 4-4M25 32h8" />
+    </DuotoneIcon>
+  );
+}
+
+/** 펼친 책 + 물음표 말풍선 (읽고 이해한 내용 확인) */
+export function BookQuestionIcon({ className }: IconProps) {
+  return (
+    <DuotoneIcon className={className}>
+      <path d="M24 26c-4-3-10-3-16-1v16c6-2 12-2 16 1Z" className="fill-primary-soft" />
+      <path d="M24 26c4-3 10-3 16-1v16c-6-2-12-2-16 1Z" className="fill-primary-soft" />
+      <path d="M30 4h10a6 6 0 0 1 0 12h-6l-4 4v-4a6 6 0 0 1 0-12Z" className="fill-primary-soft" />
+      <path d="M33 8.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 1.9" />
+      <circle cx="35" cy="14.5" r="0.5" className="fill-current" />
     </DuotoneIcon>
   );
 }

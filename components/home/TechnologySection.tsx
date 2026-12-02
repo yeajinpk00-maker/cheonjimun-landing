@@ -12,16 +12,27 @@ export function TechnologySection() {
   return (
     <HomeScreen titleId={TECHNOLOGY_TITLE_ID} tone="dark">
       <div className={SCREEN_STACK_CLASS_NAME}>
-        <ScreenHeading titleId={TECHNOLOGY_TITLE_ID} tag={TECHNOLOGY.tag} titleLines={TECHNOLOGY.titleLines} tone="dark" />
+        <ScreenHeading
+          titleId={TECHNOLOGY_TITLE_ID}
+          tag={TECHNOLOGY.tag}
+          titleLines={TECHNOLOGY.titleLines}
+          tone="dark"
+        />
         <div className="flex flex-col gap-3">
           <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
             {TECHNOLOGY.achievements.map((achievement) => {
               const Icon = HOME_ICONS[achievement.icon];
               return (
-                <li key={achievement.id} className="flex flex-col gap-2 rounded-xl bg-white/10 p-5 lg:p-7">
-                  <Icon className="size-8 text-primary-soft" />
-                  <p className="text-title-1 text-white">{achievement.title}</p>
-                  <p className="text-body text-primary-soft">{achievement.description}</p>
+                // 768 미만은 가로형(왼쪽 아이콘 | 오른쪽 숫자 + 설명)으로 카드 높이를 줄이고, 이상은 세로형 3열
+                <li
+                  key={achievement.id}
+                  className="flex items-center gap-4 rounded-xl bg-white/10 px-5 py-4 md:flex-col md:items-stretch md:gap-2 md:p-5 lg:p-7"
+                >
+                  <Icon className="size-8 shrink-0 text-primary-soft" />
+                  <div className="flex flex-col gap-1 md:gap-2">
+                    <p className="text-title-1 text-white">{achievement.title}</p>
+                    <p className="text-body text-primary-soft">{achievement.description}</p>
+                  </div>
                 </li>
               );
             })}

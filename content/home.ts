@@ -122,15 +122,13 @@ export const SERVICE_SLIDE = {
   source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
 };
 
-// 보상 계단의 보상 날 아래 짧은 글자. 보상 날은 REWARD_MILESTONES에서 정해, 보상 날이 바뀌면 글자도 따라 빠지거나 생긴다
-const REWARD_STAIR_CAPTIONS: Record<number, string> = {
-  3: "씨앗 10개",
-  5: "복원권 2장",
-  7: "완주 보상",
-};
+// 보상 계단의 보상 날 아래 글자. 보상 날은 REWARD_MILESTONES에서 정해, 보상 날이 바뀌면 글자도 따라 빠지거나 생긴다.
+// 보상 내용은 아래 띠에 있어 계단에서는 "보상"으로만 표시하고, 화면 낭독기 이름(stairs.label)에는 자세히 적는다
+const REWARD_STAIR_CAPTION = "보상";
 
 export type RewardStairStep = {
   day: number;
+  dayLabel: string;
   // 보상 날에만 있다
   rewardCaption?: string;
 };
@@ -138,7 +136,7 @@ export type RewardStairStep = {
 const REWARD_STAIR_STEPS: RewardStairStep[] = Array.from({ length: FOOTPRINT_DAY_COUNT }, (_, index) => {
   const day = index + 1;
   const isRewardDay = REWARD_MILESTONES.some((milestone) => milestone.day === day);
-  return { day, rewardCaption: isRewardDay ? REWARD_STAIR_CAPTIONS[day] : undefined };
+  return { day, dayLabel: `${day}일`, rewardCaption: isRewardDay ? REWARD_STAIR_CAPTION : undefined };
 });
 
 export const CHALLENGE_SLIDE = {

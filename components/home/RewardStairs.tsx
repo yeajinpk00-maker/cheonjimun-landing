@@ -56,7 +56,7 @@ export function RewardStairs() {
                   isRewardDay ? "bg-primary text-white" : "bg-white text-primary",
                 )}
               >
-                {step.day}
+                {step.dayLabel}
                 {isRewardDay && (
                   <span
                     aria-hidden="true"

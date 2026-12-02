@@ -160,6 +160,11 @@
 /* `/event` 신청을 마친 상태 — 완료 카드에 캐릭터가 있어 왼쪽 마스코트를 숨길 때 쓴다(폼 상태를 끌어올리지 않고 표시만 바꾼다) */
 @custom-variant apply-success (&:where([data-apply-screen]:has([data-application-status="success"]) *));
 
+/* 모바일 플로팅 버튼·끌어서 닫기 영역 — 화면 아래 여백 16 + 기기 아래 안전 영역(홈 표시줄 등) */
+@utility bottom-safe-4 {
+  bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
 @theme {
   /* family 이름은 위에서 불러온 pretendard CSS의 @font-face 이름과 같아야 한다 */
   --font-sans: "Pretendard Variable", system-ui, sans-serif;

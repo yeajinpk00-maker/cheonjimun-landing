@@ -1,13 +1,18 @@
 "use client";
 
 // 오른쪽 아래 플로팅 버튼 묶음 — 천지문 챗봇(모든 페이지) + 맨 위로(`/`만) (SPEC 5장, STYLE_GUIDE 6장)
-// 1280 미만은 콘텐츠(신청 폼 등)와 겹쳐 숨긴다. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
+// 1280 이상은 라벨 + 64 챗봇 + 48 맨 위로. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다.
+// 1024 미만은 라벨 없이 52 챗봇 + 36 맨 위로로 작게 두고, 챗봇을 길게 눌러 끌어 아래 가운데 닫기 영역에 놓으면 닫힌다.
+// 1024 미만은 신청 폼이 화면에 보이는 동안 숨겨 입력칸·신청하기 버튼을 가리지 않는다. 1024~1279는 콘텐츠와 겹쳐 숨긴다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { NoticeToast } from "@/components/ui/NoticeToast";
+import { APPLY_SECTION_ID } from "@/content/event";
 import { FLOATING_ACTIONS, HOME_PATH, SITE_LOGO_ID, UNAVAILABLE_MENU_NOTICE } from "@/content/site";
+import { useDragToDismiss } from "@/hooks/use-drag-to-dismiss";
+import { useIsInView } from "@/hooks/use-is-in-view";
 import { useIsPastFirstScreen } from "@/hooks/use-is-past-first-screen";
 import { useTemporaryNotice } from "@/hooks/use-temporary-notice";
 import { cn } from "@/lib/utils/cn";
@@ -20,19 +25,26 @@ function focusSiteLogo() {
 }
 
 export function FloatingActions() {
-  const hasScrollTop = usePathname() === HOME_PATH;
+  const pathname = usePathname();
+  const hasScrollTop = pathname === HOME_PATH;
+  const isApplyFormInView = useIsInView(`#${APPLY_SECTION_ID} form`, pathname);
   const isPastFirstScreen = useIsPastFirstScreen(hasScrollTop);
   const isScrollTopVisible = hasScrollTop && isPastFirstScreen;
   // 닫으면 이 페이지를 보는 동안만 숨긴다(저장하지 않음)
   const [isChatbotOpen, setIsChatbotOpen] = useState(true);
   const scrollTopButtonRef = useRef<HTMLButtonElement>(null);
   const { message, showNotice } = useTemporaryNotice();
+  const { isDragging, isOverDropZone, targetRef, dropZoneRef, consumeDragClick, targetHandlers } =
+    useDragToDismiss(closeChatbot);
 
   function handleChatbotClick() {
+    if (consumeDragClick()) {
+      return;
+    }
     showNotice(UNAVAILABLE_MENU_NOTICE);
   }
 
-  function handleChatbotCloseClick() {
+  function closeChatbot() {
     setIsChatbotOpen(false);
     // 닫은 버튼에 있던 포커스를 다음 버튼(맨 위로)으로, 없으면 문서 처음으로 옮긴다
     if (isScrollTopVisible) {
@@ -50,22 +62,35 @@ export function FloatingActions() {
 
   return (
     <>
-      <div className="fixed right-4 bottom-6 z-10 hidden flex-col items-center gap-3 xl:flex">
+      <div
+        className={cn(
+          "fixed right-4 bottom-safe-4 z-10 flex flex-col items-center gap-3 lg:hidden xl:bottom-6 xl:flex",
+          isApplyFormInView && "max-lg:invisible",
+        )}
+      >
         {isChatbotOpen && (
           <div className="flex flex-col items-center gap-2">
             {/* 버튼 이름과 같은 글자라 화면 낭독기에는 버튼 이름만 읽힌다 */}
             <p
               aria-hidden="true"
-              className="rounded-full bg-white px-2 py-1 text-caption font-bold text-primary shadow-card"
+              className="hidden rounded-full bg-white px-2 py-1 text-caption font-bold text-primary shadow-card xl:block"
             >
               {chatbot.label}
             </p>
-            <div className="relative">
+            {/* 끄는 동안 손가락을 따라가고(CSS 변수 --drag-x/y), 놓으면 원래 자리로 돌아온다(transition) */}
+            <div
+              ref={targetRef}
+              className={cn(
+                "relative max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y)",
+                isDragging ? "z-30 scale-110" : "max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
+              )}
+            >
               <button
                 type="button"
                 aria-label={chatbot.label}
                 onClick={handleChatbotClick}
-                className="block size-16 overflow-hidden rounded-full bg-white shadow-card hover:inset-ring-2 hover:inset-ring-primary"
+                {...targetHandlers}
+                className="block size-13 touch-manipulation overflow-hidden rounded-full bg-white shadow-card select-none hover:inset-ring-2 hover:inset-ring-primary xl:size-16"
               >
                 <Image
                   src={chatbot.image.src}
@@ -73,14 +98,18 @@ export function FloatingActions() {
                   width={chatbot.image.width}
                   height={chatbot.image.height}
                   sizes="64px"
+                  draggable={false}
                   className="size-full object-cover"
                 />
               </button>
               <button
                 type="button"
                 aria-label={chatbot.closeLabel}
-                onClick={handleChatbotCloseClick}
-                className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-ink text-white hover:bg-ink-sub"
+                onClick={closeChatbot}
+                className={cn(
+                  "absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-ink text-white hover:bg-ink-sub",
+                  isDragging && "invisible",
+                )}
               >
                 <svg
                   aria-hidden="true"
@@ -105,7 +134,7 @@ export function FloatingActions() {
             aria-label={scrollTopLabel}
             onClick={handleScrollTopClick}
             className={cn(
-              "flex size-12 items-center justify-center rounded-full bg-white text-primary shadow-card transition duration-150 ease-out hover:bg-primary-soft",
+              "flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-card transition duration-150 ease-out hover:bg-primary-soft xl:size-12",
               isScrollTopVisible ? "opacity-100" : "invisible opacity-0",
             )}
           >
@@ -117,13 +146,35 @@ export function FloatingActions() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="size-6"
+              className="size-5 xl:size-6"
             >
               <path d="M12 19V5M6 11l6-6 6 6" />
             </svg>
           </button>
         )}
       </div>
+      {isDragging && (
+        // 끄는 동안만 보이는 닫기 영역 — 포인터 전용 동작이라 화면 낭독기에는 숨기고, 작은 닫기 버튼이 같은 일을 한다
+        <div
+          ref={dropZoneRef}
+          aria-hidden="true"
+          className={cn(
+            "fixed bottom-safe-4 left-1/2 z-20 flex size-14 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-card transition duration-150 ease-out",
+            isOverDropZone ? "scale-125 bg-ink" : "bg-ink/70",
+          )}
+        >
+          <svg
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="size-5"
+          >
+            <path d="M3 3l6 6M9 3l-6 6" />
+          </svg>
+        </div>
+      )}
       <NoticeToast message={message} />
     </>
   );

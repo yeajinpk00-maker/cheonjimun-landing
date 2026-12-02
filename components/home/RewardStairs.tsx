@@ -28,8 +28,7 @@ export function RewardStairs() {
     // 위 여백(pt) = 마스코트 높이 − 3번 원 선물 배지 위 끝까지 높이라, 마스코트가 원·배지에 닿지 않는다
     <div role="img" aria-label={label} className="relative mx-auto w-fit pt-7 lg:pt-14">
       <CheerMascot className="absolute top-0 left-0 h-25 w-23 lg:h-40 lg:w-36 xl:h-48 xl:w-44" />
-      {/* 오른쪽 여백 — 마지막 원 아래 글자가 원보다 넓어 오른쪽으로 나가는 자리 */}
-      <ol className="flex items-end gap-2 pr-6 xl:pr-4">
+      <ol className="flex items-end gap-2">
         {steps.map((step, index) => {
           const isRewardDay = step.rewardCaption !== undefined;
           const isLastStep = index === steps.length - 1;
@@ -66,9 +65,9 @@ export function RewardStairs() {
                   </span>
                 )}
               </span>
-              {/* 원 왼쪽 끝에서 오른쪽으로 쓴다 — 오른쪽 이웃 원은 한 단 위라 겹치지 않는다 */}
+              {/* 원 바로 아래 가운데. 글자 폭이 원보다 좁아 왼쪽 아래 이웃 원(간격 8 바깥)에 닿지 않는다 */}
               {isRewardDay && (
-                <span className="absolute top-full left-0 mt-1 text-body whitespace-nowrap text-ink">
+                <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 text-body whitespace-nowrap text-ink">
                   {step.rewardCaption}
                 </span>
               )}

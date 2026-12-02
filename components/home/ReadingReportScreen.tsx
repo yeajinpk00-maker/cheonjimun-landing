@@ -17,10 +17,13 @@ export function ReadingReportScreen() {
       <div
         role="img"
         aria-label={label}
-        className="flex flex-col items-start gap-3 rounded-lg bg-white p-4 screen-short:gap-2 screen-shorter:gap-2 screen-shorter:p-3"
+        className="flex flex-col gap-3 rounded-lg bg-white p-4 lg:p-3 screen-short:gap-2 screen-shorter:gap-2"
       >
-        <Pill size="small">{exampleTag}</Pill>
-        <p className="flex items-center gap-1 text-label text-ink">
+        <span className="self-center">
+          <Pill size="small">{exampleTag}</Pill>
+        </span>
+        {/* 제목 아래 1px 구분선으로 머리와 지문을 나눈다 */}
+        <p className="flex items-center gap-1 border-b border-line pb-2 text-body font-bold text-ink">
           <BookIcon className="size-5 text-primary" />
           {title}
         </p>

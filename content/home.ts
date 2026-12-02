@@ -10,17 +10,11 @@ export type ImageAsset = {
 };
 
 /** 리포트 예시 지문의 한 줄. mark가 있으면 그 줄 전체가 표시 구간이다 */
-// 리포트 예시 지문의 한 줄은 조각(part)으로 나눈다 — mark: reread 다시 읽은 구간(화살표가 가리킴), fixation 시선이 머문 구간(형광)
-export type ReportTextPart = {
-  text: string;
-  mark?: "reread" | "fixation";
-  // 시선 고정점을 올릴 단어
-  hasFixationPoint?: boolean;
-};
-
+// 리포트 예시 지문 한 줄. isFixation: 시선이 머문 구간(줄 전체 형광)
 export type ReportLine = {
   id: string;
-  parts: readonly ReportTextPart[];
+  text: string;
+  isFixation?: boolean;
 };
 
 /** 강조(primary)할 부분이 있는 한 줄. 줄 사이는 <br />로 잇는다 */
@@ -102,24 +96,16 @@ export const SERVICE_SLIDE = {
       "시선 분석 리포트 예시 화면: '국내에서 생산된 모든 재화와'에 시선이 오래 머물렀고, '일정 기간 동안'을 다시 읽음",
     exampleTag: "예시 화면",
     title: "시선 분석 리포트",
-    // 줄바꿈 위치를 고정해(줄마다 nowrap) 화면 폭과 상관없이 같은 모양이다. 휴대폰 밖 라벨로 이어지는 선은
-    // 줄 끝에서 시작하므로, 두 구간이 각각 줄 끝에 오도록 나눴다(다시 읽은 구간 3줄 끝, 시선이 머문 구간 4줄 전체)
+    // 줄바꿈 위치를 고정해(줄마다 nowrap) 화면 폭과 상관없이 같은 모양이다.
+    // 시선이 머문 구간을 한 줄에 온전히 두고(가장 긴 줄), 나머지는 그보다 조금 짧게 고르게 나눴다
     lines: [
-      { id: "line-1", parts: [{ text: "GDP는 한 나라의" }] },
-      { id: "line-2", parts: [{ text: "경제 규모를 나타내는" }] },
-      { id: "line-3", parts: [{ text: "지표로, " }, { text: "일정 기간 동안", mark: "reread" }] },
-      {
-        id: "line-4",
-        parts: [
-          { text: "국내에서 ", mark: "fixation" },
-          { text: "생산된", mark: "fixation", hasFixationPoint: true },
-          { text: " 모든", mark: "fixation" },
-        ],
-      },
-      { id: "line-5", parts: [{ text: "재화와", mark: "fixation" }, { text: " 서비스의 가치를" }] },
-      { id: "line-6", parts: [{ text: "합한 것이다. 이를 통해" }] },
-      { id: "line-7", parts: [{ text: "경제의 성장 정도를" }] },
-      { id: "line-8", parts: [{ text: "알 수 있다." }] },
+      { id: "line-1", text: "GDP는 한 나라의" },
+      { id: "line-2", text: "경제 규모를 나타내는" },
+      { id: "line-3", text: "지표로, 일정 기간 동안" },
+      { id: "line-4", text: "국내에서 생산된 모든 재화와", isFixation: true },
+      { id: "line-5", text: "서비스의 가치를 합한" },
+      { id: "line-6", text: "것이다. 이를 통해 경제의" },
+      { id: "line-7", text: "성장 정도를 알 수 있다." },
     ] satisfies ReportLine[],
     rereadLabel: "다시 읽은 구간",
     fixationLabel: "시선이 머문 구간",

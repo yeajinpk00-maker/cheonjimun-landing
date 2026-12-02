@@ -7,8 +7,8 @@ import { ReadingReportScreen } from "@/components/home/ReadingReportScreen";
 import { TextLines } from "@/components/home/TextLines";
 import { SERVICE_SLIDE } from "@/content/home";
 
-// 원본 비율(788:712)에 가까운 짝수 칸 176×160. 1280 미만은 숨김
-const CHARACTER_IMAGE_SIZES = "176px";
+// 원본 비율(788:712)에 가까운 짝수 칸 160×144. 1280 미만은 숨김
+const CHARACTER_IMAGE_SIZES = "160px";
 
 export function ReadingCharacterArt() {
   const { character, bubbleLines } = SERVICE_SLIDE;
@@ -26,7 +26,7 @@ export function ReadingCharacterArt() {
             className="absolute -bottom-1 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white xl:left-12 xl:translate-x-0"
           />
         </p>
-        <div aria-hidden="true" className="relative hidden h-40 w-44 xl:block">
+        <div aria-hidden="true" className="relative hidden h-36 w-40 xl:block">
           {/* 앉은 자리(아래 가운데)를 축으로 흔든다. 반짝이는 위에 겹쳐 두고 움직이지 않는다 */}
           <Image
             src={character.body.src}
@@ -48,8 +48,9 @@ export function ReadingCharacterArt() {
           />
         </div>
       </div>
-      {/* 휴대폰과 틀 밖 라벨·화살표를 한 덩어리로 기울여 서로 어긋나지 않게 한다. 오른쪽 여백은 라벨 자리 */}
-      <div className="pr-30 lg:rotate-6">
+      {/* 휴대폰과 틀 밖 라벨·화살표를 한 덩어리로 기울여 서로 어긋나지 않게 한다.
+          오른쪽·아래 여백은 휴대폰 밖 라벨 자리(아래 라벨이 띠에 닿지 않게) */}
+      <div className="pr-30 pb-8 lg:rotate-6">
         <ReadingReportScreen />
       </div>
     </div>

@@ -16,6 +16,8 @@ const PILL_SIZE_CLASS_NAMES = {
   small: "px-2 py-0.5 text-caption",
   // 휴대폰 밖 주석 라벨(첫 화면 리포트) — 1024 미만은 좁은 화면에서 잘리지 않게 좌우 여백만 줄이고, 이상은 small과 같다
   annotation: "px-1 py-0.5 text-caption lg:px-2",
+  // `/event` 보상 카드 칩 — 1024 미만은 제목과 한 줄에 놓여 small, 이상은 default와 같다
+  responsive: "px-2 py-0.5 text-caption lg:px-3 lg:py-1 lg:text-label",
 } as const;
 
 type PillVariant = keyof typeof PILL_VARIANT_CLASS_NAMES;

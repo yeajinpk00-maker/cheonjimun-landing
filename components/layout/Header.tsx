@@ -8,7 +8,7 @@ import { HeaderCtaLink } from "@/components/layout/HeaderCtaLink";
 import { HeaderNavigation } from "@/components/layout/HeaderNavigation";
 import { Container } from "@/components/ui/Container";
 import { LOGO_CHARACTER_IMAGE } from "@/content/home";
-import { HOME_PATH, SITE_NAME } from "@/content/site";
+import { HOME_PATH, SITE_LOGO_ID, SITE_NAME } from "@/content/site";
 
 export function Header() {
   // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, html의 scroll-padding-top(헤더 높이)과 정확히 맞춘다.
@@ -20,6 +20,7 @@ export function Header() {
         className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:grid lg:h-full lg:grid-cols-header lg:py-0"
       >
         <Link
+          id={SITE_LOGO_ID}
           href={HOME_PATH}
           className="flex items-center gap-2 text-title-2 font-extrabold text-ink lg:justify-self-start"
         >

@@ -1,4 +1,5 @@
 // 사이트 공통 문구·링크 — 헤더 앱 메뉴(상위·하위)·보조 링크·CTA, 푸터 링크·고지, 앱 링크, 기본 metadata
+import type { ImageAsset } from "@/content/home";
 import { GRADES } from "@/lib/application/constants";
 
 export type NavigationItem = {
@@ -123,6 +124,20 @@ export const HEADER_UTILITY_LINKS = {
 
 // 실제 페이지가 없는 메뉴·보조 링크를 누르면 잠깐 보여주는 안내
 export const UNAVAILABLE_MENU_NOTICE = "준비 중인 메뉴예요";
+
+// 헤더 로고 링크 — 사라지는 플로팅 버튼의 포커스를 문서 처음으로 옮길 때 쓴다
+export const SITE_LOGO_ID = "site-logo";
+
+/** 오른쪽 아래 플로팅 버튼 — 챗봇은 기능이 없어 준비 중 안내를 띄우고, 맨 위로는 `/`에서만 (SPEC 5장) */
+export const FLOATING_ACTIONS = {
+  chatbot: {
+    label: "천지문 챗봇",
+    closeLabel: "챗봇 닫기",
+    // 원형으로 자른 캐릭터 얼굴. 버튼 이름이 뜻을 전달하므로 장식
+    image: { src: "/images/chatbot-face.webp", alt: "", width: 256, height: 256 } satisfies ImageAsset,
+  },
+  scrollTopLabel: "맨 위로",
+};
 
 export const DEMO_NOTICE = "과제용 데모이며 신청 정보는 저장되지 않습니다.";
 

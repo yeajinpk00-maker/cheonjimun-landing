@@ -4,9 +4,10 @@
 import Link from "next/link";
 import type { PointerEvent } from "react";
 
-import { AppMenuFieldItem, type FieldStepControls } from "@/components/layout/AppMenuFieldItem";
+import { AppMenuFieldItem } from "@/components/layout/AppMenuFieldItem";
 import { MENU_PANEL_VISIBILITY_CLASS_NAMES, SUB_ITEM_CLASS_NAME } from "@/components/layout/app-menu-class-names";
 import type { AppMenuItem as AppMenuItemContent } from "@/content/site";
+import type { MenuFieldSteps } from "@/hooks/use-menu-field-steps";
 import { cn } from "@/lib/utils/cn";
 
 const TOP_ITEM_CLASS_NAME = "flex cursor-pointer rounded-full px-1.5 py-2 text-label whitespace-nowrap md:px-3";
@@ -18,7 +19,7 @@ type AppMenuItemProps = {
   isActive: boolean;
   registerTopItem: (element: HTMLElement | null) => void;
   // 탐색 분야의 학교급·학년 펼침 상태와 핸들러
-  fieldSteps: FieldStepControls;
+  fieldSteps: MenuFieldSteps;
   onPointerEnter: (event: PointerEvent) => void;
   onFocus: () => void;
   onUnavailableSelect: () => void;

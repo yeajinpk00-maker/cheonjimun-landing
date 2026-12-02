@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-// 헤더 펼침 메뉴 테스트 — 포커스로 열리고, Esc로 닫히며 포커스가 상위 메뉴로 돌아오고, 탐색 분야의 학교급·학년이 펼쳐지는지 확인한다 (SPEC 8장 헤더 펼침 메뉴)
-import { cleanup, render, screen } from "@testing-library/react";
+// 헤더 펼침 메뉴 테스트 — 포커스로 열리고, Esc로 닫히며 포커스가 상위 메뉴로 돌아오고, 탐색 분야의 학교급·학년이 클릭·마우스 머묾으로 펼쳐지는지 확인한다 (SPEC 8장 헤더 펼침 메뉴)
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppMenu } from "@/components/layout/AppMenu";
+import { HOVER_INTENT_DELAY_MS } from "@/hooks/use-menu-field-steps";
 
 // 실제 라우터 없이 `/`에 있는 것으로 둔다
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
@@ -17,6 +18,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 function renderMenu() {
@@ -63,11 +65,26 @@ describe("AppMenu", () => {
 
     const humanitiesButton = screen.getByRole("button", { name: "인문" });
     await user.click(humanitiesButton);
-    const middleSchoolButton = screen.getByRole("button", { name: "중등" });
+    const middleSchoolButton = screen.getByRole("button", { name: "중학교" });
     await user.click(middleSchoolButton);
 
     expect(screen.getByRole("button", { name: "중2" })).toBeDefined();
     expect(humanitiesButton.getAttribute("aria-expanded")).toBe("true");
     expect(middleSchoolButton.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("탐색 분야에 마우스를 지연 시간만큼 올려 두면 학교급이 펼쳐지고, 그 전에는 펼쳐지지 않는다", () => {
+    vi.useFakeTimers();
+    renderMenu();
+    const humanitiesButton = screen.getByRole("button", { name: "인문" });
+
+    // 실제로 움직인 마우스(이동량 있음)만 머묾으로 센다
+    fireEvent.pointerMove(humanitiesButton, { pointerType: "mouse", movementX: 1 });
+    act(() => vi.advanceTimersByTime(HOVER_INTENT_DELAY_MS - 1));
+    expect(humanitiesButton.getAttribute("aria-expanded")).toBe("false");
+
+    act(() => vi.advanceTimersByTime(1));
+    expect(humanitiesButton.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("button", { name: "중학교" })).toBeDefined();
   });
 });

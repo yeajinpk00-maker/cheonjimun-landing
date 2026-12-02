@@ -44,8 +44,8 @@ function getGradeLabels(valuePrefix: string): string[] {
 
 /** 탐색 분야 아래 학교급 → 학년 묶음 (메뉴 전용 구조, SPEC 5장) */
 export const SCHOOL_LEVELS: readonly SchoolLevel[] = [
-  { id: "middle", label: "중등", grades: getGradeLabels("M") },
-  { id: "high", label: "고등", grades: getGradeLabels("H") },
+  { id: "middle", label: "중학교", grades: getGradeLabels("M") },
+  { id: "high", label: "고등학교", grades: getGradeLabels("H") },
 ];
 
 export type AppMenuItem = {

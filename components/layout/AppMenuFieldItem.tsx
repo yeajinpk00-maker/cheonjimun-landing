@@ -1,8 +1,9 @@
-// 탐색 분야 한 줄 — 분야를 누르면 같은 열 바로 아래로 학교급(중등·고등), 학교급을 누르면 그 아래로 학년이 한 줄에 하나씩 펼쳐진다 (SPEC 5장, STYLE_GUIDE 6장)
+// 탐색 분야 한 줄 — 분야에 마우스를 잠시 올리거나 누르면 같은 열 바로 아래로 학교급(중학교·고등학교),
+// 학교급도 같은 방식으로 그 아래 학년이 한 줄에 하나씩 펼쳐진다 (SPEC 5장, STYLE_GUIDE 6장)
 // 칩을 가로로 놓으면 열 폭(76)을 넘어 옆 열을 덮으므로 세로로 쌓는다. 학년을 누르면 다른 메뉴처럼 준비 중 안내를 띄운다
 import { SUB_ITEM_CLASS_NAME } from "@/components/layout/app-menu-class-names";
 import { SCHOOL_LEVELS, type AppSubMenuItem } from "@/content/site";
-import { getStepButtonKey } from "@/hooks/use-app-menu";
+import { getStepButtonKey, type MenuFieldSteps } from "@/hooks/use-menu-field-steps";
 import { cn } from "@/lib/utils/cn";
 
 // 칩 한 개 28(caption 글자 20 + 위아래 8). 펼친 단계는 primary 글자로 선택 경로를 보여준다
@@ -12,33 +13,28 @@ const SCHOOL_LEVEL_CHIP_CLASS_NAME =
 const GRADE_CHIP_CLASS_NAME =
   "cursor-pointer rounded-full px-3 py-1 text-caption whitespace-nowrap text-ink-sub transition-colors duration-150 hover:bg-surface hover:text-primary focus-visible:bg-surface focus-visible:text-primary";
 
-export type FieldStepControls = {
-  expandedFieldId: string | null;
-  expandedSchoolLevelId: string | null;
-  registerStepButton: (key: string) => (element: HTMLElement | null) => void;
-  onFieldToggle: (fieldId: string) => void;
-  onSchoolLevelToggle: (schoolLevelId: string) => void;
-};
-
 type AppMenuFieldItemProps = {
   field: AppSubMenuItem;
-  steps: FieldStepControls;
+  steps: MenuFieldSteps;
   onUnavailableSelect: () => void;
 };
 
 export function AppMenuFieldItem({ field, steps, onUnavailableSelect }: AppMenuFieldItemProps) {
   const isFieldExpanded = steps.expandedFieldId === field.id;
+  const fieldStepKey = getStepButtonKey(field.id);
   const schoolLevelListId = `app-menu-${field.id}-levels`;
 
   return (
     <>
       <button
-        ref={steps.registerStepButton(getStepButtonKey(field.id))}
+        ref={steps.registerStepButton(fieldStepKey)}
         type="button"
         aria-expanded={isFieldExpanded}
         aria-controls={schoolLevelListId}
         className={cn(SUB_ITEM_CLASS_NAME, isFieldExpanded ? "text-primary" : "text-ink-sub")}
-        onClick={() => steps.onFieldToggle(field.id)}
+        onClick={() => steps.handleFieldToggle(field.id)}
+        onPointerMove={(event) => steps.handleFieldPointerMove(field.id, event)}
+        onPointerLeave={() => steps.handleStepPointerLeave(fieldStepKey)}
       >
         {field.label}
       </button>
@@ -51,16 +47,19 @@ export function AppMenuFieldItem({ field, steps, onUnavailableSelect }: AppMenuF
       >
         {SCHOOL_LEVELS.map((schoolLevel) => {
           const isSchoolLevelExpanded = isFieldExpanded && steps.expandedSchoolLevelId === schoolLevel.id;
+          const schoolLevelStepKey = getStepButtonKey(field.id, schoolLevel.id);
           const gradeListId = `app-menu-${field.id}-${schoolLevel.id}-grades`;
           return (
             <li key={schoolLevel.id} className="flex flex-col items-center">
               <button
-                ref={steps.registerStepButton(getStepButtonKey(field.id, schoolLevel.id))}
+                ref={steps.registerStepButton(schoolLevelStepKey)}
                 type="button"
                 aria-expanded={isSchoolLevelExpanded}
                 aria-controls={gradeListId}
                 className={cn(SCHOOL_LEVEL_CHIP_CLASS_NAME, isSchoolLevelExpanded ? "text-primary" : "text-ink-sub")}
-                onClick={() => steps.onSchoolLevelToggle(schoolLevel.id)}
+                onClick={() => steps.handleSchoolLevelToggle(schoolLevel.id)}
+                onPointerMove={(event) => steps.handleSchoolLevelPointerMove(field.id, schoolLevel.id, event)}
+                onPointerLeave={() => steps.handleStepPointerLeave(schoolLevelStepKey)}
               >
                 {schoolLevel.label}
               </button>

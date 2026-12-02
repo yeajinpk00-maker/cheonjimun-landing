@@ -50,7 +50,7 @@ export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
         aria-hidden="true"
         className={cn(
           "absolute inset-x-0 top-full hidden border-t border-line bg-white shadow-card transition duration-150 ease-out lg:block",
-          getPanelHeightClassName(menu.expandedFieldId, menu.expandedSchoolLevelId),
+          getPanelHeightClassName(menu.fieldSteps.expandedFieldId, menu.fieldSteps.expandedSchoolLevelId),
           menu.isOpen ? MENU_PANEL_VISIBILITY_CLASS_NAMES.open : MENU_PANEL_VISIBILITY_CLASS_NAMES.closed,
         )}
       />
@@ -64,13 +64,7 @@ export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
             isMenuOpen={menu.isOpen}
             isActive={menu.activeItemId === item.id}
             registerTopItem={menu.registerTopItem(item.id)}
-            fieldSteps={{
-              expandedFieldId: menu.expandedFieldId,
-              expandedSchoolLevelId: menu.expandedSchoolLevelId,
-              registerStepButton: menu.registerStepButton,
-              onFieldToggle: menu.handleFieldToggle,
-              onSchoolLevelToggle: menu.handleSchoolLevelToggle,
-            }}
+            fieldSteps={menu.fieldSteps}
             onPointerEnter={(event) => menu.handleItemPointerEnter(item.id, event)}
             onFocus={() => menu.handleItemFocus(item.id)}
             onUnavailableSelect={onUnavailableSelect}

@@ -47,7 +47,8 @@ export function ApplyLearningSection() {
           <h3 className="text-center text-title-2 text-ink">
             <HighlightedLines lines={APPLY_LEARNING.habitTitleLines} />
           </h3>
-          <ul className="grid gap-4 md:grid-cols-3">
+          {/* 768 미만은 세 줄을 가장 긴 줄 폭의 블록 하나로 묶어 화면 가운데에 둔다 — 아이콘 세 개는 같은 x, 글은 왼쪽 정렬 */}
+          <ul className="mx-auto grid w-fit gap-4 md:mx-0 md:w-auto md:grid-cols-3">
             {APPLY_LEARNING.habits.map((habit) => {
               const Icon = HOME_ICONS[habit.icon];
               return (
@@ -55,8 +56,7 @@ export function ApplyLearningSection() {
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white text-primary">
                     <Icon className="size-7" />
                   </span>
-                  {/* 768 미만(한 열)은 아이콘 오른쪽 남은 폭의 가운데에 글자를 둔다 */}
-                  <div className="flex flex-1 flex-col gap-1 text-center md:flex-initial md:text-left">
+                  <div className="flex flex-col gap-1">
                     <h4 className="text-body font-bold text-ink">{habit.title}</h4>
                     <p className="text-caption text-ink">{habit.description}</p>
                   </div>

@@ -31,7 +31,7 @@ export function ApplyMascot() {
           width={body.width}
           height={body.height}
           sizes={MASCOT_IMAGE_SIZES}
-          className="absolute inset-0 size-full origin-telescope-seat object-contain motion-safe:animate-mascot-sway"
+          className="absolute inset-0 size-full origin-telescope-seat object-contain motion-safe:animate-telescope-sway"
         />
       </div>
     </div>

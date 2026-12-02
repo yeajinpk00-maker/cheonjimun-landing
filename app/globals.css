@@ -70,6 +70,18 @@
       transform: rotate(3deg);
     }
   }
+
+  /* `/event` 신청 화면 망원경 마스코트 — 3도면 몸 아래 흰 테두리가 책 윗면 위로 들려 보여 2도로 줄인다 */
+  --animate-telescope-sway: telescope-sway 2.4s ease-in-out infinite alternate;
+
+  @keyframes telescope-sway {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: rotate(2deg);
+    }
+  }
 }
 
 /* `/` 첫 화면 리포트 예시의 "다시 읽은 구간" 화살표 칸 — 두 줄(다시 읽은 줄·시선이 머문 줄) 높이에, 시선이 머문 줄 끝에서 1em 밖까지.

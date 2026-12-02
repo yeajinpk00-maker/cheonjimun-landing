@@ -44,7 +44,15 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
           return (
             <SlideBandItem key={milestone.id} icon={<Icon className="size-8" />}>
               <p className="text-label text-primary">{milestone.title}</p>
-              <p className="text-body font-bold text-ink">{milestone.rewards.join(" + ")}</p>
+              {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고 */}
+              <p className="text-body font-bold text-ink">
+                {milestone.rewards.map((reward, index) => (
+                  <span key={reward} className="block">
+                    {reward}
+                    {index < milestone.rewards.length - 1 && " +"}
+                  </span>
+                ))}
+              </p>
             </SlideBandItem>
           );
         })}

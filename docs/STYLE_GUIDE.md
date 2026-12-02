@@ -205,7 +205,7 @@
 | `prefers-reduced-motion` | 전환·smooth scroll 모두 끔 |
 | 캐러셀 전환 | 가로 밀기 350ms `ease-out`, 자동 넘김 없음 |
 | 펼침 메뉴 | 열 때 투명도 + 위로 8px에서 내려오기 150ms `ease-out`, 닫을 때 즉시. 마우스 이탈 후 150ms 지연 닫기 |
-| 마스코트 흔들기 | `/` 화면 1의 1장 캐릭터만. 몸 이미지만 아래 가운데(앉은 자리)를 축으로 −3° ↔ 3° 회전, 2.4s `ease-in-out` 무한 왕복(`animate-mascot-sway`). 반짝이는 고정. `prefers-reduced-motion`이면 멈춤(`motion-safe:`). `/event` 신청 화면 망원경 마스코트는 몸 레이어에만 −3° ↔ 3°, 2.4s `ease-in-out` 무한 왕복(`animate-telescope-sway` — 몸 아래쪽 흰 테두리를 책 레이어로 옮겨 흔들려도 책 윗면에 틈이 없다), 축은 캔버스의 앉은 자리 (346, 617) = 48.2% 71.4%(`origin-telescope-seat`). 책 더미는 고정 |
+| 마스코트 흔들기 | `/` 화면 1의 1장 캐릭터만. 몸 이미지만 아래 가운데(앉은 자리)를 축으로 −3° ↔ 3° 회전, 2.4s `ease-in-out` 무한 왕복(`animate-mascot-sway`). 반짝이는 고정. `prefers-reduced-motion`이면 멈춤(`motion-safe:`). `/event` 신청 화면 망원경 마스코트는 회전 대신 몸 레이어만 세로로 1 ↔ 1.06배, 1.6s `ease-in-out` 무한 왕복(`animate-telescope-stretch`). 기준은 캔버스의 앉은 자리 (346, 617) = 48.2% 71.4%(`origin-telescope-seat`)라 아래 경계가 고정되어 책과 틈이 생기지 않는다. 책 더미는 고정 |
 | 응원 마스코트 팔 흔들기 | `/` 화면 1의 2장 응원 마스코트(인라인 SVG)의 두 팔만(움직임이 잘 보이게 몸 앞에 그림). 어깨 (124, 262)·(276, 262)(SVG 좌표, `origin-cheer-arm-left/right` — `transform-box: view-box`)를 축으로 왼팔 18° ↔ −18°, 오른팔 −18° ↔ 18°로 서로 반대로 돌아 함께 올라갔다 내려온다. 1s `ease-in-out` 무한 왕복(`animate-cheer-arm-left/right`). 별·몸은 고정, `prefers-reduced-motion`이면 멈춤(`motion-safe:`) |
 | 금지 | 스크롤 등장 애니메이션, 패럴랙스, 자동 슬라이드, 반복 애니메이션(예외: 마스코트 흔들기, 응원 마스코트 팔 흔들기) |
 

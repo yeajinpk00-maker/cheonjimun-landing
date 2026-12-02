@@ -66,16 +66,16 @@
     }
   }
 
-  /* `/event` 신청 화면 망원경 마스코트 — `/` 마스코트와 같은 3도, 축만 다르다(origin-telescope-seat).
-   몸 아래쪽 흰 테두리는 책 레이어에 있어 흔들려도 책 윗면에 틈이 생기지 않는다 */
-  --animate-telescope-sway: telescope-sway 2.4s ease-in-out infinite alternate;
+  /* `/event` 신청 화면 망원경 마스코트 — 앉은 자리(origin-telescope-seat)를 기준으로 세로로만 6% 늘었다 줄어든다.
+     아래 경계가 고정이라 책 윗면과 틈이 생기지 않는다 */
+  --animate-telescope-stretch: telescope-stretch 1.6s ease-in-out infinite alternate;
 
-  @keyframes telescope-sway {
+  @keyframes telescope-stretch {
     from {
-      transform: rotate(-3deg);
+      transform: scaleY(1);
     }
     to {
-      transform: rotate(3deg);
+      transform: scaleY(1.06);
     }
   }
 }

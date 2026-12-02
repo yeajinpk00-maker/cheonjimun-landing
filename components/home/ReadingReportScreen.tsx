@@ -11,13 +11,13 @@ const BookIcon = HOME_ICONS.book;
 export function ReadingReportScreen() {
   const { label, exampleTag, title, lines, rereadLabel, fixationLabel } = SERVICE_SLIDE.report;
 
-  // 휴대폰 폭은 가장 긴 지문 줄에 맞춘다(w-fit)
+  // 휴대폰 폭은 가장 긴 지문 줄에 맞춘다(w-fit). 라벨은 틀 밖 오른쪽으로 나간다(ReadingReportPassage)
   return (
     <PhoneShell className="w-fit">
       <div
         role="img"
         aria-label={label}
-        className="flex flex-col items-start gap-3 bg-white p-4 screen-short:gap-2 screen-shorter:gap-2 screen-shorter:p-3"
+        className="flex flex-col items-start gap-3 rounded-lg bg-white p-4 screen-short:gap-2 screen-shorter:gap-2 screen-shorter:p-3"
       >
         <Pill size="small">{exampleTag}</Pill>
         <p className="flex items-center gap-1 text-label text-ink">

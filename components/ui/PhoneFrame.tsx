@@ -42,7 +42,7 @@ export function PhoneFrame({
   className,
 }: PhoneFrameProps) {
   return (
-    <PhoneShell className={cn(PHONE_FRAME_SIZES[size].className, className)}>
+    <PhoneShell className={cn("overflow-hidden", PHONE_FRAME_SIZES[size].className, className)}>
       <Image
         src={src}
         alt={alt}

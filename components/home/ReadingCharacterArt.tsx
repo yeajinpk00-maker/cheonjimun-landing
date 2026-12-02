@@ -1,31 +1,32 @@
-// 첫 화면 1장 그림 — 말풍선 + 책 읽는 캐릭터(장식) + 휴대폰 안 시선 분석 리포트 예시 화면 (SPEC 5-1, STYLE_GUIDE 8장)
+// 첫 화면 1장 그림 — 말풍선 + 책 읽는 캐릭터(장식) + 기울어진 휴대폰 안 시선 분석 리포트 예시 화면 (SPEC 5-1, STYLE_GUIDE 8장)
 // 캐릭터는 몸·반짝이 두 장을 같은 칸에 겹치고 몸만 흔든다(동작 줄이기 설정이면 멈춤, STYLE_GUIDE 7장)
-// 1024 미만은 말풍선 → 리포트 화면만 보인다. 휴대폰 글자를 가리지 않게 캐릭터는 숨긴다
+// 1280 미만은 말풍선 → 리포트 화면만 보인다(기울기는 1024 이상). 글 칸이 좁아 캐릭터·휴대폰·라벨이 함께 들어가지 않으므로 캐릭터는 숨긴다
 import Image from "next/image";
 
 import { ReadingReportScreen } from "@/components/home/ReadingReportScreen";
 import { TextLines } from "@/components/home/TextLines";
 import { SERVICE_SLIDE } from "@/content/home";
 
-// 원본 비율(788:712)에 가까운 짝수 칸(데스크톱 248×224, 가장 낮은 화면 192×176). 1024 미만은 숨김
-const CHARACTER_IMAGE_SIZES = "248px";
+// 원본 비율(788:712)에 가까운 짝수 칸 176×160. 1280 미만은 숨김
+const CHARACTER_IMAGE_SIZES = "176px";
 
 export function ReadingCharacterArt() {
   const { character, bubbleLines } = SERVICE_SLIDE;
 
-  // 데스크톱은 캐릭터 칸 오른쪽을 휴대폰 뒤로 겹쳐(-mr-16) 글 칸 폭 안에 둘이 함께 들어가게 한다
+  // 1280 이상은 캐릭터를 휴대폰 왼쪽 아래 앞(z-10)에 틀 가장자리만 겹쳐(-mr-1) 붙인다 — 오른쪽 반짝이가 지문 글자에 닿지 않는다.
+  // 슬라이드 칸 밖은 잘리므로 왼쪽으로 내보내지 않고, 캐릭터를 작게 두어 오른쪽 라벨이 글 칸에 닿지 않게 한다
   return (
-    <div className="mx-auto flex flex-col items-center gap-3 lg:flex-row lg:items-end lg:gap-0">
-      <div className="flex flex-col items-center gap-3 lg:-mr-16 lg:items-start">
-        <p className="relative rounded-xl bg-white px-4 py-3 text-center text-label text-primary shadow-card lg:text-left lg:text-body lg:font-bold">
+    <div className="mx-auto flex flex-col items-center gap-3 xl:flex-row xl:items-end xl:gap-0">
+      <div className="relative z-10 flex flex-col items-center gap-3 xl:-mr-1 xl:items-start">
+        <p className="relative rounded-xl bg-white px-4 py-3 text-center text-label text-primary shadow-card lg:text-body lg:font-bold xl:text-left">
           <TextLines lines={bubbleLines} />
-          {/* 말풍선 꼬리 — 모바일은 아래 휴대폰을, 데스크톱은 아래 캐릭터를 가리킨다 */}
+          {/* 말풍선 꼬리 — 1280 미만은 아래 휴대폰을, 이상은 아래 캐릭터를 가리킨다 */}
           <span
             aria-hidden="true"
-            className="absolute -bottom-1 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white lg:left-12 lg:translate-x-0"
+            className="absolute -bottom-1 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white xl:left-12 xl:translate-x-0"
           />
         </p>
-        <div aria-hidden="true" className="relative hidden h-56 w-62 lg:block screen-shorter:h-44 screen-shorter:w-48">
+        <div aria-hidden="true" className="relative hidden h-40 w-44 xl:block">
           {/* 앉은 자리(아래 가운데)를 축으로 흔든다. 반짝이는 위에 겹쳐 두고 움직이지 않는다 */}
           <Image
             src={character.body.src}
@@ -47,7 +48,8 @@ export function ReadingCharacterArt() {
           />
         </div>
       </div>
-      <div className="relative z-10">
+      {/* 휴대폰과 틀 밖 라벨·화살표를 한 덩어리로 기울여 서로 어긋나지 않게 한다. 오른쪽 여백은 라벨 자리 */}
+      <div className="pr-30 lg:rotate-6">
         <ReadingReportScreen />
       </div>
     </div>

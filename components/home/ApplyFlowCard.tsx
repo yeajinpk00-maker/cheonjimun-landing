@@ -4,6 +4,11 @@ import { HOME_ICONS } from "@/components/home/home-icons";
 import { TextLines } from "@/components/home/TextLines";
 import { APPLY_LEARNING } from "@/content/home";
 
+// 정해진 줄들을 한 줄로 잇는다 — "·"로 끝난 줄은 띄어 쓰지 않는다("정답 문장·해설 비교")
+function joinLines(lines: readonly string[]) {
+  return lines.reduce((joined, line) => (joined.endsWith("·") ? joined + line : `${joined} ${line}`));
+}
+
 export function ApplyFlowCard() {
   return (
     <div className="relative w-full rounded-xl bg-white px-5 pt-10 pb-5 shadow-card md:w-auto lg:px-8">
@@ -16,9 +21,11 @@ export function ApplyFlowCard() {
           return (
             <li key={step.id} className="flex w-full flex-col items-center gap-2 md:w-auto md:flex-row">
               {index > 0 && <FlowArrow />}
-              <p className="flex w-full items-center gap-3 rounded-lg bg-surface px-5 py-4 text-body font-bold text-ink">
+              {/* 모바일은 카드 폭이 넉넉해 한 줄로 쓰고 [아이콘 + 글] 묶음을 가운데 둔다. 768 이상 가로 배치는 칸이 좁아 정해진 줄바꿈을 쓴다 */}
+              <p className="flex w-full items-center justify-center gap-3 rounded-lg bg-surface px-4 py-4 text-body font-bold text-ink md:justify-start md:px-5">
                 <Icon className="size-7 shrink-0 text-primary" />
-                <span>
+                <span className="whitespace-nowrap md:hidden">{joinLines(step.lines)}</span>
+                <span className="hidden md:inline">
                   <TextLines lines={step.lines} />
                 </span>
               </p>

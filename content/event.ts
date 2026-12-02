@@ -44,6 +44,13 @@ export const EVENT_CHARACTER_IMAGE = {
   height: 712,
 } satisfies ImageAsset;
 
+// 신청 화면 마스코트 — 같은 캔버스(718×864)의 두 레이어. 겹치면 책 더미 위에서 망원경을 든 캐릭터 한 장 (STYLE_GUIDE 8장)
+// 책 더미는 고정하고 캐릭터(몸)만 흔든다. 둘 다 장식
+export const APPLY_MASCOT_IMAGES = {
+  body: { src: "/images/mascot-telescope-body.webp", alt: "", width: 718, height: 864 } satisfies ImageAsset,
+  books: { src: "/images/mascot-telescope-books.webp", alt: "", width: 718, height: 864 } satisfies ImageAsset,
+};
+
 export const EVENT_HERO = {
   label: "하루 한 지문",
   title: "7일 발자국 챌린지",

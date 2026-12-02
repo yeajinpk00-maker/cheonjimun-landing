@@ -1,26 +1,39 @@
-// `/event` 신청 화면 왼쪽 칸 맨 아래 장식 — 책 읽는 캐릭터 + 뒤쪽 낮은 덤불 (STYLE_GUIDE 8장, 2장 예외)
-// 1024 미만은 폼이 우선이고 첫 화면에 이미 캐릭터가 있어 숨긴다. 신청을 마치면 완료 카드에 캐릭터가 있어 캐릭터만 숨기고 덤불은 둔다
+// `/event` 신청 화면 왼쪽 칸 맨 아래 장식 — 책 더미 위에서 망원경을 든 캐릭터 + 아래 풀 (STYLE_GUIDE 8장, 2장 예외)
+// 1024 미만은 폼이 우선이라 숨긴다. 신청을 마치면 완료 카드에 캐릭터가 있어 마스코트만 숨기고 풀은 둔다
+// 두 레이어를 같은 칸에 겹치고 몸만 앉은 자리를 축으로 흔들어 망원경 끝이 위아래로 움직이게 한다 (STYLE_GUIDE 7장)
 import Image from "next/image";
 
 import { BushShape } from "@/components/event/BushShape";
-import { EVENT_CHARACTER_IMAGE } from "@/content/event";
+import { APPLY_MASCOT_IMAGES } from "@/content/event";
 
-// 원본 비율(788:712)에 가까운 짝수 칸 160×144
-const CHARACTER_IMAGE_SIZES = "160px";
+// 캔버스 비율(718:864)에 맞춘 짝수 칸 240×288
+const MASCOT_IMAGE_SIZES = "240px";
 
 export function ApplyMascot() {
+  const { body, books } = APPLY_MASCOT_IMAGES;
+
   return (
-    <div aria-hidden="true" className="relative hidden h-40 lg:block">
-      <BushShape className="left-0 w-48" />
-      <BushShape className="left-36 w-40 -scale-x-100" />
-      <Image
-        src={EVENT_CHARACTER_IMAGE.src}
-        alt={EVENT_CHARACTER_IMAGE.alt}
-        width={EVENT_CHARACTER_IMAGE.width}
-        height={EVENT_CHARACTER_IMAGE.height}
-        sizes={CHARACTER_IMAGE_SIZES}
-        className="absolute bottom-2 left-12 h-36 w-40 object-contain apply-success:hidden"
-      />
+    <div aria-hidden="true" className="relative hidden h-76 lg:block">
+      <BushShape hasOutline className="left-0 w-80" />
+      <div className="absolute bottom-2 left-10 h-72 w-60 apply-success:hidden">
+        <Image
+          src={books.src}
+          alt={books.alt}
+          width={books.width}
+          height={books.height}
+          sizes={MASCOT_IMAGE_SIZES}
+          className="absolute inset-0 size-full object-contain"
+        />
+        {/* 몸이 책 위 레이어 — 흔들려도 발 아래 경계를 몸이 덮는다 */}
+        <Image
+          src={body.src}
+          alt={body.alt}
+          width={body.width}
+          height={body.height}
+          sizes={MASCOT_IMAGE_SIZES}
+          className="absolute inset-0 size-full origin-telescope-seat object-contain motion-safe:animate-mascot-sway"
+        />
+      </div>
     </div>
   );
 }

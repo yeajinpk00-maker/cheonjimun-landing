@@ -72,6 +72,11 @@
   }
 }
 
+/* `/event` 신청 화면 망원경 마스코트의 흔들기 축 — 캔버스(718×864)에서 앉은 자리 (346, 617) (STYLE_GUIDE 7장) */
+@utility origin-telescope-seat {
+  transform-origin: 48.2% 71.4%;
+}
+
 /* 헤더를 뺀 한 화면 높이 — 화면마다 정확히 이 높이라 스크롤이 멈추는 간격이 모두 같다 */
 @utility h-screen-below-header {
   height: calc(100dvh - var(--spacing-header));

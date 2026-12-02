@@ -55,7 +55,8 @@ export function ApplyLearningSection() {
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white text-primary">
                     <Icon className="size-7" />
                   </span>
-                  <div className="flex flex-col gap-1">
+                  {/* 768 미만(한 열)은 아이콘 오른쪽 남은 폭의 가운데에 글자를 둔다 */}
+                  <div className="flex flex-1 flex-col gap-1 text-center md:flex-initial md:text-left">
                     <h4 className="text-body font-bold text-ink">{habit.title}</h4>
                     <p className="text-caption text-ink">{habit.description}</p>
                   </div>

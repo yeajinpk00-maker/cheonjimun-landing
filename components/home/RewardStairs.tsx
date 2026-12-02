@@ -5,36 +5,38 @@ import { CheerMascot } from "@/components/home/CheerMascot";
 import { CHALLENGE_SLIDE } from "@/content/home";
 import { cn } from "@/lib/utils/cn";
 
-// 크기는 1280 미만(원 28) / 이상(원 36) 두 단계. 슬라이드 글 칸이 좁아(1440에서 약 444) 360 폭(약 320)과 함께 맞췄다
-// 날마다 한 단 높인다 — 16 / 20씩. 원 7개(FOOTPRINT_DAY_COUNT)와 개수가 같다
+// 크기는 원 32 / 1024 이상 44 / 1280 이상 52 세 단계로, 계단이 글 칸 폭(1440에서 약 436, 1024에서 약 388)을 거의 채운다
+// 날마다 한 단 높인다 — 20 / 28 / 36씩. 원 7개(FOOTPRINT_DAY_COUNT)와 개수가 같다
 const STEP_OFFSET_CLASS_NAMES = [
   "mb-0",
-  "mb-4 xl:mb-5",
-  "mb-8 xl:mb-10",
-  "mb-12 xl:mb-15",
-  "mb-16 xl:mb-20",
-  "mb-20 xl:mb-25",
-  "mb-24 xl:mb-30",
+  "mb-5 lg:mb-7 xl:mb-9",
+  "mb-10 lg:mb-14 xl:mb-18",
+  "mb-15 lg:mb-21 xl:mb-27",
+  "mb-20 lg:mb-28 xl:mb-36",
+  "mb-25 lg:mb-35 xl:mb-45",
+  "mb-30 lg:mb-42 xl:mb-54",
 ] as const;
 
-// 이 원 가운데 → 다음 원 가운데. 폭 = 원 + 간격(28+6 / 36+8), 높이 = 한 단
-const CONNECTOR_CLASS_NAME = "absolute bottom-1/2 left-1/2 h-4 w-8.5 xl:h-5 xl:w-11";
+// 이 원 가운데 → 다음 원 가운데. 폭 = 원 + 간격 8, 높이 = 한 단
+const CONNECTOR_CLASS_NAME = "absolute bottom-1/2 left-1/2 h-5 w-10 lg:h-7 lg:w-13 xl:h-9 xl:w-15";
 
 export function RewardStairs() {
   const { label, steps } = CHALLENGE_SLIDE.stairs;
 
   return (
-    <div role="img" aria-label={label} className="mx-auto flex w-fit items-end gap-2 xl:gap-3">
-      <CheerMascot className="h-15 w-14 shrink-0 xl:h-26 xl:w-24" />
-      {/* 오른쪽 여백 — 마지막 원 아래 글자가 원보다 넓어 오른쪽으로 나가는 자리(글자가 14가 되는 1024~1279가 가장 넓다) */}
-      <ol className="flex items-end gap-1.5 pr-6 lg:pr-8 xl:gap-2 xl:pr-6">
+    // 마스코트는 계단 왼쪽 위 빈 삼각형(1~3번 원 위)에 둔다 — 옆에 두면 원을 키울 폭이 없다.
+    // 위 여백(pt) = 마스코트 높이 − 3번 원 선물 배지 위 끝까지 높이라, 마스코트가 원·배지에 닿지 않는다
+    <div role="img" aria-label={label} className="relative mx-auto w-fit pt-7 lg:pt-14">
+      <CheerMascot className="absolute top-0 left-0 h-25 w-23 lg:h-40 lg:w-36 xl:h-48 xl:w-44" />
+      {/* 오른쪽 여백 — 마지막 원 아래 글자가 원보다 넓어 오른쪽으로 나가는 자리 */}
+      <ol className="flex items-end gap-2 pr-6 xl:pr-4">
         {steps.map((step, index) => {
           const isRewardDay = step.rewardCaption !== undefined;
           const isLastStep = index === steps.length - 1;
           return (
             <li key={step.day} className={cn("relative", STEP_OFFSET_CLASS_NAMES[index])}>
               {!isLastStep && (
-                // 좌표를 칸 크기(%)로 써서 늘리지 않으므로 점 간격이 화면 폭과 상관없이 같다
+                // 좌표를 칸 크기(%)로 써서 늘리지 않으므로 점선 간격이 화면 폭과 상관없이 같다. 원 사이 짧은 구간이라 짧은 선(4·4)으로 잘 보이게
                 <svg aria-hidden="true" className={cn(CONNECTOR_CLASS_NAME, "overflow-visible")}>
                   <line
                     x1="0"
@@ -42,15 +44,14 @@ export function RewardStairs() {
                     x2="100%"
                     y2="0"
                     strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeDasharray="0 6"
-                    className="stroke-primary/40"
+                    strokeDasharray="4 4"
+                    className="stroke-primary/70"
                   />
                 </svg>
               )}
               <span
                 className={cn(
-                  "relative flex size-7 items-center justify-center rounded-full text-caption font-bold xl:size-9",
+                  "relative flex size-8 items-center justify-center rounded-full text-body font-bold lg:size-11 xl:size-13",
                   // 슬라이드 배경이 primary-soft라 연한 원은 흰 바탕으로 구분한다
                   isRewardDay ? "bg-primary text-white" : "bg-white text-primary",
                 )}
@@ -59,15 +60,15 @@ export function RewardStairs() {
                 {isRewardDay && (
                   <span
                     aria-hidden="true"
-                    className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-white text-primary shadow-card xl:size-5"
+                    className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-white text-primary shadow-card lg:size-5 xl:size-6"
                   >
-                    <GiftIcon className="size-2.5 xl:size-3" />
+                    <GiftIcon className="size-2.5 lg:size-3 xl:size-3.5" />
                   </span>
                 )}
               </span>
               {/* 원 왼쪽 끝에서 오른쪽으로 쓴다 — 오른쪽 이웃 원은 한 단 위라 겹치지 않는다 */}
               {isRewardDay && (
-                <span className="absolute top-full left-0 mt-1 text-caption whitespace-nowrap text-ink">
+                <span className="absolute top-full left-0 mt-1 text-body whitespace-nowrap text-ink">
                   {step.rewardCaption}
                 </span>
               )}

@@ -26,12 +26,9 @@ function ReportPart({ text, mark, hasFixationPoint }: ReportTextPart) {
   return (
     <span className={cn("relative isolate", mark && PART_MARK_CLASS_NAMES[mark])}>
       {text}
-      {/* 시선 고정점 — 단어 가운데 반투명 원, 글자 뒤(-z-10)에 깔아 글자를 가리지 않는다 */}
+      {/* 시선 고정점 — 채움 없이 단어를 감싸는 링. 줄 높이 안에서 글자 바깥을 돌아 글자를 가리지 않는다 */}
       {hasFixationPoint && (
-        <span
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -z-10 size-3.5 -translate-1/2 rounded-full bg-primary/20 ring-2 ring-primary md:size-5 screen-shorter:size-4"
-        />
+        <span aria-hidden="true" className="absolute inset-y-0 -inset-x-1 rounded-full ring-2 ring-primary/70" />
       )}
     </span>
   );

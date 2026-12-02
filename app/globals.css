@@ -71,15 +71,16 @@
     }
   }
 
-  /* `/event` 신청 화면 망원경 마스코트 — 2도 이상이면 몸 아래 흰 테두리가 책 윗면 위로 들려 보여 1.5도로 줄인다 */
+  /* `/event` 신청 화면 망원경 마스코트 — `/` 마스코트와 같은 3도, 축만 다르다(origin-telescope-seat).
+   몸 아래쪽 흰 테두리는 책 레이어에 있어 흔들려도 책 윗면에 틈이 생기지 않는다 */
   --animate-telescope-sway: telescope-sway 2.4s ease-in-out infinite alternate;
 
   @keyframes telescope-sway {
     from {
-      transform: rotate(-1.5deg);
+      transform: rotate(-3deg);
     }
     to {
-      transform: rotate(1.5deg);
+      transform: rotate(3deg);
     }
   }
 }

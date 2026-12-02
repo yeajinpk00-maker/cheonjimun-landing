@@ -203,7 +203,7 @@
 | `prefers-reduced-motion` | 전환·smooth scroll 모두 끔 |
 | 캐러셀 전환 | 가로 밀기 350ms `ease-out`, 자동 넘김 없음 |
 | 펼침 메뉴 | 열 때 투명도 + 위로 8px에서 내려오기 150ms `ease-out`, 닫을 때 즉시. 마우스 이탈 후 150ms 지연 닫기 |
-| 마스코트 흔들기 | `/` 화면 1의 1장 캐릭터만. 몸 이미지만 아래 가운데(앉은 자리)를 축으로 −3° ↔ 3° 회전, 2.4s `ease-in-out` 무한 왕복(`animate-mascot-sway`). 반짝이는 고정. `prefers-reduced-motion`이면 멈춤(`motion-safe:`). `/event` 신청 화면 망원경 마스코트는 몸 레이어에만 −2° ↔ 2°, 2.4s `ease-in-out` 무한 왕복(`animate-telescope-sway` — 3°면 몸 아래 흰 테두리가 책 윗면 위로 들려 보여 줄임), 축은 캔버스의 앉은 자리 (346, 617) = 48.2% 71.4%(`origin-telescope-seat`). 책 더미는 고정 |
+| 마스코트 흔들기 | `/` 화면 1의 1장 캐릭터만. 몸 이미지만 아래 가운데(앉은 자리)를 축으로 −3° ↔ 3° 회전, 2.4s `ease-in-out` 무한 왕복(`animate-mascot-sway`). 반짝이는 고정. `prefers-reduced-motion`이면 멈춤(`motion-safe:`). `/event` 신청 화면 망원경 마스코트는 몸 레이어에만 −1.5° ↔ 1.5°, 2.4s `ease-in-out` 무한 왕복(`animate-telescope-sway` — 2° 이상이면 몸 아래 흰 테두리가 책 윗면 위로 들려 보여 줄임), 축은 캔버스의 앉은 자리 (346, 617) = 48.2% 71.4%(`origin-telescope-seat`). 책 더미는 고정 |
 | 금지 | 스크롤 등장 애니메이션, 패럴랙스, 자동 슬라이드, 반복 애니메이션(예외: 마스코트 흔들기) |
 
 ---

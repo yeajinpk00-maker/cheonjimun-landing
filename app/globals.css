@@ -58,6 +58,20 @@
   grid-template-columns: repeat(2, max-content);
 }
 
+/* `/` 첫 화면 마스코트 흔들기 — 앉은 자리(아래 가운데)를 축으로 좌우 3도씩 오간다 (STYLE_GUIDE 7장) */
+@theme {
+  --animate-mascot-sway: mascot-sway 2.4s ease-in-out infinite alternate;
+
+  @keyframes mascot-sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+}
+
 /* 헤더를 뺀 한 화면 높이 — 화면마다 정확히 이 높이라 스크롤이 멈추는 간격이 모두 같다 */
 @utility h-screen-below-header {
   height: calc(100dvh - var(--spacing-header));

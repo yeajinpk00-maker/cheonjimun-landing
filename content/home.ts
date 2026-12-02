@@ -55,6 +55,12 @@ const CHARACTER_IMAGE = {
 
 export const LOGO_CHARACTER_IMAGE = CHARACTER_IMAGE;
 
+// `/` 첫 화면 1장만 캐릭터와 반짝이를 나눈 두 장을 같은 자리에 겹쳐, 캐릭터만 흔든다. 겹치면 CHARACTER_IMAGE와 같은 모습
+const SWAYING_CHARACTER_IMAGES = {
+  body: { src: "/images/character-body.webp", alt: "", width: 788, height: 712 } satisfies ImageAsset,
+  sparkles: { src: "/images/character-sparkles.webp", alt: "", width: 788, height: 712 } satisfies ImageAsset,
+};
+
 /* 화면 1 — 첫 화면 캐러셀 */
 
 export const HOME_CAROUSEL = {
@@ -75,7 +81,7 @@ export const SERVICE_SLIDE = {
   ] satisfies HighlightedLine[],
   descriptionLines: ["기출을 읽고 해설을 확인한 뒤,", "시선이 머문 문단과 읽은 구간을 기록해요."],
   bubbleLines: ["읽는 과정도", "같이 돌아봐요!"],
-  character: CHARACTER_IMAGE,
+  character: SWAYING_CHARACTER_IMAGES,
   phoneImage: {
     src: "/images/reading-tracking.webp",
     alt: "천지문 앱에서 '시선 추적 중' 상태로 비문학 지문을 읽는 화면",
@@ -127,11 +133,28 @@ export type FeatureCardContent = {
 
 export const FEATURES = {
   tag: "천지문은 이렇게 도와드려요",
-  titleLines: [{ id: "line-1", before: "기출과 해설, ", highlight: "내 읽기 기록", after: "까지 한 번에" }] satisfies HighlightedLine[],
+  titleLines: [
+    { id: "line-1", before: "기출과 해설, ", highlight: "내 읽기 기록", after: "까지 한 번에" },
+  ] satisfies HighlightedLine[],
   cards: [
-    { id: "practice", number: "01", title: "기출 읽고 문제 풀기", descriptionLines: ["학평·평가원 기출 지문을", "원하는 제재로 골라요."] },
-    { id: "explanation", number: "02", title: "선택지별 해설 확인", descriptionLines: ["내가 고른 답이 왜 맞고", "틀렸는지 확인해요."] },
-    { id: "record", number: "03", title: "내 읽기 기록", descriptionLines: ["읽은 시간과 오래 머문 문단을", "문단별로 살펴봐요."] },
+    {
+      id: "practice",
+      number: "01",
+      title: "기출 읽고 문제 풀기",
+      descriptionLines: ["학평·평가원 기출 지문을", "원하는 제재로 골라요."],
+    },
+    {
+      id: "explanation",
+      number: "02",
+      title: "선택지별 해설 확인",
+      descriptionLines: ["내가 고른 답이 왜 맞고", "틀렸는지 확인해요."],
+    },
+    {
+      id: "record",
+      number: "03",
+      title: "내 읽기 기록",
+      descriptionLines: ["읽은 시간과 오래 머문 문단을", "문단별로 살펴봐요."],
+    },
   ] satisfies FeatureCardContent[],
   // 미니 화면의 수치는 모두 예시 값이다 (SPEC 3장 표현 규칙)
   caption: "학습 화면 예시",
@@ -188,7 +211,9 @@ export type EyeTrackingStep = {
 
 export const EYE_TRACKING = {
   tag: "시선추적은 이렇게 동작해요",
-  titleLines: [{ id: "line-1", before: "별도 장비 없이, ", highlight: "휴대폰 전면 카메라", after: "로" }] satisfies HighlightedLine[],
+  titleLines: [
+    { id: "line-1", before: "별도 장비 없이, ", highlight: "휴대폰 전면 카메라", after: "로" },
+  ] satisfies HighlightedLine[],
   description: "지문을 읽는 동안 시선이 머문 위치와 시간, 다시 읽은 구간을 문단 단위로 기록해요.",
   steps: [
     {
@@ -277,9 +302,24 @@ export const APPLY_LEARNING = {
     { id: "line-1", before: "오늘의 한 지문을 내일도 이어가도록, ", highlight: "읽는 습관도 차곡차곡" },
   ] satisfies HighlightedLine[],
   habits: [
-    { id: "daily-passage", icon: "book", title: "오늘의 지문", description: "매일 새로운 기출 지문으로 꾸준히 읽어요." },
-    { id: "streak-flame", icon: "flame", title: "연속 학습 불꽃", description: "매일 학습을 이어가는 습관을 만들어요." },
-    { id: "seed-challenge", icon: "trophy", title: "씨앗과 챌린지", description: "작은 미션을 완료하며 학습을 이어가요." },
+    {
+      id: "daily-passage",
+      icon: "book",
+      title: "오늘의 지문",
+      description: "매일 새로운 기출 지문으로 꾸준히 읽어요.",
+    },
+    {
+      id: "streak-flame",
+      icon: "flame",
+      title: "연속 학습 불꽃",
+      description: "매일 학습을 이어가는 습관을 만들어요.",
+    },
+    {
+      id: "seed-challenge",
+      icon: "trophy",
+      title: "씨앗과 챌린지",
+      description: "작은 미션을 완료하며 학습을 이어가요.",
+    },
   ] satisfies IconTextItem[],
 };
 

@@ -62,9 +62,11 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
     >
       <div className="relative">
         {/* 옆 장은 가로로만 잘라 숨긴다(overflow-x: clip이라 띠 그림자·배지는 위아래로 잘리지 않는다).
-            장마다 좌우 4px 여백을 두어 가장자리 요소의 포커스 링이 잘리지 않게 하고,
-            데스크톱 좌우 여백(64)은 양옆 화살표 자리라 내용과 겹치지 않는다 */}
-        <div className="-mx-1 overflow-x-clip lg:mx-16">
+            1024 미만은 자르는 칸을 페이지 좌우 여백(20, 768 이상 24)까지 넓히고 장 안쪽에 같은 여백을 둔다 —
+            내용 폭은 그대로이고, 가운데 둔 휴대폰 밖 라벨이 화면 끝까지 보인다.
+            1024 이상은 장마다 좌우 4px 여백으로 가장자리 요소의 포커스 링이 잘리지 않게 하고,
+            좌우 여백(64)은 양옆 화살표 자리라 내용과 겹치지 않는다 */}
+        <div className="-mx-5 overflow-x-clip md:-mx-6 lg:mx-16">
           {/* touch-pan-y: 세로 스크롤은 브라우저에 맡기고 가로 밀기만 포인터 이벤트로 받는다 */}
           <div
             ref={slidesRef}
@@ -90,7 +92,7 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
                   aria-hidden={isActive ? undefined : true}
                   inert={!isActive}
                   tabIndex={-1}
-                  className="w-full shrink-0 rounded-xl px-1 focus-visible:-outline-offset-2"
+                  className="w-full shrink-0 rounded-xl px-5 focus-visible:-outline-offset-2 md:px-6 lg:px-1"
                 >
                   {slide.content}
                 </div>

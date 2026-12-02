@@ -49,8 +49,9 @@ export function ReadingCharacterArt() {
         </div>
       </div>
       {/* 휴대폰과 틀 밖 라벨·화살표를 한 덩어리로 기울여 서로 어긋나지 않게 한다.
-          오른쪽·아래 여백은 휴대폰 밖 라벨 자리(아래 라벨이 띠에 닿지 않게) */}
-      <div className="pr-30 pb-8 lg:rotate-6">
+          1024 미만은 휴대폰 자체를 가운데 두고 오른쪽 라벨은 밖으로 내보낸다. 1024 이상은 오른쪽 여백이 라벨 자리.
+          아래 여백은 휴대폰 아래 라벨 자리(띠에 닿지 않게) */}
+      <div className="pb-8 lg:rotate-6 lg:pr-30">
         <ReadingReportScreen />
       </div>
     </div>

@@ -208,11 +208,13 @@ export const FEATURES = {
   ] satisfies FeatureCardContent[],
   // 미니 화면의 수치는 모두 예시 값이다 (SPEC 3장 표현 규칙)
   caption: "학습 화면 예시",
-  // 768 미만 가로 넘김 목록 — 목록 이름(화면 낭독기), 점 이름, 넘김 안내
+  // 768 미만 가로 넘김 목록 — 목록 이름(화면 낭독기), 점 이름
   listLabel: "천지문 기능 카드 3장, 옆으로 넘겨 볼 수 있어요",
   getCardDotLabel: (cardNumber: number) => `${cardNumber}번째 카드`,
-  swipeHint: "옆으로 넘겨 보세요",
 };
+
+// 768 미만 가로 넘김 목록(기능 카드·시선추적 단계) 아래 안내
+export const SWIPE_HINT = "옆으로 넘겨 보세요";
 
 export const PRACTICE_MINI = {
   fields: ["인문", "사회", "과학"],
@@ -306,6 +308,9 @@ export const EYE_TRACKING = {
       caption: "결과 화면은 예시예요.",
     },
   ] satisfies EyeTrackingStep[],
+  // 768 미만 가로 넘김 목록 — 목록 이름(화면 낭독기), 점 이름
+  stepListLabel: "시선추적 3단계, 옆으로 넘겨 볼 수 있어요",
+  getStepDotLabel: (stepNumber: number) => `${stepNumber}단계`,
   reportTitle: "리포트에서 확인할 수 있어요",
   reportItems: [
     {

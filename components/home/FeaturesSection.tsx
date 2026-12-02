@@ -2,13 +2,13 @@
 import type { ComponentType } from "react";
 
 import { FeatureCard } from "@/components/home/FeatureCard";
-import { FeatureCarousel } from "@/components/home/FeatureCarousel";
 import { MonitorIcon } from "@/components/home/home-icons";
 import { HomeScreen, SCREEN_STACK_CLASS_NAME } from "@/components/home/HomeScreen";
 import { ExplanationMini } from "@/components/home/mini/ExplanationMini";
 import { PracticeMini } from "@/components/home/mini/PracticeMini";
 import { ReadingRecordMini } from "@/components/home/mini/ReadingRecordMini";
 import { ScreenHeading } from "@/components/home/ScreenHeading";
+import { SwipeCardList } from "@/components/home/SwipeCardList";
 import { FEATURES, FEATURES_SECTION_ID, type FeatureId } from "@/content/home";
 
 const FEATURES_TITLE_ID = "home-features-title";
@@ -25,11 +25,14 @@ export function FeaturesSection() {
     <HomeScreen id={FEATURES_SECTION_ID} titleId={FEATURES_TITLE_ID} tone="white">
       <div className={SCREEN_STACK_CLASS_NAME}>
         <ScreenHeading titleId={FEATURES_TITLE_ID} tag={FEATURES.tag} titleLines={FEATURES.titleLines} tone="white" />
-        <FeatureCarousel
-          cards={FEATURES.cards.map((card) => {
+        <SwipeCardList
+          listLabel={FEATURES.listLabel}
+          layoutClassName="md:grid md:grid-cols-3 md:gap-4 lg:gap-6"
+          cards={FEATURES.cards.map((card, index) => {
             const MiniScreen = MINI_SCREENS[card.id];
             return {
               id: card.id,
+              dotLabel: FEATURES.getCardDotLabel(index + 1),
               content: (
                 <FeatureCard card={card}>
                   <MiniScreen />

@@ -67,14 +67,16 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
             1024 이상은 장마다 좌우 4px 여백으로 가장자리 요소의 포커스 링이 잘리지 않게 하고,
             좌우 여백(64)은 양옆 화살표 자리라 내용과 겹치지 않는다 */}
         <div className="-mx-5 overflow-x-clip md:-mx-6 lg:mx-16">
-          {/* touch-pan-y: 세로 스크롤은 브라우저에 맡기고 가로 밀기만 포인터 이벤트로 받는다 */}
+          {/* touch-pan-y: 세로 스크롤은 브라우저에 맡기고 가로 밀기만 포인터 이벤트로 받는다.
+              1024 미만은 지금 장의 높이만 차지한다(옆 장은 높이 0, 내용은 옆으로 밀려 잘려 보이지 않음) —
+              짧은 2장 아래에 1장 높이만큼 빈 칸이 생기지 않게 */}
           <div
             ref={slidesRef}
             onPointerDown={handleSlidesPointerDown}
             onPointerUp={handleSlidesPointerUp}
             onPointerCancel={handleSlidesPointerCancel}
             className={cn(
-              "flex touch-pan-y transition-transform duration-350 ease-out",
+              "flex touch-pan-y transition-transform duration-350 ease-out max-lg:items-start",
               TRACK_OFFSET_CLASS_NAMES[activeIndex],
             )}
           >
@@ -92,7 +94,10 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
                   aria-hidden={isActive ? undefined : true}
                   inert={!isActive}
                   tabIndex={-1}
-                  className="w-full shrink-0 rounded-xl px-5 focus-visible:-outline-offset-2 md:px-6 lg:px-1"
+                  className={cn(
+                    "w-full shrink-0 rounded-xl px-5 focus-visible:-outline-offset-2 md:px-6 lg:px-1",
+                    !isActive && "max-lg:h-0",
+                  )}
                 >
                   {slide.content}
                 </div>

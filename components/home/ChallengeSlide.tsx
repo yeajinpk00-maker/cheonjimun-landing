@@ -17,8 +17,9 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
 
   return (
     <div className="flex h-full flex-col gap-6 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
-      {/* 모바일은 글 → 계단(남는 높이는 위아래로 나눠 둘 사이가 벌어지지 않게), 데스크톱은 글 | 계단 2열 */}
-      <div className="grid flex-1 content-center items-center gap-8 lg:grid-cols-2 lg:content-normal lg:gap-12">
+      {/* 모바일은 글 → 계단 → 띠를 위에서부터 붙여 놓는다(1장과 같이 위에서 시작, 남는 높이는 장 아래로).
+          데스크톱은 글 | 계단 2열이 남은 높이를 채운다 */}
+      <div className="grid items-center gap-8 lg:flex-1 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left screen-shorter:gap-3">
           <Pill variant="white">{tag}</Pill>
           <h2 id={titleId} className="text-display text-ink">

@@ -208,6 +208,10 @@ export const FEATURES = {
   ] satisfies FeatureCardContent[],
   // 미니 화면의 수치는 모두 예시 값이다 (SPEC 3장 표현 규칙)
   caption: "학습 화면 예시",
+  // 768 미만 가로 넘김 목록 — 목록 이름(화면 낭독기), 점 이름, 넘김 안내
+  listLabel: "천지문 기능 카드 3장, 옆으로 넘겨 볼 수 있어요",
+  getCardDotLabel: (cardNumber: number) => `${cardNumber}번째 카드`,
+  swipeHint: "옆으로 넘겨 보세요",
 };
 
 export const PRACTICE_MINI = {

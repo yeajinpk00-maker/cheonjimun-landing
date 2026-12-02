@@ -104,6 +104,33 @@
   }
 }
 
+/* `/` 화면 2 기능 카드(768 미만 가로 넘김) 안내 화살표 — 카드 영역이 처음 화면에 들어올 때 한 번만 오른쪽으로 두 번 밀렸다 돌아온다
+   (STYLE_GUIDE 7장 반복 애니메이션 금지의 예외: 1회만, 동작 줄이기 설정이면 움직이지 않음) */
+@theme {
+  --animate-swipe-hint: swipe-hint 0.6s ease-in-out 1;
+
+  @keyframes swipe-hint {
+    0%,
+    50%,
+    100% {
+      transform: translateX(0);
+    }
+    25%,
+    75% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+/* 가로 넘김 목록의 스크롤 막대 숨김 — 넘길 수 있다는 것은 다음 카드가 살짝 보이는 것과 점·안내 문구로 알린다 */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* `/` 첫 화면 2장 응원 마스코트의 팔 축 — SVG 좌표(400×440)의 어깨 (124, 262)·(276, 262) (STYLE_GUIDE 7장) */
 @utility origin-cheer-arm-left {
   transform-box: view-box;

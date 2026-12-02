@@ -2,6 +2,7 @@
 import type { ComponentType } from "react";
 
 import { FeatureCard } from "@/components/home/FeatureCard";
+import { FeatureCarousel } from "@/components/home/FeatureCarousel";
 import { MonitorIcon } from "@/components/home/home-icons";
 import { HomeScreen, SCREEN_STACK_CLASS_NAME } from "@/components/home/HomeScreen";
 import { ExplanationMini } from "@/components/home/mini/ExplanationMini";
@@ -24,18 +25,19 @@ export function FeaturesSection() {
     <HomeScreen id={FEATURES_SECTION_ID} titleId={FEATURES_TITLE_ID} tone="white">
       <div className={SCREEN_STACK_CLASS_NAME}>
         <ScreenHeading titleId={FEATURES_TITLE_ID} tag={FEATURES.tag} titleLines={FEATURES.titleLines} tone="white" />
-        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {FEATURES.cards.map((card) => {
+        <FeatureCarousel
+          cards={FEATURES.cards.map((card) => {
             const MiniScreen = MINI_SCREENS[card.id];
-            return (
-              <li key={card.id}>
+            return {
+              id: card.id,
+              content: (
                 <FeatureCard card={card}>
                   <MiniScreen />
                 </FeatureCard>
-              </li>
-            );
+              ),
+            };
           })}
-        </ul>
+        />
         <p className="flex items-center justify-center gap-2 text-caption text-ink-sub">
           <MonitorIcon className="size-4" />
           {FEATURES.caption}

@@ -1,6 +1,6 @@
 // `/` 첫 화면 2장 — 1~7일 원이 왼쪽 아래에서 오른쪽 위로 올라가는 보상 계단 + 응원 마스코트 (SPEC 5-1, STYLE_GUIDE 6장)
 // 통째로 role="img" + 한 문장 이름으로 읽히고, 원·점선·선물 배지·글자는 그림의 일부다
-import { GiftIcon } from "@/components/event/reward-icons";
+import { GiftIcon, REWARD_ICONS } from "@/components/event/reward-icons";
 import { CheerMascot } from "@/components/home/CheerMascot";
 import { CHALLENGE_SLIDE } from "@/content/home";
 import { cn } from "@/lib/utils/cn";
@@ -30,7 +30,9 @@ export function RewardStairs() {
       <CheerMascot className="absolute top-0 left-0 h-25 w-23 lg:h-40 lg:w-36 xl:h-48 xl:w-44" />
       <ol className="flex items-end gap-2">
         {steps.map((step, index) => {
-          const isRewardDay = step.rewardCaption !== undefined;
+          const { reward } = step;
+          const isRewardDay = reward !== undefined;
+          const RewardIcon = reward && REWARD_ICONS[reward.icon];
           const isLastStep = index === steps.length - 1;
           return (
             <li key={step.day} className={cn("relative", STEP_OFFSET_CLASS_NAMES[index])}>
@@ -65,10 +67,12 @@ export function RewardStairs() {
                   </span>
                 )}
               </span>
-              {/* 원 바로 아래 가운데. 글자 폭이 원보다 좁아 왼쪽 아래 이웃 원(간격 8 바깥)에 닿지 않는다 */}
-              {isRewardDay && (
-                <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 text-body whitespace-nowrap text-ink">
-                  {step.rewardCaption}
+              {/* 원 바로 아래 가운데에 [아래 띠와 같은 보상 아이콘 + "획득!"]. 왼쪽 아래 이웃 원은 한 단 아래·간격 8 바깥이라
+                  원보다 조금 넓은 묶음도 닿지 않는다(겹침은 측정으로 확인) */}
+              {reward && RewardIcon && (
+                <span className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 items-center gap-0.5 text-caption font-bold whitespace-nowrap text-primary">
+                  <RewardIcon className="size-4 shrink-0 lg:size-5" />
+                  {reward.caption}
                 </span>
               )}
             </li>

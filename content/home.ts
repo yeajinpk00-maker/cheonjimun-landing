@@ -1,5 +1,12 @@
 // `/` 서비스 랜딩 문구·목록·이미지 정보 — 랜딩 시안 문구 그대로 (SPEC 5-1, 외부 근거 출처는 SPEC 3장, 이미지 alt는 STYLE_GUIDE 8장)
-import { APPLY, APPLY_SECTION_ID, EVENT_HERO, FOOTPRINT_DAY_COUNT, REWARD_MILESTONES } from "@/content/event";
+import {
+  APPLY,
+  APPLY_SECTION_ID,
+  EVENT_HERO,
+  FOOTPRINT_DAY_COUNT,
+  REWARD_MILESTONES,
+  type RewardIconName,
+} from "@/content/event";
 import { APP_STORE_LINK, EVENT_PATH, type NavigationItem } from "@/content/site";
 
 export type ImageAsset = {
@@ -122,21 +129,25 @@ export const SERVICE_SLIDE = {
   source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
 };
 
-// 보상 계단의 보상 날 아래 글자. 보상 날은 REWARD_MILESTONES에서 정해, 보상 날이 바뀌면 글자도 따라 빠지거나 생긴다.
-// 보상 내용은 아래 띠에 있어 계단에서는 "보상"으로만 표시하고, 화면 낭독기 이름(stairs.label)에는 자세히 적는다
-const REWARD_STAIR_CAPTION = "보상";
+// 보상 계단의 보상 날 아래 [보상 아이콘 + "획득!"]. 보상 날·아이콘은 REWARD_MILESTONES에서 가져와, 아래 띠와 같은 아이콘이다.
+// 보상 내용은 아래 띠에 있어 계단에서는 아이콘으로만 보여주고, 화면 낭독기 이름(stairs.label)에는 자세히 적는다
+const REWARD_STAIR_CAPTION = "획득!";
 
 export type RewardStairStep = {
   day: number;
   dayLabel: string;
   // 보상 날에만 있다
-  rewardCaption?: string;
+  reward?: { icon: RewardIconName; caption: string };
 };
 
 const REWARD_STAIR_STEPS: RewardStairStep[] = Array.from({ length: FOOTPRINT_DAY_COUNT }, (_, index) => {
   const day = index + 1;
-  const isRewardDay = REWARD_MILESTONES.some((milestone) => milestone.day === day);
-  return { day, dayLabel: `${day}일`, rewardCaption: isRewardDay ? REWARD_STAIR_CAPTION : undefined };
+  const milestone = REWARD_MILESTONES.find((item) => item.day === day);
+  return {
+    day,
+    dayLabel: `${day}일`,
+    reward: milestone && { icon: milestone.icon, caption: REWARD_STAIR_CAPTION },
+  };
 });
 
 export const CHALLENGE_SLIDE = {

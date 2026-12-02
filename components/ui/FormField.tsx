@@ -15,8 +15,9 @@ export type FormControlProps = {
 // 입력 글자는 모바일에서도 16px(body-lg)이어야 iOS가 화면을 확대하지 않는다 (STYLE_GUIDE 3장)
 // 테두리 없이 연보라 면으로 채우고(앱 입력 방식), 포커스는 전역 focus-visible 링이 맡는다 (STYLE_GUIDE 6장)
 // transition-colors에는 box-shadow가 빠져 있어, 오류 링(inset ring)까지 함께 전환되도록 기본 transition을 쓴다
+// scroll-mt-8: 오류로 포커스가 옮겨 와 화면이 움직일 때 위 라벨(글자 + 간격 28px)까지 헤더 아래에 보이게 한다
 const INPUT_BASE_CLASS_NAME =
-  "h-12 w-full rounded-md bg-primary-soft px-4 text-body-lg text-ink transition duration-150 ease-out";
+  "h-12 w-full scroll-mt-8 rounded-md bg-primary-soft px-4 text-body-lg text-ink transition duration-150 ease-out";
 
 /** 입력칸 클래스. 오류가 있으면 안쪽 2px danger 링을 두른다(크기 변화 없음) */
 export function getInputClassName(hasError: boolean): string {

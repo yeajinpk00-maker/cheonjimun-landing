@@ -17,7 +17,12 @@ const CHARACTER_IMAGE_SIZES = "(min-width: 1024px) 160px, 88px";
 
 export function EventHeroSection() {
   return (
-    <Section titleId={EVENT_HERO_TITLE_ID} spacing="hero" className="relative isolate overflow-hidden bg-primary-soft">
+    // 고정 화면에서는 화면 높이를 꽉 채워 구름·풀 장식이 화면 아래 끝에 붙게 한다
+    <Section
+      titleId={EVENT_HERO_TITLE_ID}
+      spacing="hero"
+      className="relative isolate flex flex-col justify-center overflow-hidden bg-primary-soft snap-screen:flex-1"
+    >
       <EventHeroDecoration />
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">

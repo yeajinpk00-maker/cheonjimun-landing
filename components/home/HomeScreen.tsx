@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
+import { SCREEN_PADDING_CLASS_NAME, SNAP_SCREEN_CLASS_NAMES } from "@/components/ui/screen-class-names";
 import { cn } from "@/lib/utils/cn";
 
 export const HOME_SCREEN_TONE_CLASS_NAMES = {
@@ -25,16 +26,15 @@ type HomeScreenProps = {
 };
 
 export function HomeScreen({ titleId, tone, children, id }: HomeScreenProps) {
-  // data-snap-screen이 있는 페이지에서만 html에 스크롤 고정이 켜진다(globals.css).
-  // 데스크톱 헤더가 화면 위에 붙어 있으므로 scroll-mt-header로 멈추는 위치·앵커 이동 위치를 헤더 아래로 맞춘다
   return (
     <section
       id={id}
       aria-labelledby={titleId}
       data-snap-screen
       className={cn(
-        "flex flex-col justify-center py-12 md:py-16 lg:scroll-mt-header lg:py-10 screen-short:py-6 screen-shorter:py-4",
-        "snap-screen:h-screen-below-header snap-screen:snap-start",
+        "flex flex-col justify-center",
+        SCREEN_PADDING_CLASS_NAME,
+        SNAP_SCREEN_CLASS_NAMES.fixed,
         HOME_SCREEN_TONE_CLASS_NAMES[tone],
       )}
     >

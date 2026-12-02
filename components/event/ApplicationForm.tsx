@@ -78,7 +78,8 @@ export function ApplicationForm() {
     // 섹션 제목과 같은 왼쪽 선에 맞춘다 (가운데 정렬하면 넓은 화면에서 제목과 어긋난다)
     <Card variant={status === "success" ? "success" : "elevated"} className="w-full max-w-140">
       {/* 성공 안내가 나타날 때 읽히도록 상태 영역은 항상 그려 둔다 */}
-      <div role="status">
+      {/* 신청 상태는 신청 화면의 장식(마스코트)이 CSS로 읽는다(globals.css apply-success) */}
+      <div role="status" data-application-status={status}>
         {status === "success" && serverMessage && (
           <ApplicationSuccess titleId={SUCCESS_TITLE_ID} message={serverMessage} onReset={handleResetClick} />
         )}

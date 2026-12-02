@@ -10,7 +10,7 @@ const COURSE_TITLE_ID = "course-title";
 
 export function CourseSection() {
   return (
-    <Section titleId={COURSE_TITLE_ID} className="bg-primary-soft">
+    <Section spacing="screen" titleId={COURSE_TITLE_ID}>
       <SectionHeading label={COURSE_SECTION.label} title={COURSE_SECTION.title} titleId={COURSE_TITLE_ID} />
       <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-5">
         {COURSES.map((course) => {

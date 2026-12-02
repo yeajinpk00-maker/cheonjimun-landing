@@ -33,7 +33,7 @@ function PracticeCard({ card, visual }: PracticeCardProps) {
 
 export function PracticeSection() {
   return (
-    <Section titleId={PRACTICE_TITLE_ID}>
+    <Section spacing="screen" titleId={PRACTICE_TITLE_ID}>
       <div className="flex flex-col items-start gap-3">
         <Pill>{PRACTICE.tag}</Pill>
         <SectionHeading title={PRACTICE.title} titleId={PRACTICE_TITLE_ID} description={PRACTICE.description} />

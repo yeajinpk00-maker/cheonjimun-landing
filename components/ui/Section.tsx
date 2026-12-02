@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
+import { SCREEN_PADDING_CLASS_NAME } from "@/components/ui/screen-class-names";
 import { cn } from "@/lib/utils/cn";
 
 // cn()은 같은 속성의 클래스 충돌을 풀지 않으므로, 여백은 className 덮어쓰기 대신 변형으로 고른다
@@ -10,6 +11,8 @@ const SECTION_SPACING_CLASS_NAMES = {
   default: "py-12 md:py-20 lg:py-24",
   // 첫 화면은 이벤트 카드 버튼까지 스크롤 없이 보이도록 여백을 줄인다
   hero: "py-10 md:py-16",
+  // 화면 단위 고정 화면(EventScreen) 안 — `/` 화면과 같은 여백, 낮은 화면일수록 줄인다
+  screen: SCREEN_PADDING_CLASS_NAME,
 } as const;
 
 type SectionSpacing = keyof typeof SECTION_SPACING_CLASS_NAMES;

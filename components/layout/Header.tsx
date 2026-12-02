@@ -11,7 +11,7 @@ import { LOGO_CHARACTER_IMAGE } from "@/content/home";
 import { HOME_PATH, SITE_NAME } from "@/content/site";
 
 export function Header() {
-  // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, 화면 섹션의 scroll-mt-header와 정확히 맞춘다.
+  // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, html의 scroll-padding-top(헤더 높이)과 정확히 맞춘다.
   // sticky라 펼침 패널(absolute)의 기준이 되고, z-10으로 아래 화면 위에 덮인다
   return (
     <header className="border-b border-line bg-white lg:sticky lg:top-0 lg:z-10 lg:h-header">

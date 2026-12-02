@@ -11,7 +11,7 @@ const REWARD_DAYS = REWARD_MILESTONES.map((milestone) => milestone.day);
 
 export function RewardSection() {
   return (
-    <Section titleId={REWARD_TITLE_ID}>
+    <Section spacing="screen" titleId={REWARD_TITLE_ID}>
       <SectionHeading label={REWARD.label} title={REWARD.title} titleId={REWARD_TITLE_ID} />
       <div className="mt-8 flex flex-col gap-8 md:mt-10">
         <div className="flex flex-col items-start gap-4">

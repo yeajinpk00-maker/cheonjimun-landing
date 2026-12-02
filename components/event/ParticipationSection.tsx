@@ -11,7 +11,7 @@ const PARTICIPATION_TITLE_ID = "participation-title";
 
 export function ParticipationSection() {
   return (
-    <Section titleId={PARTICIPATION_TITLE_ID} className="bg-primary-soft">
+    <Section spacing="screen" titleId={PARTICIPATION_TITLE_ID}>
       <SectionHeading label={PARTICIPATION.label} title={PARTICIPATION.title} titleId={PARTICIPATION_TITLE_ID} />
       {/* 화살표는 카드 사이 40 간격 가운데에 띄워 세 카드 폭(flex-1 + basis-0)에 영향을 주지 않는다 */}
       <ol className="mt-8 flex flex-col gap-4 md:mt-10 lg:flex-row lg:gap-10">

@@ -14,6 +14,8 @@ const PILL_VARIANT_CLASS_NAMES = {
 const PILL_SIZE_CLASS_NAMES = {
   default: "px-3 py-1 text-label",
   small: "px-2 py-0.5 text-caption",
+  // 휴대폰 밖 주석 라벨(첫 화면 리포트) — 1024 미만은 좁은 화면에서 잘리지 않게 좌우 여백만 줄이고, 이상은 small과 같다
+  annotation: "px-1 py-0.5 text-caption lg:px-2",
 } as const;
 
 type PillVariant = keyof typeof PILL_VARIANT_CLASS_NAMES;

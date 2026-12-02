@@ -6,10 +6,10 @@ import type { ReportLine } from "@/content/home";
 import { cn } from "@/lib/utils/cn";
 
 // 줄 끝(글 칸 오른쪽 끝)에서 라벨 왼쪽까지.
-// 1024 미만은 휴대폰을 화면 가운데 두므로 라벨이 화면 안에 들도록 화면 안쪽 여백(16) 안 6에서 시작해 틀 위로 걸쳐 삐져나간다.
+// 1024 미만은 휴대폰을 화면 가운데 두므로 라벨이 화면 안에 들도록 화면 안쪽 여백(16) 안 4에서 시작해 틀 위로 걸쳐 삐져나간다.
 // 1024 이상은 휴대폰 밖 = 화면 안쪽 여백 12 + 틀 8 + 간격 8 = 28 (ReadingReportScreen)
-const LABEL_OFFSET_CLASS_NAME = "ml-1.5 lg:ml-7";
-const LINE_TO_LABEL_CLASS_NAME = "-right-1.5 lg:-right-7";
+const LABEL_OFFSET_CLASS_NAME = "ml-1 lg:ml-7";
+const LINE_TO_LABEL_CLASS_NAME = "-right-1 lg:-right-7";
 
 // 다시 읽은 구간 라벨은 휴대폰 아래 바깥. 시선이 머문 줄 아래 끝 → 라벨 위 끝 =
 // 아래 줄 3개(26, 1024 이상 28씩) + 화면 안쪽 여백(16 / 12) + 틀 8 + 간격 8 = 110 / 112
@@ -30,7 +30,7 @@ type AnnotationLabelProps = {
 function AnnotationLabel({ label, className }: AnnotationLabelProps) {
   return (
     <span className={cn("absolute left-full -translate-y-1/2", LABEL_OFFSET_CLASS_NAME, className)}>
-      <Pill variant="white" size="small">
+      <Pill variant="white" size="annotation">
         {label}
       </Pill>
     </span>
@@ -67,7 +67,7 @@ function FixationAnnotations({ rereadLabel, fixationLabel }: Omit<ReadingReportP
         <path d="M1 7L5 1L9 7" transform="rotate(-45 5 1)" />
       </svg>
       <span className={cn("absolute top-full left-7.5 -translate-x-1/2", REREAD_LABEL_TOP_CLASS_NAME)}>
-        <Pill variant="white" size="small">
+        <Pill variant="white" size="annotation">
           {rereadLabel}
         </Pill>
       </span>

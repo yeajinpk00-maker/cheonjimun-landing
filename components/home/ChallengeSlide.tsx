@@ -18,7 +18,7 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
 
   return (
     <div className="flex h-full flex-col gap-6 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
-      {/* 데스크톱은 글 3 : 휴대폰 2로 나눠 대상·기간·방법 칩이 한 줄에 들어가게 한다 */}
+      {/* 데스크톱은 글 3 : 휴대폰 2로 나눈다 */}
       <div className="grid flex-1 items-center gap-8 lg:grid-cols-5">
         {/* 데스크톱은 휴대폰을 칸 왼쪽에 붙여, 오른쪽으로 걸친 보상 배지가 칸(=잘리는 경계) 안에 들어오게 한다 */}
         <div className="relative mx-auto lg:order-last lg:col-span-2 lg:mx-0 lg:justify-self-start">
@@ -34,9 +34,13 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
             {title}
           </h2>
           <p className="text-body-lg text-ink">{description}</p>
-          <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
+          {/* 데스크톱은 1줄 대상·기간, 2줄 방법(두 칸 차지). 칩은 칸을 채우지 않고 글자 폭만큼 */}
+          <ul className="flex flex-wrap justify-center gap-2 lg:grid lg:grid-cols-summary lg:justify-items-start">
             {summary.map((item) => (
-              <li key={item.term} className="rounded-full bg-white px-4 py-2 text-body whitespace-nowrap text-ink lg:px-3">
+              <li
+                key={item.term}
+                className="rounded-full bg-white px-4 py-2 text-body whitespace-nowrap text-ink lg:px-3 lg:last:col-span-2"
+              >
                 <strong className="font-bold">{item.term}</strong> {item.value}
               </li>
             ))}

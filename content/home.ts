@@ -1,5 +1,5 @@
 // `/` 서비스 랜딩 문구·목록·이미지 정보 — 랜딩 시안 문구 그대로 (SPEC 5-1, 외부 근거 출처는 SPEC 3장, 이미지 alt는 STYLE_GUIDE 8장)
-import { APPLY, APPLY_SECTION_ID, EVENT_HERO, REWARD_MILESTONES } from "@/content/event";
+import { APPLY, APPLY_SECTION_ID, EVENT_HERO, FOOTPRINT_DAY_COUNT, REWARD_MILESTONES } from "@/content/event";
 import { APP_STORE_LINK, EVENT_PATH, type NavigationItem } from "@/content/site";
 
 export type ImageAsset = {
@@ -136,7 +136,24 @@ export const SERVICE_SLIDE = {
   source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
 };
 
-const REWARD_DAYS_LABEL = REWARD_MILESTONES.map((milestone) => milestone.day).join("·");
+// 보상 계단의 보상 날 아래 짧은 글자. 보상 날은 REWARD_MILESTONES에서 정해, 보상 날이 바뀌면 글자도 따라 빠지거나 생긴다
+const REWARD_STAIR_CAPTIONS: Record<number, string> = {
+  3: "씨앗 10개",
+  5: "복원권 2장",
+  7: "완주 보상",
+};
+
+export type RewardStairStep = {
+  day: number;
+  // 보상 날에만 있다
+  rewardCaption?: string;
+};
+
+const REWARD_STAIR_STEPS: RewardStairStep[] = Array.from({ length: FOOTPRINT_DAY_COUNT }, (_, index) => {
+  const day = index + 1;
+  const isRewardDay = REWARD_MILESTONES.some((milestone) => milestone.day === day);
+  return { day, rewardCaption: isRewardDay ? REWARD_STAIR_CAPTIONS[day] : undefined };
+});
 
 export const CHALLENGE_SLIDE = {
   id: "challenge",
@@ -144,12 +161,14 @@ export const CHALLENGE_SLIDE = {
   tag: "진행 중인 이벤트 · 하루 한 지문",
   title: EVENT_HERO.title,
   description: EVENT_HERO.description,
-  summary: [...EVENT_HERO.summary, { term: "방법", value: "하루 한 지문, 7칸 채우기" }],
   primaryCta: { href: `${EVENT_PATH}#${APPLY_SECTION_ID}`, label: "지금 신청하기" } satisfies NavigationItem,
   secondaryCta: { href: EVENT_PATH, label: "챌린지 자세히 보기" } satisfies NavigationItem,
   demoNotice: APPLY.description,
-  phoneImage: EVENT_HERO.image,
-  rewardBadge: `${REWARD_DAYS_LABEL}일차 보상`,
+  // 1~7일 보상 계단 — 화면 낭독기에는 label 한 문장으로 전달한다 (STYLE_GUIDE 6장)
+  stairs: {
+    label: "7일 발자국: 3일차 씨앗 10개, 5일차 불꽃 복원권 2장, 7일 완주 보상",
+    steps: REWARD_STAIR_STEPS,
+  },
   // 보상은 /event와 같은 데이터를 쓴다 (SPEC 4장, 예시)
   rewards: REWARD_MILESTONES,
   rewardNotice: "보상은 이벤트 예시예요.",

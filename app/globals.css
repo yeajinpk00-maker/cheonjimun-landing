@@ -53,11 +53,6 @@
   grid-template-columns: 1fr auto 1fr;
 }
 
-/* `/` 챌린지 슬라이드 요약 칩 — 칸 폭을 칩 글자 폭에 맞춘 2열. 1줄 대상·기간, 2줄 방법(두 칸 차지) (STYLE_GUIDE 6장) */
-@utility grid-cols-summary {
-  grid-template-columns: repeat(2, max-content);
-}
-
 /* `/` 첫 화면 마스코트 흔들기 — 앉은 자리(아래 가운데)를 축으로 좌우 3도씩 오간다 (STYLE_GUIDE 7장) */
 @theme {
   --animate-mascot-sway: mascot-sway 2.4s ease-in-out infinite alternate;
@@ -83,6 +78,41 @@
       transform: rotate(3deg);
     }
   }
+}
+
+/* `/` 첫 화면 2장 응원 마스코트 팔 — 두 팔이 서로 반대 방향으로 14도씩 돌아 함께 올라갔다 내려온다 (STYLE_GUIDE 7장) */
+@theme {
+  --animate-cheer-arm-left: cheer-arm-left 1s ease-in-out infinite alternate;
+  --animate-cheer-arm-right: cheer-arm-right 1s ease-in-out infinite alternate;
+
+  @keyframes cheer-arm-left {
+    from {
+      transform: rotate(14deg);
+    }
+    to {
+      transform: rotate(-14deg);
+    }
+  }
+
+  @keyframes cheer-arm-right {
+    from {
+      transform: rotate(-14deg);
+    }
+    to {
+      transform: rotate(14deg);
+    }
+  }
+}
+
+/* `/` 첫 화면 2장 응원 마스코트의 팔 축 — SVG 좌표(400×440)의 어깨 (124, 262)·(276, 262) (STYLE_GUIDE 7장) */
+@utility origin-cheer-arm-left {
+  transform-box: view-box;
+  transform-origin: 124px 262px;
+}
+
+@utility origin-cheer-arm-right {
+  transform-box: view-box;
+  transform-origin: 276px 262px;
 }
 
 /* `/event` 신청 화면 망원경 마스코트의 흔들기 축 — 캔버스(718×864)에서 앉은 자리 (346, 617) (STYLE_GUIDE 7장) */

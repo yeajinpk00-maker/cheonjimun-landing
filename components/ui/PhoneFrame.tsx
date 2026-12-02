@@ -12,11 +12,6 @@ const PHONE_FRAME_SIZES = {
     className: "w-60 md:w-70 lg:w-74",
     imageSizes: "(min-width: 1024px) 296px, (min-width: 768px) 280px, 240px",
   },
-  // 한 화면에 글·띠와 함께 들어가야 하는 `/` 첫 화면용. 모바일 176 / 데스크톱 240 (낮은 화면 208·176)
-  compact: {
-    className: "w-44 lg:w-60 screen-short:w-52 screen-shorter:w-44",
-    imageSizes: "(min-width: 1024px) 240px, 176px",
-  },
 } as const;
 
 type PhoneFrameSize = keyof typeof PHONE_FRAME_SIZES;

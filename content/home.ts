@@ -9,6 +9,13 @@ export type ImageAsset = {
   height: number;
 };
 
+/** 리포트 예시 지문의 한 줄. mark가 있으면 그 줄 전체가 표시 구간이다 */
+export type ReportLine = {
+  id: string;
+  text: string;
+  mark?: "reread" | "fixation";
+};
+
 /** 강조(primary)할 부분이 있는 한 줄. 줄 사이는 <br />로 잇는다 */
 export type HighlightedLine = {
   id: string;
@@ -79,15 +86,29 @@ export const SERVICE_SLIDE = {
     { id: "line-1", before: "새 지문만 나오면," },
     { id: "line-2", before: "왜 ", highlight: "같은 실수", after: "를 할까요?" },
   ] satisfies HighlightedLine[],
-  descriptionLines: ["기출을 읽고 해설을 확인한 뒤,", "시선이 머문 문단과 읽은 구간을 기록해요."],
-  bubbleLines: ["읽는 과정도", "같이 돌아봐요!"],
+  descriptionLines: ["기출 지문을 읽고, 어디서 멈췄는지", "어떤 문장을 다시 읽었는지 확인해 보세요."],
+  bubbleLines: ["어느 문장을", "다시 읽었을까요?"],
   character: SWAYING_CHARACTER_IMAGES,
-  phoneImage: {
-    src: "/images/reading-tracking.webp",
-    alt: "천지문 앱에서 '시선 추적 중' 상태로 비문학 지문을 읽는 화면",
-    width: 720,
-    height: 1410,
-  } satisfies ImageAsset,
+  // 휴대폰 안 — 캡처 대신 직접 그린 시선 분석 리포트 예시. 화면 낭독기에는 label 한 문장으로 전달한다 (STYLE_GUIDE 6장)
+  report: {
+    label:
+      "시선 분석 리포트 예시 화면: '국내에서 생산된 모든 재화와'에 시선이 오래 머물렀고, '일정 기간 동안'을 다시 읽음",
+    exampleTag: "예시 화면",
+    title: "시선 분석 리포트",
+    // 줄바꿈 위치를 고정해(줄마다 nowrap) 화면 폭과 상관없이 화살표·라벨이 같은 줄에 붙는다.
+    // mark — reread: 다시 읽은 구간(화살표가 가리킴), fixation: 시선이 머문 구간(형광 + 시선 고정점)
+    lines: [
+      { id: "line-1", text: "GDP는 한 나라의 경제" },
+      { id: "line-2", text: "규모를 나타내는 지표로," },
+      { id: "line-3", text: "일정 기간 동안", mark: "reread" },
+      { id: "line-4", text: "국내에서 생산된 모든 재화와", mark: "fixation" },
+      { id: "line-5", text: "서비스의 가치를 합한 것이다." },
+      { id: "line-6", text: "이를 통해 경제의 성장" },
+      { id: "line-7", text: "정도를 알 수 있다." },
+    ] satisfies ReportLine[],
+    rereadLabel: "다시 읽은 구간",
+    fixationLabel: "시선이 머문 구간",
+  },
   // 화살표(→, ↓)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
   primaryCta: { href: APP_STORE_LINK.href, label: "앱에서 오늘의 지문 읽기" } satisfies NavigationItem,
   secondaryCta: { href: `#${EYE_TRACKING_SECTION_ID}`, label: "리포트 예시 보기" } satisfies NavigationItem,

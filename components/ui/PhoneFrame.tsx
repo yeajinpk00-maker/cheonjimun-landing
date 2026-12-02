@@ -1,6 +1,7 @@
-// 앱 캡처를 감싸는 휴대폰 틀 — 이미지가 아닌 CSS(radius-xl + 8px ink 테두리)로 그린다 (STYLE_GUIDE 8장)
+// 앱 캡처를 휴대폰 틀(PhoneShell)에 넣어 보여준다 (STYLE_GUIDE 8장)
 import Image from "next/image";
 
+import { PhoneShell } from "@/components/ui/PhoneShell";
 import { cn } from "@/lib/utils/cn";
 
 // cn()은 같은 속성의 클래스 충돌을 풀지 않으므로 폭은 className 덮어쓰기 대신 변형으로 고른다.
@@ -15,11 +16,6 @@ const PHONE_FRAME_SIZES = {
   compact: {
     className: "w-44 lg:w-60 screen-short:w-52 screen-shorter:w-44",
     imageSizes: "(min-width: 1024px) 240px, 176px",
-  },
-  // `/` 첫 화면 1장에서 캐릭터 옆에 기울여 두는 틀. 모바일 144 / 데스크톱 208 (낮은 화면 176·144)
-  small: {
-    className: "w-36 lg:w-52 screen-short:w-44 screen-shorter:w-36",
-    imageSizes: "(min-width: 1024px) 208px, 144px",
   },
 } as const;
 
@@ -46,9 +42,7 @@ export function PhoneFrame({
   className,
 }: PhoneFrameProps) {
   return (
-    <div
-      className={cn("overflow-hidden rounded-xl border-8 border-ink bg-ink", PHONE_FRAME_SIZES[size].className, className)}
-    >
+    <PhoneShell className={cn(PHONE_FRAME_SIZES[size].className, className)}>
       <Image
         src={src}
         alt={alt}
@@ -58,6 +52,6 @@ export function PhoneFrame({
         preload={isAboveFold}
         className="h-auto w-full"
       />
-    </div>
+    </PhoneShell>
   );
 }

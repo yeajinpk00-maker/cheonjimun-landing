@@ -72,6 +72,16 @@
   }
 }
 
+/* `/` 첫 화면 리포트 예시의 "다시 읽은 구간" 화살표 칸 — 두 줄(다시 읽은 줄·시선이 머문 줄) 높이에, 시선이 머문 줄 끝에서 1em 밖까지.
+   글자 크기(em) 기준이라 글자 크기가 바뀌어도 화살표가 같은 글자에 붙는다(14·16px에서 모두 짝수 px) (STYLE_GUIDE 6장) */
+@utility reread-arrow {
+  position: absolute;
+  top: 0;
+  right: -1em;
+  bottom: 0;
+  width: 8em;
+}
+
 /* `/event` 신청 화면 망원경 마스코트의 흔들기 축 — 캔버스(718×864)에서 앉은 자리 (346, 617) (STYLE_GUIDE 7장) */
 @utility origin-telescope-seat {
   transform-origin: 48.2% 71.4%;

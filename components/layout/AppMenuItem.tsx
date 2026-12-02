@@ -1,6 +1,7 @@
 // 앱 메뉴 상위 항목 하나 — 상위 메뉴(홈은 링크, 나머지는 버튼)와 그 바로 아래 열에 놓이는 하위 메뉴 목록 (STYLE_GUIDE 6장)
 // 하위 목록을 상위 항목 안에 두어 열이 저절로 맞고, Tab 순서도 "상위 → 그 하위 → 다음 상위"가 된다.
-// 데스크톱 열은 같은 폭이라 상위·하위 글자를 모두 가운데 정렬한다
+// 데스크톱 열은 같은 폭이라 상위·하위 글자를 모두 가운데 정렬한다.
+// 1024 미만은 같은 하위 목록을 헤더 바로 아래 전체 폭 패널로 띄운다(눌러서 펼침, 본문을 밀지 않고 덮음)
 import Link from "next/link";
 import type { PointerEvent } from "react";
 
@@ -10,18 +11,27 @@ import type { AppMenuItem as AppMenuItemContent } from "@/content/site";
 import type { MenuFieldSteps } from "@/hooks/use-menu-field-steps";
 import { cn } from "@/lib/utils/cn";
 
-const TOP_ITEM_CLASS_NAME = "flex cursor-pointer rounded-full px-1.5 py-2 text-label whitespace-nowrap md:px-3";
+// 모바일 터치 영역은 높이 44(글자 20 + 위아래 24)
+const TOP_ITEM_CLASS_NAME =
+  "flex cursor-pointer rounded-full px-1.5 py-2 text-label whitespace-nowrap max-lg:py-3 md:px-3";
+
+// 모바일 패널 — 헤더(relative) 아래 전체 폭에 덮는다
+const MOBILE_PANEL_CLASS_NAME =
+  "max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:border-t max-lg:border-line max-lg:bg-white max-lg:shadow-card";
 
 type AppMenuItemProps = {
   item: AppMenuItemContent;
   isCurrent: boolean;
   isMenuOpen: boolean;
   isActive: boolean;
+  // 모바일 패널에 이 메뉴의 하위 목록이 펼쳐져 있는지
+  isMobileOpen: boolean;
   registerTopItem: (element: HTMLElement | null) => void;
   // 탐색 분야의 학교급·학년 펼침 상태와 핸들러
   fieldSteps: MenuFieldSteps;
   onPointerEnter: (event: PointerEvent) => void;
   onFocus: () => void;
+  onTopItemClick: () => void;
   onUnavailableSelect: () => void;
 };
 
@@ -30,10 +40,12 @@ export function AppMenuItem({
   isCurrent,
   isMenuOpen,
   isActive,
+  isMobileOpen,
   registerTopItem,
   fieldSteps,
   onPointerEnter,
   onFocus,
+  onTopItemClick,
   onUnavailableSelect,
 }: AppMenuItemProps) {
   const subMenuId = `app-menu-${item.id}`;
@@ -43,7 +55,10 @@ export function AppMenuItem({
     isCurrent
       ? "bg-primary-soft text-primary"
       : // 펼친 열은 배경 대신 글자색과 열 아래 막대로 표시해, 포커스 링과 겹쳐도 테두리가 두 겹으로 보이지 않는다
-        cn("transition-colors duration-150 hover:text-primary", isActive ? "text-primary" : "text-ink-sub"),
+        cn(
+          "transition-colors duration-150 hover:text-primary",
+          isActive || isMobileOpen ? "text-primary" : "text-ink-sub",
+        ),
   );
 
   return (
@@ -64,11 +79,11 @@ export function AppMenuItem({
           <button
             ref={registerTopItem}
             type="button"
-            aria-expanded={hasSubItems ? isMenuOpen : undefined}
+            aria-expanded={hasSubItems ? isMenuOpen || isMobileOpen : undefined}
             aria-controls={hasSubItems ? subMenuId : undefined}
             className={topItemClassName}
             onFocus={onFocus}
-            onClick={onUnavailableSelect}
+            onClick={onTopItemClick}
           >
             {item.label}
           </button>
@@ -79,13 +94,13 @@ export function AppMenuItem({
       </div>
       {hasSubItems && (
         // 높이 0인 칸이라 헤더 높이는 그대로지만 폭은 차지해, 가장 넓은 하위 메뉴가 같은 폭 열의 기준이 된다(옆 열과 겹치지 않음).
-        // 닫혀 있을 때는 invisible이라 Tab 순서에서도 빠진다. 1024 미만은 펼침 메뉴가 없다
-        <div className="hidden h-0 lg:block">
+        // 닫혀 있을 때는 invisible이라 Tab 순서에서도 빠진다. 1024 미만은 눌러서 연 메뉴 것만 패널로 보인다
+        <div className={cn("lg:block lg:h-0", isMobileOpen ? "block" : "hidden", MOBILE_PANEL_CLASS_NAME)}>
           <ul
             id={subMenuId}
             aria-label={item.label}
             className={cn(
-              "flex flex-col py-4 transition duration-150 ease-out",
+              "flex flex-col py-4 transition duration-150 ease-out max-lg:py-2",
               isMenuOpen ? MENU_PANEL_VISIBILITY_CLASS_NAMES.open : MENU_PANEL_VISIBILITY_CLASS_NAMES.closed,
             )}
           >

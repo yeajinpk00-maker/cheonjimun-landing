@@ -6,12 +6,15 @@ import { SCHOOL_LEVELS, type AppSubMenuItem } from "@/content/site";
 import { getStepButtonKey, type MenuFieldSteps } from "@/hooks/use-menu-field-steps";
 import { cn } from "@/lib/utils/cn";
 
-// 칩 한 개 28(caption 글자 20 + 위아래 8). 펼친 단계는 primary 글자로 선택 경로를 보여준다
+// 칩 한 개 28(caption 글자 20 + 위아래 8, 모바일 패널은 터치 영역 최소 44). 펼친 단계는 primary 글자로 선택 경로를 보여준다
 const SCHOOL_LEVEL_CHIP_CLASS_NAME =
-  "cursor-pointer rounded-full bg-surface px-3 py-1 text-caption whitespace-nowrap transition-colors duration-150 hover:text-primary";
+  "cursor-pointer rounded-full bg-surface px-3 py-1 text-caption whitespace-nowrap transition-colors duration-150 hover:text-primary max-lg:min-h-11 max-lg:px-4";
 
 const GRADE_CHIP_CLASS_NAME =
-  "cursor-pointer rounded-full px-3 py-1 text-caption whitespace-nowrap text-ink-sub transition-colors duration-150 hover:bg-surface hover:text-primary focus-visible:bg-surface focus-visible:text-primary";
+  "cursor-pointer rounded-full px-3 py-1 text-caption whitespace-nowrap text-ink-sub transition-colors duration-150 hover:bg-surface hover:text-primary focus-visible:bg-surface focus-visible:text-primary max-lg:min-h-11 max-lg:px-4";
+
+// 모바일 패널은 왼쪽 정렬 목록이라 펼친 단계도 왼쪽에서 한 단씩 들여 쓴다
+const STEP_LIST_CLASS_NAME = "flex flex-col items-center gap-1 max-lg:items-start max-lg:pl-8";
 
 type AppMenuFieldItemProps = {
   field: AppSubMenuItem;
@@ -43,14 +46,14 @@ export function AppMenuFieldItem({ field, steps, onUnavailableSelect }: AppMenuF
         id={schoolLevelListId}
         aria-label={`${field.label} 학교급`}
         hidden={!isFieldExpanded}
-        className="flex flex-col items-center gap-1 pb-2"
+        className={cn(STEP_LIST_CLASS_NAME, "pb-2")}
       >
         {SCHOOL_LEVELS.map((schoolLevel) => {
           const isSchoolLevelExpanded = isFieldExpanded && steps.expandedSchoolLevelId === schoolLevel.id;
           const schoolLevelStepKey = getStepButtonKey(field.id, schoolLevel.id);
           const gradeListId = `app-menu-${field.id}-${schoolLevel.id}-grades`;
           return (
-            <li key={schoolLevel.id} className="flex flex-col items-center">
+            <li key={schoolLevel.id} className="flex flex-col items-center max-lg:items-start">
               <button
                 ref={steps.registerStepButton(schoolLevelStepKey)}
                 type="button"
@@ -67,7 +70,7 @@ export function AppMenuFieldItem({ field, steps, onUnavailableSelect }: AppMenuF
                 id={gradeListId}
                 aria-label={`${field.label} ${schoolLevel.label} 학년`}
                 hidden={!isSchoolLevelExpanded}
-                className="flex flex-col items-center gap-1 pt-1"
+                className={cn(STEP_LIST_CLASS_NAME, "pt-1")}
               >
                 {schoolLevel.grades.map((grade) => (
                   <li key={grade}>

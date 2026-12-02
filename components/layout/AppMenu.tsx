@@ -37,6 +37,7 @@ export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
 
   return (
     <nav
+      data-app-menu
       aria-label={APP_MENU.label}
       className={className}
       onPointerEnter={menu.handleMenuPointerEnter}
@@ -63,10 +64,12 @@ export function AppMenu({ onUnavailableSelect, className }: AppMenuProps) {
             isCurrent={isHomePage && item.id === APP_MENU.currentItemId}
             isMenuOpen={menu.isOpen}
             isActive={menu.activeItemId === item.id}
+            isMobileOpen={menu.mobileOpenItemId === item.id}
             registerTopItem={menu.registerTopItem(item.id)}
             fieldSteps={menu.fieldSteps}
             onPointerEnter={(event) => menu.handleItemPointerEnter(item.id, event)}
             onFocus={() => menu.handleItemFocus(item.id)}
+            onTopItemClick={() => menu.handleItemClick(item.id, item.subItems.length > 0, onUnavailableSelect)}
             onUnavailableSelect={onUnavailableSelect}
           />
         ))}

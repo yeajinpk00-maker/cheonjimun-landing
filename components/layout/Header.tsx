@@ -12,9 +12,10 @@ import { HOME_PATH, SITE_LOGO_ID, SITE_NAME } from "@/content/site";
 
 export function Header() {
   // 데스크톱 높이는 테두리를 포함해 h-header(72)로 고정해, html의 scroll-padding-top(헤더 높이)과 정확히 맞춘다.
-  // sticky라 펼침 패널(absolute)의 기준이 되고, z-10으로 아래 화면 위에 덮인다
+  // sticky라 펼침 패널(absolute)의 기준이 되고, z-10으로 아래 화면 위에 덮인다.
+  // 1024 미만은 relative라 모바일 하위 메뉴 패널의 기준이 되고, 플로팅 버튼(z-10)보다 위(z-20)에 덮인다
   return (
-    <header className="border-b border-line bg-white lg:sticky lg:top-0 lg:z-10 lg:h-header">
+    <header className="border-b border-line bg-white max-lg:relative max-lg:z-20 lg:sticky lg:top-0 lg:z-10 lg:h-header">
       <Container
         width="header"
         className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:flex-nowrap lg:grid lg:h-full lg:grid-cols-header lg:py-0"

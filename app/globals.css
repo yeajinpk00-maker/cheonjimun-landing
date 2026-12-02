@@ -80,26 +80,26 @@
   }
 }
 
-/* `/` 첫 화면 2장 응원 마스코트 팔 — 두 팔이 서로 반대 방향으로 14도씩 돌아 함께 올라갔다 내려온다 (STYLE_GUIDE 7장) */
+/* `/` 첫 화면 2장 응원 마스코트 팔 — 두 팔이 서로 반대 방향으로 18도씩 돌아 함께 올라갔다 내려온다 (STYLE_GUIDE 7장) */
 @theme {
   --animate-cheer-arm-left: cheer-arm-left 1s ease-in-out infinite alternate;
   --animate-cheer-arm-right: cheer-arm-right 1s ease-in-out infinite alternate;
 
   @keyframes cheer-arm-left {
     from {
-      transform: rotate(14deg);
+      transform: rotate(18deg);
     }
     to {
-      transform: rotate(-14deg);
+      transform: rotate(-18deg);
     }
   }
 
   @keyframes cheer-arm-right {
     from {
-      transform: rotate(-14deg);
+      transform: rotate(-18deg);
     }
     to {
-      transform: rotate(14deg);
+      transform: rotate(18deg);
     }
   }
 }

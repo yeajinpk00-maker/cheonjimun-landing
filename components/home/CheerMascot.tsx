@@ -16,18 +16,18 @@ export function CheerMascot({ className }: CheerMascotProps) {
       {/* 발 */}
       <ellipse cx="160" cy="398" rx="26" ry="16" fill="#7B4FD6" />
       <ellipse cx="240" cy="398" rx="26" ry="16" fill="#7B4FD6" />
-      {/* 팔 — 몸 뒤에 그린다. 어깨 (124, 262)·(276, 262)를 축으로 서로 반대 방향으로 돌아 함께 올라갔다 내려온다 */}
+      {/* 몸 */}
+      <path
+        d="M200 112 C 160 150, 104 220, 104 300 C 104 360, 148 392, 200 392 C 252 392, 296 360, 296 300 C 296 220, 240 150, 200 112 Z"
+        fill="#FFDD48"
+      />
+      {/* 팔 — 몸 앞에 그려 움직임이 잘 보이게 한다. 어깨 (124, 262)·(276, 262)를 축으로 서로 반대 방향으로 돌아 함께 올라갔다 내려온다 */}
       <g className="origin-cheer-arm-left motion-safe:animate-cheer-arm-left">
         <ellipse cx="102" cy="238" rx="20" ry="30" transform="rotate(-38 102 238)" fill="#FFDD48" />
       </g>
       <g className="origin-cheer-arm-right motion-safe:animate-cheer-arm-right">
         <ellipse cx="298" cy="238" rx="20" ry="30" transform="rotate(38 298 238)" fill="#FFDD48" />
       </g>
-      {/* 몸 */}
-      <path
-        d="M200 112 C 160 150, 104 220, 104 300 C 104 360, 148 392, 200 392 C 252 392, 296 360, 296 300 C 296 220, 240 150, 200 112 Z"
-        fill="#FFDD48"
-      />
       {/* 새싹 줄기·잎 */}
       <path d="M200 118 L 198 96" stroke="#4DB848" strokeWidth="10" strokeLinecap="round" fill="none" />
       <path d="M196 98 C 176 52, 120 42, 104 60 C 96 86, 132 116, 196 98 Z" fill="#6ACF5A" />

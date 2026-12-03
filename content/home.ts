@@ -360,7 +360,8 @@ export const APPLY_LEARNING = {
     { id: "line-1", before: "해설에서 배운 것을," },
     { id: "line-2", highlight: "내 읽기", after: "에 적용할 수 있도록" },
   ] satisfies HighlightedLine[],
-  description: "내가 놓친 부분을 확인하고, 다음 지문에서 점검할 기준을 찾아요.",
+  // 1024 미만은 줄마다 나눠 보여 준다(데스크톱은 한 문장)
+  description: ["내가 놓친 부분을 확인하고,", "다음 지문에서 점검할 기준을 찾아요."],
   character: CHARACTER_IMAGE,
   flowTitle: "핵심 문장을 다르게 골랐다면?",
   flowSteps: [

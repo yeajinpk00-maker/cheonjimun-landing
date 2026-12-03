@@ -160,7 +160,7 @@
 | 텍스트 링크 | `primary`, hover 시 밑줄 |
 | 라벨 pill | `primary-soft` + `primary` 글자(`label`). 연보라 배경 위에서는 `white` + `primary`. 작은 카드 안은 small(`caption`, 좌우 8), `/event` 보상 칩은 1024 미만만 small |
 | 카드 | `surface` 배경, `radius-xl`, 그림자 없음. 흰 배경 위에서 연보라 배경 섹션과 구분할 때는 `primary-soft` 카드(`soft`, 보조 글자도 `ink`) |
-| 카드 가운데 정렬(`/event` 참여 방법·코스) | 윗줄 [아이콘 + 라벨·제목 묶음] — 아이콘은 묶음의 세로 가운데, 묶음은 카드 가로 가운데. 아랫줄 설명·보상 칩은 카드 폭 기준 가운데. 내용 전체를 카드 안 세로 가운데(같은 줄 카드 높이가 달라도 가운데). 예외: 보상 카드는 아래 "보상 목록" 배치 |
+| 카드 가운데 정렬(`/event` 참여 방법·코스) | 윗줄 [아이콘 + 라벨·제목 묶음] — 아이콘은 묶음의 세로 가운데, 묶음은 카드 가로 가운데. 아랫줄 설명·보상 칩은 카드 폭 기준 가운데. 내용 전체를 카드 안 세로 가운데(같은 줄 카드 높이가 달라도 가운데). 예외: 보상 카드는 아래 "보상 목록" 배치 참여 방법 STEP 카드 3장은 1024 미만에서 [아이콘 + STEP·제목] 묶음을 같은 폭(가장 넓은 것)으로 카드 가운데에 둬 세 카드의 아이콘·STEP·제목 시작 x가 같다(목록 `grid-cols-centered-column` 1fr | auto | 1fr + 카드 subgrid, `IconCard` `hasSharedHeadColumn`). 아이콘 칸 고정 48, 글은 왼쪽 정렬, 설명은 카드 가운데. |
 | 학습 기록 7칸 트랙 | 숫자 원 7개를 2px 가로선으로 잇는다. 원 32(모바일 <768)/48(768 이상), 선은 남는 폭을 나눠 갖고 최소 8. 완료 = `primary` + `white` 숫자, 오늘 = `white` + 2px `primary` 테두리 + `primary` 숫자 + 위 "오늘" 말풍선(`primary` 알약 + 흰 `caption`, 아래 꼬리), 예정 = `primary-soft` + `ink-sub` 숫자. 오늘까지 잇는 선 `primary`, 그 뒤 `ink-sub` 30%(흰 배경에서 `primary-soft` 선은 보이지 않아서). 예시 상태(완료 3칸, 오늘 4일차)이므로 "학습 기록 예시" pill과 함께 쓴다. 트랙 전체가 `role="img"` 하나의 이름으로 읽히고 숫자·배지는 숨긴 장식이라, 예정 숫자 `ink-sub`의 대비 4.25:1은 예외로 둔다. `/event` 보상 섹션에서만 쓴다 |
 | 문단 체류 막대 | 트랙 `primary-soft`, 채움 `primary`, 높이 10, `radius-full`, 오른쪽 % (`primary` 700). "예시" 표기 |
 | 입력창 | 높이 ≥ 48, **테두리 없이 `primary-soft` 면 채움**(앱 입력 방식), `radius-md`, 라벨은 위에(placeholder로 대체 금지). focus-visible = 공통 `primary` 2px 링 |

@@ -45,7 +45,11 @@ export function ApplyLearningSection() {
         </div>
         <div className="flex w-full flex-col gap-6 screen-shorter:gap-4">
           <h3 className="text-center text-title-2 text-ink">
-            <HighlightedLines lines={APPLY_LEARNING.habitTitleLines} />
+            {/* 1024 미만은 강조 부분("읽는 습관도 차곡차곡")을 다음 줄로 내리고 한 단계 크게 */}
+            <HighlightedLines
+              lines={APPLY_LEARNING.habitTitleLines}
+              highlightClassName="text-primary max-lg:block max-lg:text-title-1"
+            />
           </h3>
           {/* 768 미만은 세 줄을 가장 긴 줄 폭의 블록 하나로 묶어 화면 가운데에 둔다 — 아이콘 세 개는 같은 x, 글은 왼쪽 정렬 */}
           <ul className="mx-auto grid w-fit gap-4 md:mx-0 md:w-auto md:grid-cols-3">

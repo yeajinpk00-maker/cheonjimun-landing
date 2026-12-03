@@ -50,12 +50,20 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
                   1024 미만은 긴 보상 이름을 정해 둔 지점에서 한 번 더 나눈다(rewardMobileLines) */}
               <p className="text-body font-bold text-ink">
                 {milestone.rewards.map((reward, index) => {
-                  const lines = CHALLENGE_SLIDE.rewardMobileLines[reward] ?? [reward];
-                  // "+"는 마지막 줄 끝에 붙여 혼자 다음 줄로 떨어지지 않게 한다
-                  const joiner = index < milestone.rewards.length - 1 ? " +" : "";
+                  const mobileLines = CHALLENGE_SLIDE.rewardMobileLines[reward];
+                  const joiner = index < milestone.rewards.length - 1 ? " +" : null;
                   return (
                     <span key={reward} className="block">
-                      <MobileLines lines={[...lines.slice(0, -1), `${lines.at(-1)}${joiner}`]} />
+                      {/* 나눌 지점이 없는 보상은 글을 그대로 둔다(데스크톱 글자 배치가 바뀌지 않게).
+                          나누는 보상은 "+"를 마지막 줄 끝에 붙여 혼자 다음 줄로 떨어지지 않게 한다 */}
+                      {mobileLines ? (
+                        <MobileLines lines={[...mobileLines.slice(0, -1), `${mobileLines.at(-1)}${joiner ?? ""}`]} />
+                      ) : (
+                        <>
+                          {reward}
+                          {joiner}
+                        </>
+                      )}
                     </span>
                   );
                 })}

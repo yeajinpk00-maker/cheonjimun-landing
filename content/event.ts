@@ -81,7 +81,8 @@ export type PracticeCard = {
 export const PRACTICE = {
   tag: "천지문 7일 발자국 챌린지",
   title: "일주일 동안 무엇을 연습할까요?",
-  description: "하루 한 지문을 읽고, 이해한 내용을 확인하고, 읽은 날을 기록해요.",
+  // 1024 미만은 줄마다 나눠 보여 준다(데스크톱은 한 문장)
+  description: ["하루 한 지문을 읽고, 이해한 내용을 확인하고,", "읽은 날을 기록해요."],
   comprehension: {
     title: "읽고 이해한 내용을 확인해요",
     description: "지문을 읽고 문제를 풀며, 헷갈린 부분을 다시 살펴봐요.",

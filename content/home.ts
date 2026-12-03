@@ -164,7 +164,8 @@ export const CHALLENGE_SLIDE = {
   description: EVENT_HERO.description,
   primaryCta: { href: `${EVENT_PATH}#${APPLY_SECTION_ID}`, label: "지금 신청하기" } satisfies NavigationItem,
   secondaryCta: { href: EVENT_PATH, label: "챌린지 자세히 보기" } satisfies NavigationItem,
-  demoNotice: APPLY.description,
+  // /event 신청 설명은 줄 배열(1024 미만 줄바꿈)이라 여기서는 한 문장으로 잇는다
+  demoNotice: APPLY.description.join(" "),
   // 1~7일 보상 계단 — 화면 낭독기에는 label 한 문장으로 전달한다 (STYLE_GUIDE 6장)
   stairs: {
     label: "7일 발자국: 3일차 씨앗 10개, 5일차 불꽃 복원권 2장, 7일 완주 보상",

@@ -85,9 +85,11 @@ describe("FloatingActions", () => {
     fireEvent.pointerUp(chatbotButton, { ...TOUCH, clientX: 300, clientY: 300 });
     fireEvent.click(chatbotButton);
 
-    const group = chatbotButton.closest<HTMLElement>(".fixed");
-    expect(group?.style.getPropertyValue("--drag-x")).toBe("-20px");
-    expect(group?.style.getPropertyValue("--drag-y")).toBe("-440px");
+    // 옮긴 자리 값은 [라벨 + 챗봇] 묶음에만 붙고, 맨 위로 버튼이 있는 바깥 묶음(fixed)에는 붙지 않는다
+    const chatbotGroup = chatbotButton.parentElement?.parentElement;
+    expect(chatbotGroup?.style.getPropertyValue("--drag-x")).toBe("-20px");
+    expect(chatbotGroup?.style.getPropertyValue("--drag-y")).toBe("-440px");
+    expect(chatbotButton.closest<HTMLElement>(".fixed")?.style.getPropertyValue("--drag-x")).toBe("");
     expect(screen.queryByRole("status")?.textContent ?? "").toBe("");
   });
 

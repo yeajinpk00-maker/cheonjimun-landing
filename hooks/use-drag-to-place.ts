@@ -8,7 +8,7 @@ import type { MouseEvent, PointerEvent } from "react";
 // 이보다 많이 움직여야 끌기로 본다(그 전에 떼면 누르기)
 export const DRAG_START_DISTANCE_PX = 8;
 
-// 끌어 놓은 묶음이 화면 끝에서 떨어지는 최소 거리
+// 끌어 놓은 대상(챗봇)이 화면 끝에서 떨어지는 최소 거리
 const VIEWPORT_EDGE_GAP_PX = 8;
 
 // 데스크톱 플로팅 버튼은 끌지 않는다
@@ -20,7 +20,7 @@ type Press = {
   pointerId: number;
   startX: number;
   startY: number;
-  // 누를 때의 머문 위치와, 옮기기 전(0, 0) 자리의 묶음 영역 — 화면 안으로 제한할 때 쓴다
+  // 누를 때의 머문 위치와, 옮기기 전(0, 0) 자리의 대상 영역 — 화면 안으로 제한할 때 쓴다
   startOffset: Offset;
   homeRect: DOMRect;
 };
@@ -42,13 +42,13 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-// 화면 위에 고정된 헤더(z-20)가 묶음을 덮어 다시 누를 수 없게 되지 않도록, 위쪽 한계는 헤더 아래로 둔다
+// 화면 위에 고정된 헤더(z-20)가 대상을 덮어 다시 누를 수 없게 되지 않도록, 위쪽 한계는 헤더 아래로 둔다
 function getTopLimit(): number {
   const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
   return Math.max(headerBottom, 0) + VIEWPORT_EDGE_GAP_PX;
 }
 
-/** 옮기기 전 자리(homeRect)에서 offset만큼 옮겨도 묶음이 헤더 아래·화면 끝 안쪽에 있게 offset을 줄인다 */
+/** 옮기기 전 자리(homeRect)에서 offset만큼 옮겨도 대상이 헤더 아래·화면 끝 안쪽에 있게 offset을 줄인다 */
 function clampOffsetToViewport(offset: Offset, homeRect: DOMRect): Offset {
   return {
     x: clamp(offset.x, VIEWPORT_EDGE_GAP_PX - homeRect.left, window.innerWidth - VIEWPORT_EDGE_GAP_PX - homeRect.right),
@@ -56,11 +56,11 @@ function clampOffsetToViewport(offset: Offset, homeRect: DOMRect): Offset {
   };
 }
 
-/** 움직일 묶음·닫기 영역 ref, 끄는 중인지·닫기 영역 위인지, 누를 버튼에 붙일 포인터 핸들러, 제자리로 돌리기를 돌려준다 */
+/** 움직일 대상·닫기 영역 ref, 끄는 중인지·닫기 영역 위인지, 누를 버튼에 붙일 포인터 핸들러, 제자리로 돌리기를 돌려준다 */
 export function useDragToPlace(onDismiss: () => void) {
   const [isDragging, setIsDragging] = useState(false);
   const [isOverDropZone, setIsOverDropZone] = useState(false);
-  // 움직일 묶음(버튼들 전체). 포인터 핸들러는 그 안의 버튼에 붙인다
+  // 움직일 대상(챗봇 라벨 + 버튼). 포인터 핸들러는 그 안의 버튼에 붙인다
   const targetRef = useRef<HTMLDivElement>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<Press | null>(null);

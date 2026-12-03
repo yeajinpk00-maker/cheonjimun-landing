@@ -2,8 +2,8 @@
 
 // 오른쪽 아래 플로팅 버튼 묶음 — 천지문 챗봇(모든 페이지) + 맨 위로(1280 이상은 `/`만, 1024 미만은 모든 페이지) (SPEC 5장, STYLE_GUIDE 6장)
 // 1280 이상은 라벨 + 64 챗봇 + 48 맨 위로. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다.
-// 1024 미만은 작은 "챗봇" 라벨 + 52 챗봇 + 36 맨 위로. 챗봇을 끌면(8px 넘게 움직이면 바로) 묶음 전체가 따라와 놓은 자리에 머물고,
-// 끄는 동안 아래 가운데에 나타나는 닫기 영역에 놓으면 닫힌다.
+// 1024 미만은 작은 "챗봇" 라벨 + 52 챗봇 + 36 맨 위로. 맨 위로는 오른쪽 아래(안전 영역 위)에 고정이고, 챗봇의 기본 자리는 그 바로 위(사이 12).
+// 챗봇만 끌 수 있다(8px 넘게 움직이면 바로) — 놓은 자리에 머물고, 끄는 동안 아래 가운데에 나타나는 닫기 영역에 놓으면 닫힌다.
 // 1024 미만은 첫 화면에서는 묶음 전체(챗봇 포함)를 숨겨 첫 화면 띠를 가리지 않고, 첫 화면 높이의 절반을 넘게 내리면 보인다(맨 위로와 같은 규칙).
 // 끌어 옮긴 자리는 CSS 변수로 남아 다시 나타날 때도 그 자리다. 신청 폼이 화면에 보이는 동안도 숨겨 입력칸·신청하기 버튼을 가리지 않는다. 1024~1279는 콘텐츠와 겹쳐 숨긴다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
 import Image from "next/image";
@@ -50,7 +50,7 @@ export function FloatingActions() {
 
   function closeChatbot() {
     setIsChatbotOpen(false);
-    // 남는 맨 위로 버튼은 원래 자리(오른쪽 아래)로 돌아간다
+    // 다시 열 일은 없지만 옮긴 자리 값(CSS 변수)을 지워 둔다
     resetPosition();
     // 닫은 버튼에 있던 포커스를 다음 버튼(맨 위로)으로, 없으면 문서 처음으로 옮긴다
     if (isScrollTopVisible) {
@@ -68,18 +68,24 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* 끄는 동안 묶음 전체(라벨·챗봇·맨 위로)가 손가락을 따라가고(CSS 변수 --drag-x/y) 놓은 자리에 머문다.
-          끄는 중에는 다른 화면 요소 위로 올리고(z-30), 닫기 영역(z-40)은 그보다 위라 챗봇이 겹쳐도 × 가 보인다 */}
+      {/* 끄는 중에는 다른 화면 요소 위로 올리고(z-30), 닫기 영역(z-40)은 그보다 위라 챗봇이 겹쳐도 × 가 보인다 */}
       <div
-        ref={targetRef}
         className={cn(
-          "fixed right-4 bottom-safe-4 flex flex-col items-center gap-3 max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y) lg:hidden xl:bottom-6 xl:flex",
-          isDragging ? "z-30" : "z-10 max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
+          "fixed right-4 bottom-safe-4 flex flex-col items-center gap-3 lg:hidden xl:bottom-6 xl:flex",
+          isDragging ? "z-30" : "z-10",
           !isMobileGroupVisible && "max-lg:invisible",
         )}
       >
         {isChatbotOpen && (
-          <div className="flex flex-col items-center gap-2">
+          // 끄는 동안 [라벨 + 챗봇]만 손가락을 따라가고(CSS 변수 --drag-x/y) 놓은 자리에 머문다.
+          // 옮겨도 원래 칸은 남아 아래 맨 위로 버튼은 제자리(오른쪽 아래)다
+          <div
+            ref={targetRef}
+            className={cn(
+              "flex flex-col items-center gap-2 max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y)",
+              !isDragging && "max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
+            )}
+          >
             {/* 버튼 이름과 같은 글자라 화면 낭독기에는 버튼 이름만 읽힌다 */}
             <p
               aria-hidden="true"
@@ -136,7 +142,7 @@ export function FloatingActions() {
           </div>
         )}
         {/* 첫 화면에서는 자리는 두고 숨겨(invisible) 챗봇 위치가 튀지 않고, 숨긴 동안은 Tab으로도 닿지 않는다.
-            챗봇과 같은 묶음이라 챗봇을 끌어 옮기면 함께 따라가고, 챗봇을 닫으면 묶음이 원래 자리로 돌아간다 */}
+            챗봇을 끌어 옮겨도 따라가지 않고 오른쪽 아래에 고정이다 */}
         <button
           ref={scrollTopButtonRef}
           type="button"

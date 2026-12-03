@@ -17,7 +17,7 @@ export function ReadingCharacterArt() {
   // 1280 이상은 캐릭터를 휴대폰 왼쪽 아래 앞(z-10)에 틀 가장자리만 겹쳐(-mr-1) 붙인다 — 오른쪽 반짝이가 지문 글자에 닿지 않는다.
   // 슬라이드 칸 밖은 잘리므로 왼쪽으로 내보내지 않고, 캐릭터를 작게 두어 오른쪽 라벨이 글 칸에 닿지 않게 한다
   return (
-    <div className="mx-auto flex flex-col items-center gap-3 max-md:flex-row max-md:items-start xl:flex-row xl:items-end xl:gap-0">
+    <div className="mx-auto flex flex-col items-center gap-3 max-md:flex-row max-md:items-start max-lg:mt-auto xl:flex-row xl:items-end xl:gap-0">
       <div className="relative z-10 flex flex-col items-center gap-3 xl:-mr-1 xl:items-start">
         <p className="relative rounded-xl bg-white px-4 py-3 text-center text-label text-primary shadow-card max-md:px-3 max-md:py-2 max-md:text-caption max-md:font-bold lg:text-body lg:font-bold xl:text-left">
           <TextLines lines={bubbleLines} />

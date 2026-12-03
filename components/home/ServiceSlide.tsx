@@ -19,11 +19,16 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
   const { tag, titleLines, descriptionLines, primaryCta, secondaryCta, moreLink, stats, source } = SERVICE_SLIDE;
 
   return (
-    <div className="flex h-full flex-col gap-6 max-md:gap-3 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
-      <div className="grid flex-1 items-center gap-8 max-md:gap-3 lg:grid-cols-2 lg:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center max-md:gap-2 lg:order-last lg:items-start lg:text-left screen-shorter:gap-3">
+    <div className="flex h-full flex-col gap-6 max-md:gap-2 max-lg:items-center md:max-lg:gap-4 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
+      {/* 1024 미만은 안쪽 묶음 상자를 풀어(contents) 글·버튼·그림·카드를 장의 세로 줄에 바로 놓고,
+          묶음마다 위 자동 여백(mt-auto, 카드는 위아래)을 줘 남는 높이를 위·묶음 사이·아래에 고르게 나눈다(위 = 아래) */}
+      <div className="grid flex-1 items-center gap-8 max-lg:contents lg:grid-cols-2 lg:gap-12">
+        <div className="flex flex-col items-center gap-4 text-center max-lg:contents lg:order-last lg:items-start lg:text-left screen-shorter:gap-3">
           {/* 1024 미만은 위 탭 알약과 모양이 겹치지 않게 알약 배경 없이 제목 위 작은 primary 글자(caption 굵게)로 둔다 */}
-          <Pill variant="white" className="max-lg:bg-transparent max-lg:p-0 max-lg:text-caption max-lg:font-bold">
+          <Pill
+            variant="white"
+            className="max-lg:mt-auto max-lg:bg-transparent max-lg:p-0 max-lg:text-caption max-lg:font-bold"
+          >
             {tag}
           </Pill>
           {/* 가장 낮은 화면에서는 좁은 글 칸에서 세 줄로 넘치지 않게 한 단계 작은 글자로 둔다 */}
@@ -35,7 +40,7 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
             <TextLines lines={descriptionLines} />
           </p>
           {/* 768 미만은 두 버튼을 한 줄에 나란히(높이 44, 글자 label, 화살표 숨김) */}
-          <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 md:w-auto md:flex-row">
+          <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 max-lg:mt-auto md:w-auto md:flex-row">
             <ButtonLink
               href={primaryCta.href}
               shape="pill"

@@ -140,6 +140,25 @@
   }
 }
 
+/* 앱 받기 선택 창 (STYLE_GUIDE 6·7장) — 팝오버(768 이상)는 짧게 나타나고, 바텀시트(768 미만)는 아래에서 올라온다.
+   motion-safe:로만 쓰여 동작 줄이기 설정이면 바로 보인다 */
+@theme {
+  --animate-popover-fade-in: popover-fade-in 150ms ease-out;
+  --animate-sheet-slide-up: sheet-slide-up 250ms ease-out;
+
+  @keyframes popover-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-slide-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}
+
 /* 가로 넘김 목록의 스크롤 막대 숨김 — 넘길 수 있다는 것은 다음 카드가 살짝 보이는 것과 점·안내 문구로 알린다 */
 @utility scrollbar-none {
   scrollbar-width: none;
@@ -214,6 +233,11 @@
 /* 모바일 플로팅 버튼·끌어서 닫기 영역 — 화면 아래 여백 16 + 기기 아래 안전 영역(홈 표시줄 등) */
 @utility bottom-safe-4 {
   bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+/* 바텀시트 아래 안쪽 여백 — 20 + 기기 아래 안전 영역(닫기 버튼이 홈 표시줄에 겹치지 않게) */
+@utility pb-safe-5 {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
 }
 
 @theme {
@@ -338,6 +362,11 @@
     @variant snap-screen {
       scroll-snap-type: y mandatory;
     }
+  }
+
+  /* 바텀시트가 열린 동안 뒤 페이지가 스크롤되지 않게 잠근다(useAppDownloadMenu가 붙이고 닫히면 뗀다) */
+  html[data-scroll-locked] {
+    overflow: hidden;
   }
 
   /* 링크·버튼·입력 모두 같은 포커스 표시 (STYLE_GUIDE 7장) */

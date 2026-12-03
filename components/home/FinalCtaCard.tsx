@@ -1,7 +1,8 @@
-// 화면 5 마지막 CTA 카드 — 캐릭터(장식) + 제목 + 설명 + Google Play / 챌린지 신청 버튼
+// 화면 5 마지막 CTA 카드 — 캐릭터(장식) + 제목 + 설명 + 앱 받기(스토어 선택 창) / 챌린지 신청 버튼
 // 어두운 화면 안의 흰 카드라, 누를 수 있는 요소의 공통 포커스 링(primary)이 흰 바탕 위에서 보인다 (STYLE_GUIDE 2장)
 import Image from "next/image";
 
+import { AppDownloadMenu } from "@/components/ui/AppDownloadMenu";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FINAL_CTA } from "@/content/home";
 
@@ -24,9 +25,7 @@ export function FinalCtaCard() {
         <p className="text-body text-ink-sub">{FINAL_CTA.description}</p>
       </div>
       <div className="flex w-full flex-col gap-3 md:ml-auto md:w-auto md:shrink-0 lg:flex-row">
-        <ButtonLink href={appCta.href} shape="pill" isExternal>
-          {appCta.label}
-        </ButtonLink>
+        <AppDownloadMenu label={appCta.label} />
         <ButtonLink href={challengeCta.href} variant="outline" shape="pill">
           {challengeCta.label}
         </ButtonLink>

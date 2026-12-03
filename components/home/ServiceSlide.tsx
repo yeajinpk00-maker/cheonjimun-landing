@@ -7,6 +7,7 @@ import { ReadingCharacterArt } from "@/components/home/ReadingCharacterArt";
 import { SlideBand } from "@/components/home/SlideBand";
 import { SlideBandItem } from "@/components/home/SlideBandItem";
 import { TextLines } from "@/components/home/TextLines";
+import { AppDownloadMenu } from "@/components/ui/AppDownloadMenu";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Pill } from "@/components/ui/Pill";
 import { SourceInfo } from "@/components/ui/SourceInfo";
@@ -42,17 +43,12 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
           </p>
           {/* 768 미만은 두 버튼을 한 줄에 나란히(높이 44, 글자 label, 화살표 숨김) */}
           <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 max-lg:mt-auto md:w-auto md:flex-row">
-            <ButtonLink
-              href={primaryCta.href}
-              shape="pill"
-              isExternal
-              className="max-md:h-11 max-md:min-w-0 max-md:flex-auto max-md:px-2 max-md:text-label"
-            >
-              {primaryCta.label}
-              <span aria-hidden="true" className="max-md:hidden">
-                →
-              </span>
-            </ButtonLink>
+            {/* 누르면 앱 받기 선택 창(스토어 고르기)이 열린다 */}
+            <AppDownloadMenu
+              label={primaryCta.label}
+              className="max-md:min-w-0 max-md:flex-auto"
+              buttonClassName="max-md:h-11 max-md:px-2 max-md:text-label"
+            />
             <ButtonLink
               href={secondaryCta.href}
               variant="outline"

@@ -1,9 +1,9 @@
-// 모든 페이지 하단 — 데모 고지, 두 페이지 링크(헤더 앱 메뉴는 표시용이므로), Google Play 링크
+// 모든 페이지 하단 — 데모 고지, 두 페이지 링크(헤더 앱 메뉴는 표시용이므로), 스토어 링크 2개(Google Play·App Store, 선택 창 없이 바로)
 // `/`의 화면 단위 스크롤 고정 구간에서는 마지막에 푸터 아래 끝으로 멈춘다(그 밖에서는 효과 없음, STYLE_GUIDE 4장)
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
-import { APP_STORE_LINK, DEMO_NOTICE, NAVIGATION_ITEMS, NEW_TAB_NOTICE } from "@/content/site";
+import { APP_STORES, DEMO_NOTICE, NAVIGATION_ITEMS, NEW_TAB_NOTICE } from "@/content/site";
 
 const FOOTER_LINK_CLASS_NAME = "text-body font-medium text-primary hover:underline";
 
@@ -21,17 +21,14 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <a
-                href={APP_STORE_LINK.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={FOOTER_LINK_CLASS_NAME}
-              >
-                {APP_STORE_LINK.label}
-                <span className="sr-only"> {NEW_TAB_NOTICE}</span>
-              </a>
-            </li>
+            {APP_STORES.map((store) => (
+              <li key={store.id}>
+                <a href={store.href} target="_blank" rel="noopener noreferrer" className={FOOTER_LINK_CLASS_NAME}>
+                  {store.label}
+                  <span className="sr-only"> {NEW_TAB_NOTICE}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </Container>

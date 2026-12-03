@@ -7,7 +7,7 @@ import {
   REWARD_MILESTONES,
   type RewardIconName,
 } from "@/content/event";
-import { APP_STORE_LINK, EVENT_PATH, type NavigationItem } from "@/content/site";
+import { EVENT_PATH, type NavigationItem } from "@/content/site";
 
 export type ImageAsset = {
   src: string;
@@ -135,7 +135,8 @@ export const SERVICE_SLIDE = {
     fixationLabel: "시선이 머문 구간",
   },
   // 화살표(→, ↓)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
-  primaryCta: { href: APP_STORE_LINK.href, label: "앱에서 오늘의 지문 읽기" } satisfies NavigationItem,
+  // 누르면 앱 받기 선택 창(스토어 고르기)이 열린다
+  primaryCta: { label: "앱에서 오늘의 지문 읽기" },
   secondaryCta: { href: `#${EYE_TRACKING_SECTION_ID}`, label: "리포트 예시 보기" } satisfies NavigationItem,
   moreLink: { href: `#${FEATURES_SECTION_ID}`, label: "학습 방법 살펴보기" } satisfies NavigationItem,
   stats: [
@@ -467,6 +468,7 @@ export const FINAL_CTA = {
   title: "오늘 한 지문, 내 읽기부터 확인해 볼까요?",
   description: "앱 다운로드 · 7일 발자국 챌린지 신청",
   character: CHARACTER_IMAGE,
-  appCta: { href: APP_STORE_LINK.href, label: "Google Play에서 받기" } satisfies NavigationItem,
+  // 누르면 앱 받기 선택 창(스토어 고르기)이 열린다
+  appCta: { label: "앱 받기" },
   challengeCta: { href: `${EVENT_PATH}#${APPLY_SECTION_ID}`, label: "챌린지 신청" } satisfies NavigationItem,
 };

@@ -156,7 +156,8 @@
 | 주 버튼 | `primary` + `white` 글자 700, 높이 48(모바일)/52(데스크톱), `radius-lg`. hover `primary-strong` |
 | 보조 버튼 | `primary-soft` + `primary` 글자. hover = 안쪽 2px `primary` 테두리(ring, 레이아웃 변화 없음) + 글자 `primary-strong` |
 | 흰 보조 버튼 | 연보라 배경 위에서 보조 버튼이 묻히므로 `white` + 안쪽 2px `primary` 링 + `primary` 글자. hover 배경 `primary-soft` |
-| 랜딩 버튼 모양 | `/`의 버튼은 알약형(`radius-full`). 외부 링크(Google Play)는 새 탭 + 숨김 글자 "(새 탭에서 열림)" |
+| 랜딩 버튼 모양 | `/`의 버튼은 알약형(`radius-full`). 외부 링크(스토어)는 새 탭 + 숨김 글자 "(새 탭에서 열림)" |
+| 앱 받기 선택 창 (`AppDownloadMenu`) | 앱 받기 CTA 3곳이 같이 쓴다. 트리거는 primary 알약 `button`(`aria-expanded`·`aria-controls`), 글자 옆 ▾(열리면 ▴, `aria-hidden`). 항목 2개(`AppStoreList`): 원 40(`primary-soft` 면, `primary` 선 아이콘 20 — 공식 로고 대신 재생·휴대폰) + 스토어 이름 `body` 굵게 / 기기 `caption` `ink-sub` + 오른쪽 새 탭 아이콘 16, 안쪽 12, `radius-lg`, hover `primary-soft`, 새 탭·`rel="noopener noreferrer"`. 열면 첫 항목으로 포커스, Esc·바깥 누름·스토어 선택으로 닫고 트리거로 포커스 복귀, 한 번에 하나만 열림. **768 이상 팝오버**(비모달): 버튼 아래 8, 폭 288, 흰 면 `radius-lg` 1px `line` 테두리 `shadow-card` 안쪽 8, z-30, 왼쪽 끝 맞춤(헤더는 오른쪽 끝), 포커스를 가두지 않고 Tab으로 밖에 나가면 닫힘, 150ms fade. **768 미만 바텀시트**(`role="dialog"` `aria-modal`): 화면 전체 `ink` 70% 배경(누르면 닫힘) 위 아래 붙은 흰 면(위 모서리 `radius-xl`, 좌우 20·위 24·아래 20 + 안전 영역, 간격 16), 제목 `title-2` + 설명 `body` `ink-sub` + 항목 + "닫기"(secondary 알약), z-50, 포커스를 시트 안에 가두고 열린 동안 뒤 페이지 스크롤 잠금(`html[data-scroll-locked]`), 250ms 아래에서 올라옴. 모션은 `motion-safe:`만 |
 | 텍스트 링크 | `primary`, hover 시 밑줄 |
 | 라벨 pill | `primary-soft` + `primary` 글자(`label`). 연보라 배경 위에서는 `white` + `primary`. 작은 카드 안은 small(`caption`, 좌우 8), `/event` 보상 칩은 1024 미만만 small |
 | 카드 | `surface` 배경, `radius-xl`, 그림자 없음. 흰 배경 위에서 연보라 배경 섹션과 구분할 때는 `primary-soft` 카드(`soft`, 보조 글자도 `ink`) |

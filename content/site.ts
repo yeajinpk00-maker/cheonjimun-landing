@@ -143,17 +143,36 @@ export const FLOATING_ACTIONS = {
 
 export const DEMO_NOTICE = "과제용 데모이며 신청 정보는 저장되지 않습니다.";
 
-// SPEC 1장: 과제지에서 제공한 Google Play 링크
-export const APP_STORE_LINK: NavigationItem = {
-  href: "https://play.google.com/store/apps/details?id=camp.visual.cheonjimun&gl=kr",
-  label: "Google Play",
-};
+// 앱 스토어 — 앱 받기 선택 창(AppDownloadMenu)과 푸터 링크가 함께 쓴다. Google Play는 SPEC 1장 과제지 제공 링크
+export const APP_STORES = [
+  {
+    id: "google-play",
+    label: "Google Play",
+    platform: "Android",
+    href: "https://play.google.com/store/apps/details?id=camp.visual.cheonjimun&gl=kr",
+  },
+  {
+    id: "app-store",
+    label: "App Store",
+    platform: "iPhone · iPad",
+    href: "https://apps.apple.com/kr/app/%EC%B2%9C%EC%A7%80%EB%AC%B8/id6813396026",
+  },
+] as const;
+
+export type AppStoreId = (typeof APP_STORES)[number]["id"];
+
+// 앱 받기 선택 창 문구 — 제목·설명은 768 미만 바텀시트에만 보인다(팝오버는 항목만)
+export const APP_DOWNLOAD_MENU = {
+  title: "천지문 앱 받기",
+  description: "사용하는 기기의 스토어를 선택해 주세요.",
+  closeLabel: "닫기",
+} as const;
 
 // 새 탭으로 열리는 링크 뒤에 붙이는 숨김 안내
 export const NEW_TAB_NOTICE = "(새 탭에서 열림)";
 
-/** 헤더 CTA — `/event`에서는 같은 페이지 신청 폼으로, 그 밖에서는 앱(Google Play)으로 보낸다 (SPEC 5장) */
+/** 헤더 CTA — `/event`에서는 같은 페이지 신청 폼으로, 그 밖에서는 앱 받기 선택 창(스토어 고르기)을 연다 (SPEC 5장) */
 export const HEADER_CTA = {
-  app: { href: APP_STORE_LINK.href, label: "앱으로 시작하기" },
+  app: { label: "앱으로 시작하기" },
   apply: { label: "챌린지 참여하기" },
 } as const;

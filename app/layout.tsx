@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { HOME_PATH, SITE_METADATA, SITE_OPEN_GRAPH, SITE_URL } from "@/content/site";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { HOME_PATH, SITE_METADATA, SITE_OPEN_GRAPH, SITE_URL, SKIP_LINK } from "@/content/site";
 
 import "./globals.css";
 
@@ -30,8 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="antialiased">
       <body className="flex min-h-dvh flex-col">
+        <SkipLink />
         <Header />
-        <main className="flex-1">{children}</main>
+        {/* 바로가기로 포커스를 받는 도착점이라 tabIndex -1(Tab 순서에는 없음). 본문 전체에 포커스 테두리가 생기지 않게 main만 outline을 끈다 */}
+        <main id={SKIP_LINK.targetId} tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
         <Footer />
         <FloatingActions />
       </body>

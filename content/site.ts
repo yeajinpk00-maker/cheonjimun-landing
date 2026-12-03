@@ -9,6 +9,12 @@ export type NavigationItem = {
 
 export const SITE_NAME = "천지문";
 
+// 키보드 사용자가 헤더 메뉴를 건너뛰고 본문으로 가는 첫 링크. targetId는 layout의 <main> id
+export const SKIP_LINK = {
+  label: "본문 바로가기",
+  targetId: "main-content",
+} as const;
+
 // 배포 주소 — 공유 미리보기(og:image·og:url)는 절대 URL이어야 해서 metadataBase로 쓴다
 export const SITE_URL = "https://cheonjimun-landing-sand.vercel.app";
 

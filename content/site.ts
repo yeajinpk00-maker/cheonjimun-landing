@@ -39,6 +39,15 @@ export const HOME_PATH = "/";
 
 export const EVENT_PATH = "/event";
 
+/** 없는 주소(404) 안내 — 탭 제목·제목·설명과 돌아갈 곳 두 개 */
+export const NOT_FOUND = {
+  metadataTitle: "페이지를 찾을 수 없어요",
+  title: "찾는 페이지가 없어요",
+  description: "주소가 바뀌었거나 없는 페이지예요.",
+  primaryLink: { href: HOME_PATH, label: "홈으로" },
+  secondaryLink: { href: EVENT_PATH, label: "7일 발자국 챌린지 보기" },
+} as const;
+
 // 헤더 앱 메뉴는 "홈" 말고는 실제 페이지가 없어, 두 페이지 사이 이동은 푸터 링크와 본문 CTA가 맡는다
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: HOME_PATH, label: "서비스 소개" },

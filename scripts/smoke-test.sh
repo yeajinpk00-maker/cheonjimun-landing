@@ -54,6 +54,7 @@ check() {
 echo "스모크 테스트: $BASE_URL"
 check "GET /" GET / 200
 check "GET /event" GET /event 200
+check "없는 주소는 404를 반환한다" GET /smoke-test-missing-page 404
 check "POST /api/applications 정상" POST /api/applications 200 "$VALID_APPLICATION"
 check "POST /api/applications 빈 객체" POST /api/applications 400 '{}' VALIDATION_ERROR
 

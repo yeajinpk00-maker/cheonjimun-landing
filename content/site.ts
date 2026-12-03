@@ -132,6 +132,8 @@ export const SITE_LOGO_ID = "site-logo";
 export const FLOATING_ACTIONS = {
   chatbot: {
     label: "천지문 챗봇",
+    // 1024 미만 원 위 작은 라벨(장식, 버튼 이름은 label)
+    mobileLabel: "챗봇",
     closeLabel: "챗봇 닫기",
     // 원형으로 자른 캐릭터 얼굴. 버튼 이름이 뜻을 전달하므로 장식
     image: { src: "/images/chatbot-face.webp", alt: "", width: 256, height: 256 } satisfies ImageAsset,

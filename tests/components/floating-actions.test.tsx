@@ -1,14 +1,13 @@
 // @vitest-environment jsdom
 // 플로팅 챗봇 테스트 — 누르면 "준비 중" 안내가 뜨고, 닫으면 챗봇이 사라지며 포커스가 문서 처음(로고)으로 옮겨 가는지,
-// 모바일에서 길게 눌러 끌어 닫기 영역에 놓으면 사라지는지 확인한다 (SPEC 5장)
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+// 모바일에서 터치로 끌어 닫기 영역에 놓으면 사라지고, 다른 곳에 놓으면 그 자리에 머무는지 확인한다 (SPEC 5장)
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Link from "next/link";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { SITE_LOGO_ID, UNAVAILABLE_MENU_NOTICE } from "@/content/site";
-import { LONG_PRESS_DELAY_MS } from "@/hooks/use-drag-to-dismiss";
 
 // 맨 위로 버튼이 없는 `/event`에 있는 것으로 둔다
 vi.mock("next/navigation", () => ({ usePathname: () => "/event" }));
@@ -19,6 +18,17 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
+
+// 실기기와 같은 터치 포인터 이벤트
+const TOUCH = { pointerId: 1, pointerType: "touch", button: 0 } as const;
+
+// 모바일 폭으로 두고, jsdom은 배치를 계산하지 않아 모든 요소의 위치를 닫기 영역(화면 아래 가운데) 자리로 정해 준다
+function setUpMobileLayout() {
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+    DOMRect.fromRect({ x: 150, y: 720, width: 56, height: 56 }),
+  );
+}
 
 function renderWithLogo() {
   render(
@@ -51,27 +61,32 @@ describe("FloatingActions", () => {
     expect(document.activeElement).toBe(document.getElementById(SITE_LOGO_ID));
   });
 
-  it("모바일에서 챗봇을 길게 눌러 끌어 닫기 영역에 놓으면 챗봇이 사라진다", () => {
-    // 모바일 폭으로 두고, jsdom은 배치를 계산하지 않아 닫기 영역(화면 아래 가운데)의 위치를 정해 준다
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
-    const dropZoneRect = { left: 150, right: 206, top: 720, bottom: 776 };
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-      DOMRect.fromRect({
-        x: dropZoneRect.left,
-        y: dropZoneRect.top,
-        width: dropZoneRect.right - dropZoneRect.left,
-        height: dropZoneRect.bottom - dropZoneRect.top,
-      }),
-    );
-    vi.useFakeTimers();
+  it("모바일에서 챗봇을 끌어 닫기 영역에 놓으면 챗봇이 사라진다", () => {
+    setUpMobileLayout();
     renderWithLogo();
     const chatbotButton = screen.getByRole("button", { name: "천지문 챗봇" });
 
-    fireEvent.pointerDown(chatbotButton, { pointerId: 1, button: 0, clientX: 320, clientY: 740 });
-    act(() => vi.advanceTimersByTime(LONG_PRESS_DELAY_MS));
-    fireEvent.pointerMove(chatbotButton, { pointerId: 1, clientX: 178, clientY: 748 });
-    fireEvent.pointerUp(chatbotButton, { pointerId: 1, clientX: 178, clientY: 748 });
+    fireEvent.pointerDown(chatbotButton, { ...TOUCH, clientX: 320, clientY: 740 });
+    fireEvent.pointerMove(chatbotButton, { ...TOUCH, clientX: 300, clientY: 744 });
+    fireEvent.pointerMove(chatbotButton, { ...TOUCH, clientX: 178, clientY: 748 });
+    fireEvent.pointerUp(chatbotButton, { ...TOUCH, clientX: 178, clientY: 748 });
 
     expect(screen.queryByRole("button", { name: "천지문 챗봇" })).toBeNull();
+  });
+
+  it("모바일에서 챗봇을 끌어 다른 곳에 놓으면 그 자리에 머물고 누르기로 보지 않는다", () => {
+    setUpMobileLayout();
+    renderWithLogo();
+    const chatbotButton = screen.getByRole("button", { name: "천지문 챗봇" });
+
+    fireEvent.pointerDown(chatbotButton, { ...TOUCH, clientX: 320, clientY: 740 });
+    fireEvent.pointerMove(chatbotButton, { ...TOUCH, clientX: 300, clientY: 300 });
+    fireEvent.pointerUp(chatbotButton, { ...TOUCH, clientX: 300, clientY: 300 });
+    fireEvent.click(chatbotButton);
+
+    const group = chatbotButton.closest<HTMLElement>(".fixed");
+    expect(group?.style.getPropertyValue("--drag-x")).toBe("-20px");
+    expect(group?.style.getPropertyValue("--drag-y")).toBe("-440px");
+    expect(screen.queryByRole("status")?.textContent ?? "").toBe("");
   });
 });

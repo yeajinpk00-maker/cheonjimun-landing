@@ -2,7 +2,8 @@
 
 // 오른쪽 아래 플로팅 버튼 묶음 — 천지문 챗봇(모든 페이지) + 맨 위로(`/`만) (SPEC 5장, STYLE_GUIDE 6장)
 // 1280 이상은 라벨 + 64 챗봇 + 48 맨 위로. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다.
-// 1024 미만은 라벨 없이 52 챗봇 + 36 맨 위로로 작게 두고, 챗봇을 길게 눌러 끌어 아래 가운데 닫기 영역에 놓으면 닫힌다.
+// 1024 미만은 작은 "챗봇" 라벨 + 52 챗봇 + 36 맨 위로. 챗봇을 끌면(8px 넘게 움직이면 바로) 묶음 전체가 따라와 놓은 자리에 머물고,
+// 끄는 동안 아래 가운데에 나타나는 닫기 영역에 놓으면 닫힌다.
 // 1024 미만은 신청 폼이 화면에 보이는 동안 숨겨 입력칸·신청하기 버튼을 가리지 않는다. 1024~1279는 콘텐츠와 겹쳐 숨긴다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,7 +12,7 @@ import { useRef, useState } from "react";
 import { NoticeToast } from "@/components/ui/NoticeToast";
 import { APPLY_SECTION_ID } from "@/content/event";
 import { FLOATING_ACTIONS, HOME_PATH, SITE_LOGO_ID, UNAVAILABLE_MENU_NOTICE } from "@/content/site";
-import { useDragToDismiss } from "@/hooks/use-drag-to-dismiss";
+import { useDragToPlace } from "@/hooks/use-drag-to-place";
 import { useIsInView } from "@/hooks/use-is-in-view";
 import { useIsPastFirstScreen } from "@/hooks/use-is-past-first-screen";
 import { useTemporaryNotice } from "@/hooks/use-temporary-notice";
@@ -34,8 +35,8 @@ export function FloatingActions() {
   const [isChatbotOpen, setIsChatbotOpen] = useState(true);
   const scrollTopButtonRef = useRef<HTMLButtonElement>(null);
   const { message, showNotice } = useTemporaryNotice();
-  const { isDragging, isOverDropZone, targetRef, dropZoneRef, consumeDragClick, targetHandlers } =
-    useDragToDismiss(closeChatbot);
+  const { isDragging, isOverDropZone, targetRef, dropZoneRef, consumeDragClick, resetPosition, targetHandlers } =
+    useDragToPlace(closeChatbot);
 
   function handleChatbotClick() {
     if (consumeDragClick()) {
@@ -46,6 +47,8 @@ export function FloatingActions() {
 
   function closeChatbot() {
     setIsChatbotOpen(false);
+    // 남는 맨 위로 버튼은 원래 자리(오른쪽 아래)로 돌아간다
+    resetPosition();
     // 닫은 버튼에 있던 포커스를 다음 버튼(맨 위로)으로, 없으면 문서 처음으로 옮긴다
     if (isScrollTopVisible) {
       scrollTopButtonRef.current?.focus();
@@ -62,9 +65,13 @@ export function FloatingActions() {
 
   return (
     <>
+      {/* 끄는 동안 묶음 전체(라벨·챗봇·맨 위로)가 손가락을 따라가고(CSS 변수 --drag-x/y) 놓은 자리에 머문다.
+          끄는 중에는 다른 화면 요소 위로 올리고(z-30), 닫기 영역(z-40)은 그보다 위라 챗봇이 겹쳐도 × 가 보인다 */}
       <div
+        ref={targetRef}
         className={cn(
-          "fixed right-4 bottom-safe-4 z-10 flex flex-col items-center gap-3 lg:hidden xl:bottom-6 xl:flex",
+          "fixed right-4 bottom-safe-4 flex flex-col items-center gap-3 max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y) lg:hidden xl:bottom-6 xl:flex",
+          isDragging ? "z-30" : "z-10 max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
           isApplyFormInView && "max-lg:invisible",
         )}
       >
@@ -77,20 +84,19 @@ export function FloatingActions() {
             >
               {chatbot.label}
             </p>
-            {/* 끄는 동안 손가락을 따라가고(CSS 변수 --drag-x/y), 놓으면 원래 자리로 돌아온다(transition) */}
-            <div
-              ref={targetRef}
-              className={cn(
-                "relative max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y)",
-                isDragging ? "z-30 scale-110" : "max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
-              )}
+            <p
+              aria-hidden="true"
+              className="rounded-full bg-white px-2 py-0.5 text-caption font-bold text-primary shadow-card lg:hidden"
             >
+              {chatbot.mobileLabel}
+            </p>
+            <div className={cn("relative transition-transform duration-150 ease-out", isDragging && "scale-110")}>
               <button
                 type="button"
                 aria-label={chatbot.label}
                 onClick={handleChatbotClick}
                 {...targetHandlers}
-                className="block size-13 touch-manipulation overflow-hidden rounded-full bg-white shadow-card select-none hover:inset-ring-2 hover:inset-ring-primary xl:size-16"
+                className="block size-13 touch-manipulation overflow-hidden rounded-full bg-white shadow-card select-none hover:inset-ring-2 hover:inset-ring-primary max-lg:touch-none xl:size-16"
               >
                 <Image
                   src={chatbot.image.src}
@@ -159,7 +165,7 @@ export function FloatingActions() {
           ref={dropZoneRef}
           aria-hidden="true"
           className={cn(
-            "fixed bottom-safe-4 left-1/2 z-20 flex size-14 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-card transition duration-150 ease-out",
+            "fixed bottom-safe-4 left-1/2 z-40 flex size-14 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-card transition duration-150 ease-out",
             isOverDropZone ? "scale-125 bg-ink" : "bg-ink/70",
           )}
         >

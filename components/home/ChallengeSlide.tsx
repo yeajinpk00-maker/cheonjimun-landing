@@ -17,12 +17,15 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
   const { tag, title, description, primaryCta, secondaryCta, demoNotice } = CHALLENGE_SLIDE;
 
   return (
-    <div className="flex h-full flex-col gap-6 max-md:gap-3 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
-      {/* 모바일은 글 → 계단 → 띠를 위에서부터 붙여 놓는다(1장과 같이 위에서 시작, 남는 높이는 장 아래로).
+    <div className="flex h-full flex-col gap-6 max-md:gap-3 max-lg:justify-center lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
+      {/* 모바일은 글 → 계단 → 띠를 차례로 놓고, 1장(큰 장)보다 남는 높이는 위아래로 나눠 가운데에 둔다.
           데스크톱은 글 | 계단 2열이 남은 높이를 채운다. 768 미만은 1장과 같은 기준으로 글자·버튼·간격을 줄인다 */}
       <div className="grid items-center gap-8 max-md:gap-3 lg:flex-1 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center max-md:gap-2 lg:items-start lg:text-left screen-shorter:gap-3">
-          <Pill variant="white">{tag}</Pill>
+          {/* 1024 미만은 위 탭 "진행 중 이벤트"와 뜻이 겹쳐 숨긴다 */}
+          <Pill variant="white" className="max-lg:hidden">
+            {tag}
+          </Pill>
           <h2 id={titleId} className="text-display text-ink max-md:text-title-1">
             {title}
           </h2>

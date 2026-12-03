@@ -9,10 +9,30 @@ export type NavigationItem = {
 
 export const SITE_NAME = "천지문";
 
+// 배포 주소 — 공유 미리보기(og:image·og:url)는 절대 URL이어야 해서 metadataBase로 쓴다
+export const SITE_URL = "https://cheonjimun-landing-sand.vercel.app";
+
 export const SITE_METADATA = {
   defaultTitle: "천지문 | 시선추적 기반 국어 비문학 학습 앱",
   titleTemplate: "%s | 천지문",
   description: "시선추적 기반 국어 비문학 학습 앱 천지문. 눈을 맞추면, 읽는 흐름이 보여요.",
+  locale: "ko_KR",
+} as const;
+
+// 공유 미리보기 공통 값 — 하위 페이지가 openGraph를 정의하면 통째로 덮어써서(Next metadata 얕은 병합) 페이지마다 펼쳐 쓴다
+export const SITE_OPEN_GRAPH = {
+  siteName: SITE_NAME,
+  locale: SITE_METADATA.locale,
+  type: "website",
+} as const;
+
+// 공유 이미지 — `/`는 파일 규칙(app/opengraph-image.png + .alt.txt)으로 붙고, openGraph를 덮어쓰는 하위 페이지는 이 값을 직접 넣는다.
+// alt는 app/opengraph-image.alt.txt와 같은 문구
+export const SITE_SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "천지문 — 새 지문만 나오면, 왜 같은 실수를 할까요?",
 } as const;
 
 export const HOME_PATH = "/";

@@ -3,6 +3,12 @@ import type { ImageAsset } from "@/content/home";
 import { DEMO_NOTICE, type NavigationItem } from "@/content/site";
 import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/lib/application/constants";
 
+// `/event` 탭 제목·설명과 공유 미리보기 문구
+export const EVENT_METADATA = {
+  title: "7일 발자국 챌린지",
+  description: "하루 한 지문, 일주일 동안 나만의 읽는 흐름 만들기",
+} as const;
+
 // 아이콘 모양은 컴포넌트(event-icons)가 그리고, 문구 쪽은 어떤 아이콘인지 이름만 고른다
 export type ParticipationIconName = "graduation-cap" | "open-book" | "footprints";
 

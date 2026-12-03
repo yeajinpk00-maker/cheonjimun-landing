@@ -180,7 +180,8 @@ export const FOOTPRINT_TRACK_LABEL = `학습 기록 예시: ${FOOTPRINT_DAY_COUN
 export const APPLY = {
   label: "신청",
   title: "챌린지 신청",
-  description: "공개 데모예요. 테스트용 이메일로 신청해 주세요.",
+  // 1024 미만은 줄마다 나눠 보여 준다(데스크톱은 한 문장)
+  description: ["공개 데모예요.", "테스트용 이메일로 신청해 주세요."],
 };
 
 // 유의사항과 신청 폼의 동의 체크박스 아래에 같은 문구를 보여준다

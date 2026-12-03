@@ -403,7 +403,13 @@ export const TECHNOLOGY = {
     { id: "award", icon: "medal", title: "최우수상", description: "MWC 2021 글로모어워즈 모바일 시선추적 상용화" },
   ] satisfies IconTextItem[],
   // 비주얼캠프 실적이 천지문 실적처럼 보이지 않게 같은 화면에 붙인다 (SPEC 3장)
-  notice: "비주얼캠프 문해력 솔루션 전체 실적이며, 천지문 이용자·성적 개선 인원과는 다릅니다. 출처: 동행일보, ITWorld",
+  // 1024 미만은 "실적이며," 뒤에서 줄을 나눈다(데스크톱은 이어서 한 문장).
+  // 출처는 한 덩어리로 두어 좁은 화면(360)에서는 통째로 다음 줄로 넘어간다
+  notice: {
+    firstLine: "비주얼캠프 문해력 솔루션 전체 실적이며,",
+    rest: "천지문 이용자·성적 개선 인원과는 다릅니다.",
+    source: "출처: 동행일보, ITWorld",
+  },
 };
 
 export const FINAL_CTA = {

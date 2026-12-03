@@ -37,7 +37,10 @@ export function TechnologySection() {
               );
             })}
           </ul>
-          <p className="text-center text-caption text-primary-soft">{TECHNOLOGY.notice}</p>
+          <p className="text-center text-caption text-primary-soft">
+            <span className="max-lg:block">{TECHNOLOGY.notice.firstLine}</span> {TECHNOLOGY.notice.rest}{" "}
+            <span className="max-lg:inline-block">{TECHNOLOGY.notice.source}</span>
+          </p>
         </div>
         <FinalCtaCard />
       </div>

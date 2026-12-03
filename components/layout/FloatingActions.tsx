@@ -1,6 +1,6 @@
 "use client";
 
-// 오른쪽 아래 플로팅 버튼 묶음 — 천지문 챗봇(모든 페이지) + 맨 위로(`/`만) (SPEC 5장, STYLE_GUIDE 6장)
+// 오른쪽 아래 플로팅 버튼 묶음 — 천지문 챗봇(모든 페이지) + 맨 위로(1280 이상은 `/`만, 1024 미만은 모든 페이지) (SPEC 5장, STYLE_GUIDE 6장)
 // 1280 이상은 라벨 + 64 챗봇 + 48 맨 위로. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다.
 // 1024 미만은 작은 "챗봇" 라벨 + 52 챗봇 + 36 맨 위로. 챗봇을 끌면(8px 넘게 움직이면 바로) 묶음 전체가 따라와 놓은 자리에 머물고,
 // 끄는 동안 아래 가운데에 나타나는 닫기 영역에 놓으면 닫힌다.
@@ -27,10 +27,10 @@ function focusSiteLogo() {
 
 export function FloatingActions() {
   const pathname = usePathname();
-  const hasScrollTop = pathname === HOME_PATH;
+  // 데스크톱은 기존대로 `/`에만 두고, 1024 미만은 모든 페이지에 둔다(다른 페이지는 lg:hidden)
+  const isDesktopScrollTopPage = pathname === HOME_PATH;
   const isApplyFormInView = useIsInView(`#${APPLY_SECTION_ID} form`, pathname);
-  const isPastFirstScreen = useIsPastFirstScreen(hasScrollTop);
-  const isScrollTopVisible = hasScrollTop && isPastFirstScreen;
+  const isScrollTopVisible = useIsPastFirstScreen();
   // 닫으면 이 페이지를 보는 동안만 숨긴다(저장하지 않음)
   const [isChatbotOpen, setIsChatbotOpen] = useState(true);
   const scrollTopButtonRef = useRef<HTMLButtonElement>(null);
@@ -132,32 +132,32 @@ export function FloatingActions() {
             </div>
           </div>
         )}
-        {hasScrollTop && (
-          // 첫 화면에서는 자리는 두고 숨겨(invisible) 챗봇 위치가 튀지 않고, 숨긴 동안은 Tab으로도 닿지 않는다
-          <button
-            ref={scrollTopButtonRef}
-            type="button"
-            aria-label={scrollTopLabel}
-            onClick={handleScrollTopClick}
-            className={cn(
-              "flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-card transition duration-150 ease-out hover:bg-primary-soft xl:size-12",
-              isScrollTopVisible ? "opacity-100" : "invisible opacity-0",
-            )}
+        {/* 첫 화면에서는 자리는 두고 숨겨(invisible) 챗봇 위치가 튀지 않고, 숨긴 동안은 Tab으로도 닿지 않는다.
+            챗봇과 같은 묶음이라 챗봇을 끌어 옮기면 함께 따라가고, 챗봇을 닫으면 묶음이 원래 자리로 돌아간다 */}
+        <button
+          ref={scrollTopButtonRef}
+          type="button"
+          aria-label={scrollTopLabel}
+          onClick={handleScrollTopClick}
+          className={cn(
+            "flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-card transition duration-150 ease-out hover:bg-primary-soft xl:size-12",
+            isScrollTopVisible ? "opacity-100" : "invisible opacity-0",
+            !isDesktopScrollTopPage && "lg:hidden",
+          )}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-5 xl:size-6"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-5 xl:size-6"
-            >
-              <path d="M12 19V5M6 11l6-6 6 6" />
-            </svg>
-          </button>
-        )}
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </button>
       </div>
       {isDragging && (
         // 끄는 동안만 보이는 닫기 영역 — 포인터 전용 동작이라 화면 낭독기에는 숨기고, 작은 닫기 버튼이 같은 일을 한다

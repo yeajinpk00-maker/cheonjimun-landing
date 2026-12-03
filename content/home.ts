@@ -97,12 +97,16 @@ export const HOME_CAROUSEL = {
   nextLabel: "다음 장 보기",
   // 1장에서 2장(챌린지)으로 바로 넘기는 칩. 화살표(→)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
   shortcutLabel: "진행 중: 7일 발자국 챌린지",
-  // 1024 미만 장 위 탭 목록 이름(화면 낭독기)
+  // 1024 미만 장 위 점 표시(tablist) 이름(화면 낭독기)
   tabListLabel: "첫 화면 장 고르기",
+  // 1024 미만 처음 한 번 보이는 손가락 스와이프 안내. 화살표(←)는 문구 일부라 화면에 그대로 보인다
+  swipeGuideLabel: "← 밀어서 진행 중 이벤트 보기",
+  // 같은 안내를 화면 낭독기에는 캐러셀 안 숨김 문장으로 한 번만 전한다
+  swipeGuideScreenReaderText: "옆으로 넘기면 진행 중 이벤트를 볼 수 있어요",
 };
 
 export const SERVICE_SLIDE = {
-  // 1024 미만 장 위 탭 이름
+  // 1024 미만 장 위 점(tab) 이름
   tabLabel: "서비스 소개",
   id: "service",
   name: "서비스 소개",
@@ -192,7 +196,7 @@ const REWARD_STAIR_STEPS: RewardStairStep[] = Array.from({ length: FOOTPRINT_DAY
 
 export const CHALLENGE_SLIDE = {
   id: "challenge",
-  // 1024 미만 장 위 탭 이름(앞에 선물 아이콘)
+  // 1024 미만 장 위 점(tab) 이름
   tabLabel: "진행 중 이벤트",
   name: EVENT_HERO.title,
   tag: "진행 중인 이벤트 · 하루 한 지문",

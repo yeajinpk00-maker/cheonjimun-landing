@@ -1,6 +1,5 @@
 // `/` 화면 1 — 첫 화면 캐러셀(1장 서비스 소개, 2장 7일 발자국 챌린지) (SPEC 5-1)
 // 장 내용은 서버 컴포넌트로 그려 클라이언트 캐러셀에 넘기므로, 넘기기 동작만 브라우저 코드가 된다
-import { GiftIcon } from "@/components/event/reward-icons";
 import { ChallengeSlide } from "@/components/home/ChallengeSlide";
 import { HomeCarousel } from "@/components/home/HomeCarousel";
 import { HomeScreen } from "@/components/home/HomeScreen";
@@ -20,6 +19,8 @@ export function HeroCarouselSection() {
         tabListLabel={HOME_CAROUSEL.tabListLabel}
         previousLabel={HOME_CAROUSEL.previousLabel}
         nextLabel={HOME_CAROUSEL.nextLabel}
+        swipeGuideLabel={HOME_CAROUSEL.swipeGuideLabel}
+        swipeGuideScreenReaderText={HOME_CAROUSEL.swipeGuideScreenReaderText}
         shortcut={{ label: HOME_CAROUSEL.shortcutLabel, slideId: CHALLENGE_SLIDE.id }}
         slides={[
           {
@@ -32,7 +33,6 @@ export function HeroCarouselSection() {
             id: CHALLENGE_SLIDE.id,
             name: CHALLENGE_SLIDE.name,
             tabLabel: CHALLENGE_SLIDE.tabLabel,
-            tabIcon: <GiftIcon className="size-4" />,
             content: <ChallengeSlide titleId={CHALLENGE_TITLE_ID} />,
           },
         ]}

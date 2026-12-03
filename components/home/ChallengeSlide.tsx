@@ -25,11 +25,11 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
           맨 위 자동 여백을 빼, 제목은 장 위에서 시작하고 버튼 줄은 화면 높이와 상관없이 장 바닥에 붙는다(두 장 같은 높이) */}
       <div className="grid items-center gap-8 max-lg:contents lg:flex-1 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center max-lg:contents lg:items-start lg:text-left screen-shorter:gap-3">
-          {/* 1024 미만은 위 탭 "진행 중 이벤트"와 뜻이 겹쳐 숨긴다 */}
-          <Pill variant="white" className="max-lg:hidden">
+          {/* 1장과 같은 위치·모양의 태그 — 768~1023의 맨 위 자동 여백도 1장처럼 태그 위에 둔다 */}
+          <Pill variant="white" className="md:max-lg:mt-auto">
             {tag}
           </Pill>
-          <h2 id={titleId} className="text-display text-ink max-md:text-title-1 md:max-lg:mt-auto">
+          <h2 id={titleId} className="text-display text-ink max-md:text-title-1">
             {title}
           </h2>
           <p className="text-body-lg text-ink max-md:text-body">{description}</p>

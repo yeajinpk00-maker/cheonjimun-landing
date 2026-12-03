@@ -190,6 +190,17 @@ export function MonitorIcon({ className }: IconProps) {
   );
 }
 
+/** 검지를 편 손 — 첫 화면 캐러셀 스와이프 안내 */
+export function SwipeHandIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M9 13V5a1.5 1.5 0 0 1 3 0v6" />
+      <path d="M12 11v-1a1.5 1.5 0 0 1 3 0v1.5" />
+      <path d="M15 11.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a5 5 0 0 1-3.8-1.8L4.6 16a1.5 1.5 0 0 1 2.2-2L9 16" />
+    </LineIcon>
+  );
+}
+
 export function InfoIcon({ className }: IconProps) {
   return (
     <LineIcon className={className}>

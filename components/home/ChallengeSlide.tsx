@@ -20,18 +20,20 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
       {/* 모바일은 글 → 계단 → 카드를 차례로 놓는다. 데스크톱은 글 | 계단 2열이 남은 높이를 채운다.
           768 미만은 1장과 같은 기준으로 글자·버튼·간격을 줄인다 */}
       {/* 1024 미만은 안쪽 묶음 상자를 풀어(contents) 글·버튼·그림·카드를 장의 세로 줄에 바로 놓고,
-          묶음마다 위 자동 여백(mt-auto, 카드는 위아래)을 줘 남는 높이를 위·묶음 사이·아래에 고르게 나눈다(위 = 아래) */}
+          묶음마다 위 자동 여백(mt-auto)을 줘 남는 높이를 고르게 나눈다.
+          768~1023은 맨 위·카드 아래에도 나눠 위 = 아래. 768 미만은 버튼 줄을 맨 아래로 옮기고(order-last — DOM·Tab 순서는 그대로)
+          맨 위 자동 여백을 빼, 제목은 장 위에서 시작하고 버튼 줄은 화면 높이와 상관없이 장 바닥에 붙는다(두 장 같은 높이) */}
       <div className="grid items-center gap-8 max-lg:contents lg:flex-1 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center max-lg:contents lg:items-start lg:text-left screen-shorter:gap-3">
           {/* 1024 미만은 위 탭 "진행 중 이벤트"와 뜻이 겹쳐 숨긴다 */}
           <Pill variant="white" className="max-lg:hidden">
             {tag}
           </Pill>
-          <h2 id={titleId} className="text-display text-ink max-md:text-title-1 max-lg:mt-auto">
+          <h2 id={titleId} className="text-display text-ink max-md:text-title-1 md:max-lg:mt-auto">
             {title}
           </h2>
           <p className="text-body-lg text-ink max-md:text-body">{description}</p>
-          <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 max-lg:mt-auto md:w-auto md:flex-row">
+          <div className="flex w-full flex-col gap-3 pt-2 max-md:order-last max-md:flex-row max-md:gap-2 max-md:pt-1 max-lg:mt-auto md:w-auto md:flex-row">
             <ButtonLink
               href={primaryCta.href}
               shape="pill"
@@ -51,7 +53,8 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
               {secondaryCta.label}
             </ButtonLink>
           </div>
-          <p className="text-body text-ink max-md:text-caption">{demoNotice}</p>
+          {/* 768 미만은 버튼이 맨 아래로 내려가 숨긴다(데모 안내는 /event 신청 폼에 그대로 있다) */}
+          <p className="text-body text-ink max-md:hidden">{demoNotice}</p>
         </div>
         <RewardStairs />
       </div>

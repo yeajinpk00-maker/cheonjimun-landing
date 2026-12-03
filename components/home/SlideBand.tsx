@@ -13,8 +13,9 @@ type SlideBandProps = {
 
 export function SlideBand({ children, note, source }: SlideBandProps) {
   return (
-    // 1024 미만은 장 안 남는 높이를 위아래로 나눠 받는다(my-auto, ServiceSlide·ChallengeSlide). 가운데 정렬 줄이라 폭을 채운다
-    <div className="flex flex-col gap-2 max-md:gap-1 max-lg:my-auto max-lg:w-full">
+    // 1024 미만은 장 안 남는 높이를 나눠 받는다 — 768~1023은 위아래(my-auto), 768 미만은 아래가 버튼 줄이라 위만(mt-auto).
+    // (ServiceSlide·ChallengeSlide). 가운데 정렬 줄이라 폭을 채운다
+    <div className="flex flex-col gap-2 max-md:mt-auto max-md:gap-1 max-lg:w-full md:max-lg:my-auto">
       {/* 모바일은 같은 폭 3칸. 1024 이상은 묶음을 글자 폭대로 두고 양 끝 여백을 같게(px-8) 사이를 고르게 벌린다(justify-between).
           세로선도 같은 줄의 항목이라 두 묶음 사이 정중앙에 온다 */}
       <ul className="grid grid-cols-3 rounded-xl bg-white py-4 shadow-card max-lg:gap-2 max-lg:bg-transparent max-lg:py-0 max-lg:shadow-none lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-5 screen-shorter:py-3">

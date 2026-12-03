@@ -1,7 +1,6 @@
 // 첫 화면 2장 — 7일 발자국 챌린지. 태그·제목·설명·버튼·데모 안내 | 1~7일 보상 계단 + 응원 마스코트, 아래 보상 띠 (SPEC 5-1)
 // 보상은 /event와 같은 데이터(예시)
 import { REWARD_ICONS } from "@/components/event/reward-icons";
-import { MobileLines } from "@/components/ui/MobileLines";
 import { RewardStairs } from "@/components/home/RewardStairs";
 import { SlideBand } from "@/components/home/SlideBand";
 import { SlideBandItem } from "@/components/home/SlideBandItem";
@@ -58,29 +57,24 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
         {CHALLENGE_SLIDE.rewards.map((milestone) => {
           const Icon = REWARD_ICONS[milestone.icon];
           return (
-            <SlideBandItem key={milestone.id} icon={<Icon className="size-8" />}>
-              <p className="text-label text-primary">{milestone.title}</p>
-              {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고.
-                  1024 미만은 긴 보상 이름을 정해 둔 지점에서 한 번 더 나눈다(rewardMobileLines) */}
-              <p className="text-body font-bold text-ink max-md:text-label">
-                {milestone.rewards.map((reward, index) => {
-                  const mobileLines = CHALLENGE_SLIDE.rewardMobileLines[reward];
-                  const joiner = index < milestone.rewards.length - 1 ? " +" : null;
-                  return (
-                    <span key={reward} className="block">
-                      {/* 나눌 지점이 없는 보상은 글을 그대로 둔다(데스크톱 글자 배치가 바뀌지 않게).
-                          나누는 보상은 "+"를 마지막 줄 끝에 붙여 혼자 다음 줄로 떨어지지 않게 한다 */}
-                      {mobileLines ? (
-                        <MobileLines lines={[...mobileLines.slice(0, -1), `${mobileLines.at(-1)}${joiner ?? ""}`]} />
-                      ) : (
-                        <>
-                          {reward}
-                          {joiner}
-                        </>
-                      )}
-                    </span>
-                  );
-                })}
+            <SlideBandItem key={milestone.id} icon={<Icon className="size-8 max-lg:size-6" />}>
+              <p className="text-label text-primary max-lg:text-caption max-lg:font-bold">{milestone.title}</p>
+              {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고 */}
+              <p className="text-body font-bold text-ink max-lg:hidden">
+                {milestone.rewards.map((reward, index) => (
+                  <span key={reward} className="block">
+                    {reward}
+                    {index < milestone.rewards.length - 1 && " +"}
+                  </span>
+                ))}
+              </p>
+              {/* 1024 미만 작은 카드는 짧은 보상 글을 줄 단위로(7일 완주만 2줄) */}
+              <p className="text-body font-bold text-ink max-md:text-label lg:hidden">
+                {CHALLENGE_SLIDE.mobileRewardLines[milestone.id].map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </p>
             </SlideBandItem>
           );

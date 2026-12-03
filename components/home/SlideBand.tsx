@@ -1,4 +1,5 @@
-// 첫 화면 캐러셀 장 아래 흰 띠 — 항목 3개를 한 줄에 나누고, 아래에 출처·예시 안내를 붙인다
+// 첫 화면 캐러셀 장 아래 흰 띠 — 항목 3개를 한 줄에 나누고, 아래에 출처·예시 안내를 붙인다.
+// 1024 미만은 큰 띠 대신 같은 폭의 작은 흰 카드 3개(간격 8)로 나눈다(카드 모양은 SlideBandItem)
 // 띠는 장 안에 있어 장을 넘기면 함께 바뀐다 (SPEC 5-1)
 import { Children, isValidElement, type ReactNode } from "react";
 
@@ -12,8 +13,7 @@ export function SlideBand({ children, note }: SlideBandProps) {
     <div className="flex flex-col gap-2 max-md:gap-1">
       {/* 모바일은 같은 폭 3칸. 1024 이상은 묶음을 글자 폭대로 두고 양 끝 여백을 같게(px-8) 사이를 고르게 벌린다(justify-between).
           세로선도 같은 줄의 항목이라 두 묶음 사이 정중앙에 온다 */}
-      {/* 768 미만은 첫 화면을 한 화면에 담으려고 위아래 여백을 8로 줄인다 */}
-      <ul className="grid grid-cols-3 rounded-xl bg-white py-4 shadow-card max-md:py-2 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-5 screen-shorter:py-3">
+      <ul className="grid grid-cols-3 rounded-xl bg-white py-4 shadow-card max-lg:gap-2 max-lg:bg-transparent max-lg:py-0 max-lg:shadow-none lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-5 screen-shorter:py-3">
         {Children.map(children, (child, index) => (
           <>
             {index > 0 && (

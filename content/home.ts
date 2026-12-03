@@ -56,6 +56,11 @@ export type IconTextItem = {
   description: string;
 };
 
+// 첫 화면 1장 수치 — 1024 미만 작은 카드에는 설명 대신 짧은 보조 글(mobileDescription)을 쓴다
+export type SlideStat = IconTextItem & {
+  mobileDescription: string;
+};
+
 // 화면 2·3으로 가는 첫 화면 버튼과 각 화면 id가 같은 값을 쓰도록 상수로 둔다
 export const FEATURES_SECTION_ID = "features";
 export const EYE_TRACKING_SECTION_ID = "eye-tracking";
@@ -126,10 +131,22 @@ export const SERVICE_SLIDE = {
   secondaryCta: { href: `#${EYE_TRACKING_SECTION_ID}`, label: "리포트 예시 보기" } satisfies NavigationItem,
   moreLink: { href: `#${FEATURES_SECTION_ID}`, label: "학습 방법 살펴보기" } satisfies NavigationItem,
   stats: [
-    { id: "passages", icon: "document", title: "600여 편", description: "고3 비문학 기출 지문" },
-    { id: "questions", icon: "pencil", title: "2,300여 개", description: "기출 문항" },
-    { id: "fields", icon: "puzzle", title: "6개 영역", description: "인문·사회·과학·기술·예술·융합" },
-  ] satisfies IconTextItem[],
+    {
+      id: "passages",
+      icon: "document",
+      title: "600여 편",
+      description: "고3 비문학 기출 지문",
+      mobileDescription: "기출 지문",
+    },
+    { id: "questions", icon: "pencil", title: "2,300여 개", description: "기출 문항", mobileDescription: "기출 문항" },
+    {
+      id: "fields",
+      icon: "puzzle",
+      title: "6개 영역",
+      description: "인문·사회·과학·기술·예술·융합",
+      mobileDescription: "인문~융합",
+    },
+  ] satisfies SlideStat[],
   source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
 };
 
@@ -173,11 +190,12 @@ export const CHALLENGE_SLIDE = {
   },
   // 보상은 /event와 같은 데이터를 쓴다 (SPEC 4장, 예시)
   rewards: REWARD_MILESTONES,
-  // 1024 미만 좁은 띠 칸에서 긴 보상 이름을 나눌 지점(데스크톱은 한 줄)
-  rewardMobileLines: { "챌린지 한정 프로필 테두리": ["챌린지 한정", "프로필 테두리"] } as Record<
-    string,
-    readonly string[]
-  >,
+  // 1024 미만 작은 카드의 짧은 보상 글(줄 단위). 데스크톱 띠·화면 낭독기 문장은 rewards·stairs.label 그대로
+  mobileRewardLines: {
+    "day-3": ["씨앗 10개"],
+    "day-5": ["복원권 2장"],
+    "day-7": ["씨앗 15개 +", "한정 테두리"],
+  } as Record<string, readonly string[]>,
   rewardNotice: "보상은 이벤트 예시예요.",
 };
 

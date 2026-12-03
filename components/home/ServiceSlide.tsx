@@ -66,9 +66,11 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
         {stats.map((stat) => {
           const Icon = HOME_ICONS[stat.icon];
           return (
-            <SlideBandItem key={stat.id} icon={<Icon className="size-8" />}>
+            <SlideBandItem key={stat.id} icon={<Icon className="size-8 max-lg:size-6" />}>
               <p className="text-title-2 text-ink max-md:text-label">{stat.title}</p>
-              <p className="text-caption text-ink-sub">{stat.description}</p>
+              <p className="text-caption text-ink-sub max-lg:hidden">{stat.description}</p>
+              {/* 1024 미만 작은 카드는 짧은 보조 글 */}
+              <p className="text-caption text-ink-sub lg:hidden">{stat.mobileDescription}</p>
             </SlideBandItem>
           );
         })}

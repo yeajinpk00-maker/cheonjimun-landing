@@ -4,7 +4,8 @@
 // 1280 이상은 라벨 + 64 챗봇 + 48 맨 위로. 오른쪽 16·라벨 좌우 8이면 1280에서도 콘텐츠 오른쪽 끝(1176)과 떨어진다.
 // 1024 미만은 작은 "챗봇" 라벨 + 52 챗봇 + 36 맨 위로. 챗봇을 끌면(8px 넘게 움직이면 바로) 묶음 전체가 따라와 놓은 자리에 머물고,
 // 끄는 동안 아래 가운데에 나타나는 닫기 영역에 놓으면 닫힌다.
-// 1024 미만은 신청 폼이 화면에 보이는 동안 숨겨 입력칸·신청하기 버튼을 가리지 않는다. 1024~1279는 콘텐츠와 겹쳐 숨긴다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
+// 1024 미만은 첫 화면에서는 묶음 전체(챗봇 포함)를 숨겨 첫 화면 띠를 가리지 않고, 첫 화면 높이의 절반을 넘게 내리면 보인다(맨 위로와 같은 규칙).
+// 끌어 옮긴 자리는 CSS 변수로 남아 다시 나타날 때도 그 자리다. 신청 폼이 화면에 보이는 동안도 숨겨 입력칸·신청하기 버튼을 가리지 않는다. 1024~1279는 콘텐츠와 겹쳐 숨긴다. 챗봇은 기능이 없어 누르면 메뉴와 같은 "준비 중" 안내를 띄운다
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -31,6 +32,8 @@ export function FloatingActions() {
   const isDesktopScrollTopPage = pathname === HOME_PATH;
   const isApplyFormInView = useIsInView(`#${APPLY_SECTION_ID} form`, pathname);
   const isScrollTopVisible = useIsPastFirstScreen();
+  // 1024 미만은 챗봇도 맨 위로와 같이 첫 화면을 지나야 보인다
+  const isMobileGroupVisible = isScrollTopVisible && !isApplyFormInView;
   // 닫으면 이 페이지를 보는 동안만 숨긴다(저장하지 않음)
   const [isChatbotOpen, setIsChatbotOpen] = useState(true);
   const scrollTopButtonRef = useRef<HTMLButtonElement>(null);
@@ -72,7 +75,7 @@ export function FloatingActions() {
         className={cn(
           "fixed right-4 bottom-safe-4 flex flex-col items-center gap-3 max-lg:translate-x-(--drag-x) max-lg:translate-y-(--drag-y) lg:hidden xl:bottom-6 xl:flex",
           isDragging ? "z-30" : "z-10 max-lg:transition-transform max-lg:duration-150 max-lg:ease-out",
-          isApplyFormInView && "max-lg:invisible",
+          !isMobileGroupVisible && "max-lg:invisible",
         )}
       >
         {isChatbotOpen && (

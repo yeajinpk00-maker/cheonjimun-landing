@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 // 플로팅 챗봇 테스트 — 누르면 "준비 중" 안내가 뜨고, 닫으면 챗봇이 사라지며 포커스가 문서 처음(로고)으로 옮겨 가는지,
-// 모바일에서 터치로 끌어 닫기 영역에 놓으면 사라지고, 다른 곳에 놓으면 그 자리에 머무는지 확인한다 (SPEC 5장)
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+// 모바일에서 터치로 끌어 닫기 영역에 놓으면 사라지고, 다른 곳에 놓으면 그 자리에 머무는지,
+// 모바일 첫 화면에서는 숨고 첫 화면 절반을 넘게 내리면 보이는지 확인한다 (SPEC 5장)
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Link from "next/link";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FloatingActions } from "@/components/layout/FloatingActions";
-import { SITE_LOGO_ID, UNAVAILABLE_MENU_NOTICE } from "@/content/site";
+import { FLOATING_ACTIONS, SITE_LOGO_ID, UNAVAILABLE_MENU_NOTICE } from "@/content/site";
 
 // 맨 위로 버튼이 없는 `/event`에 있는 것으로 둔다
 vi.mock("next/navigation", () => ({ usePathname: () => "/event" }));
@@ -88,5 +89,21 @@ describe("FloatingActions", () => {
     expect(group?.style.getPropertyValue("--drag-x")).toBe("-20px");
     expect(group?.style.getPropertyValue("--drag-y")).toBe("-440px");
     expect(screen.queryByRole("status")?.textContent ?? "").toBe("");
+  });
+
+  it("모바일 첫 화면에서는 챗봇 묶음을 숨기고, 첫 화면 높이의 절반을 넘게 내리면 보인다", () => {
+    vi.stubGlobal("innerHeight", 800);
+    vi.stubGlobal("scrollY", 0);
+    renderWithLogo();
+    const group = screen.getByRole("button", { name: FLOATING_ACTIONS.chatbot.label }).closest(".fixed");
+
+    expect(group?.classList.contains("max-lg:invisible")).toBe(true);
+
+    vi.stubGlobal("scrollY", 401);
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+
+    expect(group?.classList.contains("max-lg:invisible")).toBe(false);
   });
 });

@@ -30,7 +30,7 @@ function DuotoneIcon({ className, children }: DuotoneIconProps) {
 }
 
 /** 학사모 (학년과 코스 고르기) */
-export function GraduationCapIcon({ className }: IconProps) {
+function GraduationCapIcon({ className }: IconProps) {
   return (
     <DuotoneIcon className={className}>
       <path d="M14 22v8c0 3 4.5 6 10 6s10-3 10-6v-8" className="fill-primary-soft" />
@@ -42,7 +42,7 @@ export function GraduationCapIcon({ className }: IconProps) {
 }
 
 /** 펼친 책 (하루 한 지문 읽기) */
-export function OpenBookIcon({ className }: IconProps) {
+function OpenBookIcon({ className }: IconProps) {
   return (
     <DuotoneIcon className={className}>
       <path d="M24 14c-5-4-12-4-18-2v24c6-2 13-2 18 2Z" className="fill-primary-soft" />
@@ -53,7 +53,7 @@ export function OpenBookIcon({ className }: IconProps) {
 }
 
 /** 발자국 두 개 (발자국 7칸 채우기) */
-export function FootprintsIcon({ className }: IconProps) {
+function FootprintsIcon({ className }: IconProps) {
   return (
     <DuotoneIcon className={className}>
       <ellipse cx="15" cy="31" rx="5" ry="8" className="fill-primary-soft" />
@@ -71,7 +71,7 @@ export function FootprintsIcon({ className }: IconProps) {
 }
 
 /** 둥근 얼굴의 작은 로봇 (소크라테스 AI 코스) */
-export function RobotIcon({ className }: IconProps) {
+function RobotIcon({ className }: IconProps) {
   return (
     <DuotoneIcon className={className}>
       <path d="M24 14V9" />
@@ -88,7 +88,7 @@ export function RobotIcon({ className }: IconProps) {
 }
 
 /** 체크 표시 3줄이 있는 문서 (기출 문제 코스) */
-export function ChecklistDocumentIcon({ className }: IconProps) {
+function ChecklistDocumentIcon({ className }: IconProps) {
   return (
     <DuotoneIcon className={className}>
       <rect x="10" y="6" width="28" height="36" rx="4" className="fill-primary-soft" />

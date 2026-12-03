@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
 
 // 이보다 많이 움직여야 끌기로 본다(그 전에 떼면 누르기)
-export const DRAG_START_DISTANCE_PX = 8;
+const DRAG_START_DISTANCE_PX = 8;
 
 // 끌어 놓은 대상(챗봇)이 화면 끝에서 떨어지는 최소 거리
 const VIEWPORT_EDGE_GAP_PX = 8;

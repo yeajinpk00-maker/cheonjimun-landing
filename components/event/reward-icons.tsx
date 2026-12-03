@@ -25,7 +25,7 @@ export function FlameIcon({ className }: IconProps) {
 }
 
 /** 프로필 테두리 */
-export function ProfileFrameIcon({ className }: IconProps) {
+function ProfileFrameIcon({ className }: IconProps) {
   return (
     <LineIcon className={className}>
       <circle cx="12" cy="12" r="9" />

@@ -13,7 +13,7 @@ const CARD_VARIANT_CLASS_NAMES = {
 } as const;
 
 // 이미지를 카드 끝까지 붙이는 카드는 hasPadding={false}로 두고 글자 영역에만 이 여백을 쓴다
-export const CARD_PADDING_CLASS_NAME = "p-5 lg:p-7";
+const CARD_PADDING_CLASS_NAME = "p-5 lg:p-7";
 
 type CardVariant = keyof typeof CARD_VARIANT_CLASS_NAMES;
 

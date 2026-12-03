@@ -4,7 +4,7 @@
 export const MAX_REQUEST_BODY_BYTES = 10_240;
 
 /** 바이트 수가 한도를 넘는지 판정한다. */
-export function isBodyTooLarge(byteLength: number): boolean {
+function isBodyTooLarge(byteLength: number): boolean {
   return byteLength > MAX_REQUEST_BODY_BYTES;
 }
 

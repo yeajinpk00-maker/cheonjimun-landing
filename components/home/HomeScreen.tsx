@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SCREEN_PADDING_CLASS_NAME, SNAP_SCREEN_CLASS_NAMES } from "@/components/ui/screen-class-names";
 import { cn } from "@/lib/utils/cn";
 
-export const HOME_SCREEN_TONE_CLASS_NAMES = {
+const HOME_SCREEN_TONE_CLASS_NAMES = {
   soft: "bg-primary-soft",
   white: "bg-white",
   surface: "bg-surface",

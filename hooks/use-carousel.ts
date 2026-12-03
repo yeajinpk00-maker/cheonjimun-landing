@@ -1,9 +1,12 @@
-// 캐러셀 상태와 조작 — 현재 장, ←/→ 키, 스와이프, 장이 바뀔 때의 포커스 이동을 관리한다
+// 캐러셀 상태와 조작 — 현재 장, ←/→ 키, 스와이프, 장이 바뀔 때의 포커스 이동, 처음 한 번의 넘김 힌트를 관리한다
 // 장을 넘기면 포커스가 있던 요소(숨겨지는 장 안, 사라지는 화살표·칩)가 없어질 수 있어 포커스 이동까지 이 훅이 맡는다
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 
 // 세로 스크롤과 구분하기 위해 가로로 이만큼 이상 밀었을 때만 장을 넘긴다
 const SWIPE_THRESHOLD_PX = 48;
+
+// 장 트랙이 이만큼 보이면 "화면에 들어왔다"고 보고 넘김 힌트를 한 번 보여 준다
+const HINT_VISIBLE_RATIO = 0.5;
 
 type FocusTarget = "previous" | "next" | "slide" | "tab";
 
@@ -19,6 +22,9 @@ export function useCarousel(slideCount: number) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pendingFocusRef = useRef<FocusTarget | null>(null);
   const swipeStartXRef = useRef<number | null>(null);
+  // 넘김 힌트 — 트랙이 처음 화면에 들어오면 켜고, 그 전이든 도중이든 사용자가 먼저 조작하면 끈다(다시 켜지 않아 한 번뿐)
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const lastIndex = slideCount - 1;
 
@@ -31,6 +37,26 @@ export function useCarousel(slideCount: number) {
     if (target === "slide") slideRefs.current[activeIndex]?.focus();
     if (target === "tab") tabRefs.current[activeIndex]?.focus();
   }, [activeIndex]);
+
+  // use-is-in-view는 보일 때마다 값이 바뀌는 훅이라, 한 번 들어오면 관찰을 끝내는 이 용도에는 따로 관찰한다(SwipeCardList와 같은 방식).
+  // IntersectionObserver가 없는 환경(테스트 jsdom)은 힌트 없이 둔다
+  useEffect(() => {
+    const slides = slidesRef.current;
+    if (!slides || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: HINT_VISIBLE_RATIO },
+    );
+    observer.observe(slides);
+    return () => observer.disconnect();
+  }, []);
 
   /** 포커스가 있던 요소가 장이 바뀌며 사라지면 이어서 둘 곳을 고른다. 그대로 남는 요소면 옮기지 않는다 */
   function getFocusTargetAfterChange(nextIndex: number): FocusTarget | null {
@@ -47,6 +73,7 @@ export function useCarousel(slideCount: number) {
   }
 
   function goToSlide(nextIndex: number) {
+    setHasInteracted(true);
     if (nextIndex < 0 || nextIndex > lastIndex || nextIndex === activeIndex) return;
     pendingFocusRef.current = getFocusTargetAfterChange(nextIndex);
     setActiveIndex(nextIndex);
@@ -65,6 +92,8 @@ export function useCarousel(slideCount: number) {
 
   // 마우스 끌기는 글자 선택과 겹치므로 터치·펜만 스와이프로 본다
   function handleSlidesPointerDown(event: PointerEvent<HTMLElement>) {
+    // 장을 만지기 시작하면(넘기려는 중일 수 있음) 힌트를 멈춘다
+    setHasInteracted(true);
     swipeStartXRef.current = event.pointerType === "mouse" ? null : event.clientX;
   }
 
@@ -84,6 +113,7 @@ export function useCarousel(slideCount: number) {
     activeIndex,
     hasPrevious: activeIndex > 0,
     hasNext: activeIndex < lastIndex,
+    isPeekHintActive: hasEnteredView && !hasInteracted,
     goToSlide,
     slidesRef,
     slideRefs,

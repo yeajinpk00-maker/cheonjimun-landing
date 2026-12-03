@@ -2,7 +2,8 @@
 
 // 첫 화면 캐러셀 — 자동 넘김 없이 이전·다음 버튼, 점 버튼, 스와이프, ←/→ 키, 바로가기 칩으로 넘긴다 (STYLE_GUIDE 6장)
 // 장을 가로로 늘어놓은 트랙을 옮겨 옆으로 밀려 넘어가게 하고(350ms), 트랙 높이는 큰 장에 맞춰져 넘길 때 화면이 흔들리지 않는다.
-// 1024 미만은 점·바로가기 칩 대신 위 탭 2개로 장을 고르고, 다음 장 가장자리가 오른쪽에 보이며(peek) 처음 한 번 밀렸다 돌아오는 힌트를 준다.
+// 1024 미만은 점·바로가기 칩 대신 위 탭 2개로 장을 고르고, 다음 장 가장자리가 오른쪽에 보인다(peek).
+// 모든 폭에서 캐러셀이 처음 화면에 들어오면 한 번 트랙이 다음 장 쪽으로 24px 밀렸다 돌아오는 힌트를 준다(먼저 조작했으면 없음).
 // 안 보이는 장은 inert로 Tab·스크린리더에서 빼고, 바뀐 장은 숨김 aria-live 문구로 알린다. reduced-motion이면 전역 규칙이 즉시 전환한다
 import type { ReactNode } from "react";
 
@@ -50,6 +51,7 @@ export function HomeCarousel({ label, tabListLabel, slides, previousLabel, nextL
     activeIndex,
     hasPrevious,
     hasNext,
+    isPeekHintActive,
     goToSlide,
     slidesRef,
     slideRefs,
@@ -101,8 +103,9 @@ export function HomeCarousel({ label, tabListLabel, slides, previousLabel, nextL
             onPointerUp={handleSlidesPointerUp}
             onPointerCancel={handleSlidesPointerCancel}
             className={cn(
-              "flex touch-pan-y transition-transform duration-350 ease-out max-lg:gap-2 max-lg:motion-safe:animate-carousel-peek-hint max-md:pl-4 md:max-lg:pl-5",
+              "flex touch-pan-y transition-transform duration-350 ease-out max-lg:gap-2 max-md:pl-4 md:max-lg:pl-5",
               TRACK_OFFSET_CLASS_NAMES[activeIndex],
+              isPeekHintActive && "motion-safe:animate-carousel-peek-hint",
             )}
           >
             {slides.map((slide, index) => {

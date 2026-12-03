@@ -166,6 +166,11 @@ export const CHALLENGE_SLIDE = {
   },
   // 보상은 /event와 같은 데이터를 쓴다 (SPEC 4장, 예시)
   rewards: REWARD_MILESTONES,
+  // 1024 미만 좁은 띠 칸에서 긴 보상 이름을 나눌 지점(데스크톱은 한 줄)
+  rewardMobileLines: { "챌린지 한정 프로필 테두리": ["챌린지 한정", "프로필 테두리"] } as Record<
+    string,
+    readonly string[]
+  >,
   rewardNotice: "보상은 이벤트 예시예요.",
 };
 

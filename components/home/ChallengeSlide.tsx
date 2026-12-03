@@ -1,6 +1,7 @@
 // 첫 화면 2장 — 7일 발자국 챌린지. 태그·제목·설명·버튼·데모 안내 | 1~7일 보상 계단 + 응원 마스코트, 아래 보상 띠 (SPEC 5-1)
 // 보상은 /event와 같은 데이터(예시)
 import { REWARD_ICONS } from "@/components/event/reward-icons";
+import { MobileLines } from "@/components/home/MobileLines";
 import { RewardStairs } from "@/components/home/RewardStairs";
 import { SlideBand } from "@/components/home/SlideBand";
 import { SlideBandItem } from "@/components/home/SlideBandItem";
@@ -45,14 +46,19 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
           return (
             <SlideBandItem key={milestone.id} icon={<Icon className="size-8" />}>
               <p className="text-label text-primary">{milestone.title}</p>
-              {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고 */}
+              {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고.
+                  1024 미만은 긴 보상 이름을 정해 둔 지점에서 한 번 더 나눈다(rewardMobileLines) */}
               <p className="text-body font-bold text-ink">
-                {milestone.rewards.map((reward, index) => (
-                  <span key={reward} className="block">
-                    {reward}
-                    {index < milestone.rewards.length - 1 && " +"}
-                  </span>
-                ))}
+                {milestone.rewards.map((reward, index) => {
+                  const lines = CHALLENGE_SLIDE.rewardMobileLines[reward] ?? [reward];
+                  // "+"는 마지막 줄 끝에 붙여 혼자 다음 줄로 떨어지지 않게 한다
+                  const joiner = index < milestone.rewards.length - 1 ? " +" : "";
+                  return (
+                    <span key={reward} className="block">
+                      <MobileLines lines={[...lines.slice(0, -1), `${lines.at(-1)}${joiner}`]} />
+                    </span>
+                  );
+                })}
               </p>
             </SlideBandItem>
           );

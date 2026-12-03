@@ -398,6 +398,11 @@ export const APPLY_LEARNING = {
 
 /* 화면 5 — 천지문을 만든 기술 */
 
+// 설명이 줄 배열이면 1024 미만에서만 그 지점에서 줄을 나눈다(데스크톱은 한 문장)
+export type TechnologyAchievement = Omit<IconTextItem, "description"> & {
+  description: string | readonly string[];
+};
+
 export const TECHNOLOGY = {
   tag: "천지문을 만든 기술",
   titleLines: [{ id: "line-1", before: "시선추적 전문기업 ", highlight: "비주얼캠프" }] satisfies HighlightedLine[],
@@ -407,10 +412,10 @@ export const TECHNOLOGY = {
       id: "institutions",
       icon: "school",
       title: "1,500여 곳",
-      description: "문해력 솔루션 공급 교육기관 (초·중·고 500여 곳 포함)",
+      description: ["문해력 솔루션 공급 교육기관", "(초·중·고 500여 곳 포함)"],
     },
     { id: "award", icon: "medal", title: "최우수상", description: "MWC 2021 글로모어워즈 모바일 시선추적 상용화" },
-  ] satisfies IconTextItem[],
+  ] satisfies TechnologyAchievement[],
   // 비주얼캠프 실적이 천지문 실적처럼 보이지 않게 같은 화면에 붙인다 (SPEC 3장)
   // 1024 미만은 "실적이며," 뒤에서 줄을 나눈다(데스크톱은 이어서 한 문장).
   // 출처는 한 덩어리로 두어 좁은 화면(360)에서는 통째로 다음 줄로 넘어간다

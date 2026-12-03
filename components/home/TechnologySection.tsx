@@ -4,6 +4,7 @@ import { FinalCtaCard } from "@/components/home/FinalCtaCard";
 import { HOME_ICONS } from "@/components/home/home-icons";
 import { HomeScreen, SCREEN_STACK_CLASS_NAME } from "@/components/home/HomeScreen";
 import { ScreenHeading } from "@/components/home/ScreenHeading";
+import { MobileLines } from "@/components/ui/MobileLines";
 import { TECHNOLOGY } from "@/content/home";
 
 const TECHNOLOGY_TITLE_ID = "home-technology-title";
@@ -31,7 +32,13 @@ export function TechnologySection() {
                   <Icon className="size-8 shrink-0 text-primary-soft" />
                   <div className="flex flex-col gap-1 md:gap-2">
                     <p className="text-title-1 text-white">{achievement.title}</p>
-                    <p className="text-body text-primary-soft">{achievement.description}</p>
+                    <p className="text-body text-primary-soft">
+                      {typeof achievement.description === "string" ? (
+                        achievement.description
+                      ) : (
+                        <MobileLines lines={achievement.description} />
+                      )}
+                    </p>
                   </div>
                 </li>
               );

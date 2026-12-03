@@ -22,7 +22,10 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
     <div className="flex h-full flex-col gap-6 max-md:gap-3 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
       <div className="grid flex-1 items-center gap-8 max-md:gap-3 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center max-md:gap-2 lg:order-last lg:items-start lg:text-left screen-shorter:gap-3">
-          <Pill variant="white">{tag}</Pill>
+          {/* 1024 미만은 위 탭 알약과 모양이 겹치지 않게 알약 배경 없이 제목 위 작은 primary 글자(caption 굵게)로 둔다 */}
+          <Pill variant="white" className="max-lg:bg-transparent max-lg:p-0 max-lg:text-caption max-lg:font-bold">
+            {tag}
+          </Pill>
           {/* 가장 낮은 화면에서는 좁은 글 칸에서 세 줄로 넘치지 않게 한 단계 작은 글자로 둔다 */}
           <h1 id={titleId} className="text-display text-ink max-md:text-title-1 screen-shorter:text-title-1">
             <HighlightedLines lines={titleLines} />

@@ -28,11 +28,20 @@ type PillProps = {
   children: ReactNode;
   variant?: PillVariant;
   size?: PillSize;
+  // 특정 화면 폭에서만 모양을 바꿀 때(예: 1024 미만은 알약 없이 글자만)
+  className?: string;
 };
 
-export function Pill({ children, variant = "soft", size = "default" }: PillProps) {
+export function Pill({ children, variant = "soft", size = "default", className }: PillProps) {
   return (
-    <span className={cn("inline-flex rounded-full", PILL_SIZE_CLASS_NAMES[size], PILL_VARIANT_CLASS_NAMES[variant])}>
+    <span
+      className={cn(
+        "inline-flex rounded-full",
+        PILL_SIZE_CLASS_NAMES[size],
+        PILL_VARIANT_CLASS_NAMES[variant],
+        className,
+      )}
+    >
       {children}
     </span>
   );

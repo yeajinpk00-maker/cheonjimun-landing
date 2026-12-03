@@ -56,6 +56,14 @@ export type IconTextItem = {
   description: string;
 };
 
+// 수치 출처 — ⓘ 말풍선(SourceInfo)에 "출처: 매체 — 기사 제목 (날짜)"로 보인다. 기사 주소가 있으면 제목이 새 탭 링크
+export type SourceReference = {
+  outlet: string;
+  title?: string;
+  date?: string;
+  href?: string;
+};
+
 // 첫 화면 1장 수치 — 1024 미만 작은 카드에는 설명 대신 짧은 보조 글(mobileDescription)을 쓴다
 export type SlideStat = IconTextItem & {
   mobileDescription: string;
@@ -147,7 +155,17 @@ export const SERVICE_SLIDE = {
       mobileDescription: "인문~융합",
     },
   ] satisfies SlideStat[],
-  source: "출처: 벤처스퀘어, 2026.10.15 출시 보도",
+  // 수치 띠·카드 오른쪽 아래 작은 글 + ⓘ. 출처는 말풍선 안에 둔다 (SPEC 3장)
+  source: {
+    label: "2026.10 출시 기준",
+    buttonLabel: "수치 출처 보기",
+    reference: {
+      outlet: "전자신문",
+      title: "비주얼캠프, 시선추적 기반 수능 국어 비문학 학습 앱 '천지문' 정식 출시",
+      date: "2026.10.20",
+      href: "https://www.etnews.com/20261020000333",
+    } satisfies SourceReference,
+  },
 };
 
 // 보상 계단의 보상 날 아래 [보상 아이콘 + "획득!"]. 보상 날·아이콘은 REWARD_MILESTONES에서 가져와, 아래 띠와 같은 아이콘이다.
@@ -435,12 +453,13 @@ export const TECHNOLOGY = {
     { id: "award", icon: "medal", title: "최우수상", description: "MWC 2021 글로모어워즈 모바일 시선추적 상용화" },
   ] satisfies TechnologyAchievement[],
   // 비주얼캠프 실적이 천지문 실적처럼 보이지 않게 같은 화면에 붙인다 (SPEC 3장)
-  // 1024 미만은 "실적이며," 뒤에서 줄을 나눈다(데스크톱은 이어서 한 문장).
-  // 출처는 한 덩어리로 두어 좁은 화면(360)에서는 통째로 다음 줄로 넘어간다
+  // 1024 미만은 "실적이며," 뒤에서 줄을 나눈다(데스크톱은 이어서 한 문장). 출처는 끝의 ⓘ 말풍선 안
   notice: {
     firstLine: "비주얼캠프 문해력 솔루션 전체 실적이며,",
     rest: "천지문 이용자·성적 개선 인원과는 다릅니다.",
-    source: "출처: 동행일보, ITWorld",
+    sourceButtonLabel: "실적 출처 보기",
+    // 기사 주소가 확인되지 않아 매체명만 둔다
+    source: { outlet: "동행일보, ITWorld" } satisfies SourceReference,
   },
 };
 

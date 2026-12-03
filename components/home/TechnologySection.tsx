@@ -5,6 +5,7 @@ import { HOME_ICONS } from "@/components/home/home-icons";
 import { HomeScreen, SCREEN_STACK_CLASS_NAME } from "@/components/home/HomeScreen";
 import { ScreenHeading } from "@/components/home/ScreenHeading";
 import { MobileLines } from "@/components/ui/MobileLines";
+import { SourceInfo } from "@/components/ui/SourceInfo";
 import { TECHNOLOGY } from "@/content/home";
 
 const TECHNOLOGY_TITLE_ID = "home-technology-title";
@@ -46,7 +47,13 @@ export function TechnologySection() {
           </ul>
           <p className="text-center text-caption text-primary-soft">
             <span className="max-lg:block">{TECHNOLOGY.notice.firstLine}</span> {TECHNOLOGY.notice.rest}{" "}
-            <span className="max-lg:inline-block">{TECHNOLOGY.notice.source}</span>
+            {/* 출처는 안내 끝 ⓘ 말풍선 안(어두운 배경용 색). 줄 위에 맞추고 2 내려 글 줄 높이(18/20)를 늘리지 않으면서 글과 세로 가운데를 맞춘다 */}
+            <SourceInfo
+              buttonLabel={TECHNOLOGY.notice.sourceButtonLabel}
+              source={TECHNOLOGY.notice.source}
+              tone="dark"
+              className="mt-0.5 align-top"
+            />
           </p>
         </div>
         <FinalCtaCard />

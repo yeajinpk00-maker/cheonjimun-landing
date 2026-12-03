@@ -9,6 +9,7 @@ import { SlideBandItem } from "@/components/home/SlideBandItem";
 import { TextLines } from "@/components/home/TextLines";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Pill } from "@/components/ui/Pill";
+import { SourceInfo } from "@/components/ui/SourceInfo";
 import { SERVICE_SLIDE } from "@/content/home";
 
 type ServiceSlideProps = {
@@ -67,7 +68,9 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
         </div>
         <ReadingCharacterArt />
       </div>
-      <SlideBand note={source}>
+      <SlideBand
+        source={<SourceInfo label={source.label} buttonLabel={source.buttonLabel} source={source.reference} />}
+      >
         {stats.map((stat) => {
           const Icon = HOME_ICONS[stat.icon];
           return (

@@ -33,12 +33,15 @@ export function EventHeroSection() {
             </h1>
             {/* 연보라 배경 위라 보조 문구도 ink로 쓴다 (STYLE_GUIDE 2장) */}
             <p className="text-body-lg text-ink">{EVENT_HERO.description}</p>
-            {/* 대상·기간 — 위 태그와 같은 흰 알약으로 한 줄에 나란히, 좁으면 줄바꿈 */}
+            {/* 대상·기간 — 위 태그와 같은 흰 알약으로 한 줄에 나란히, 좁으면 줄바꿈.
+                알약 안은 "대상 | 중1~고3" — 구분선은 연한 primary 세로선(장식), 화면 낭독기에는 사이 공백으로 읽힌다 */}
             <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
               {EVENT_HERO.summary.map((item) => (
                 <li key={item.term}>
                   <Pill variant="white">
-                    {item.term} {item.value}
+                    {item.term}{" "}
+                    <span aria-hidden="true" className="mx-2 h-3 w-0.5 self-center rounded-full bg-primary/30" />
+                    {item.value}
                   </Pill>
                 </li>
               ))}

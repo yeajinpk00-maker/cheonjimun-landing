@@ -1,6 +1,7 @@
 // `/` 화면 제목 블록 — 태그 pill + h2(강조 포함) + 설명(선택), 가운데 정렬. 글자색은 화면 배경(tone)에 맞춘다
 import { HighlightedLines } from "@/components/home/HighlightedLines";
 import type { HomeScreenTone } from "@/components/home/HomeScreen";
+import { MobileLines } from "@/components/ui/MobileLines";
 import { Pill } from "@/components/ui/Pill";
 import type { HighlightedLine } from "@/content/home";
 import { cn } from "@/lib/utils/cn";
@@ -18,7 +19,8 @@ type ScreenHeadingProps = {
   tag: string;
   titleLines: readonly HighlightedLine[];
   tone: HomeScreenTone;
-  description?: string;
+  // 줄 배열이면 1024 미만에서만 그 지점에서 줄을 나눈다(데스크톱은 한 문장)
+  description?: string | readonly string[];
 };
 
 export function ScreenHeading({ titleId, tag, titleLines, tone, description }: ScreenHeadingProps) {
@@ -30,7 +32,11 @@ export function ScreenHeading({ titleId, tag, titleLines, tone, description }: S
       <h2 id={titleId} className={cn("text-title-1 screen-shorter:text-title-2", styles.title)}>
         <HighlightedLines lines={titleLines} highlightClassName={styles.highlight} />
       </h2>
-      {description && <p className={cn("text-body-lg", styles.description)}>{description}</p>}
+      {description && (
+        <p className={cn("text-body-lg", styles.description)}>
+          {typeof description === "string" ? description : <MobileLines lines={description} />}
+        </p>
+      )}
     </div>
   );
 }

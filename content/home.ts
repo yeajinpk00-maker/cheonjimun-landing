@@ -281,7 +281,8 @@ export const EYE_TRACKING = {
   titleLines: [
     { id: "line-1", before: "별도 장비 없이, ", highlight: "휴대폰 전면 카메라", after: "로" },
   ] satisfies HighlightedLine[],
-  description: "지문을 읽는 동안 시선이 머문 위치와 시간, 다시 읽은 구간을 문단 단위로 기록해요.",
+  // 1024 미만은 줄마다 나눠 보여 준다(데스크톱은 한 문장)
+  description: ["지문을 읽는 동안 시선이 머문 위치와 시간,", "다시 읽은 구간을 문단 단위로 기록해요."],
   steps: [
     {
       id: "eye-contact",

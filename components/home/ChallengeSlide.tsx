@@ -1,7 +1,7 @@
 // 첫 화면 2장 — 7일 발자국 챌린지. 태그·제목·설명·버튼·데모 안내 | 1~7일 보상 계단 + 응원 마스코트, 아래 보상 띠 (SPEC 5-1)
 // 보상은 /event와 같은 데이터(예시)
 import { REWARD_ICONS } from "@/components/event/reward-icons";
-import { MobileLines } from "@/components/home/MobileLines";
+import { MobileLines } from "@/components/ui/MobileLines";
 import { RewardStairs } from "@/components/home/RewardStairs";
 import { SlideBand } from "@/components/home/SlideBand";
 import { SlideBandItem } from "@/components/home/SlideBandItem";

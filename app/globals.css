@@ -123,6 +123,23 @@
   }
 }
 
+/* `/` 첫 화면 캐러셀(1024 미만) 넘김 힌트 — 처음 화면에 들어올 때 한 번만 장 트랙이 왼쪽으로 24px 밀렸다 돌아와
+   오른쪽 다음 장을 넘길 수 있음을 알린다 (STYLE_GUIDE 7장 예외: 1회만, 동작 줄이기 설정이면 움직이지 않음).
+   트랙 위치는 translate 속성이라 이 transform과 겹치지 않는다 */
+@theme {
+  --animate-carousel-peek-hint: carousel-peek-hint 0.8s ease-in-out 0.6s 1;
+
+  @keyframes carousel-peek-hint {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-24px);
+    }
+  }
+}
+
 /* 가로 넘김 목록의 스크롤 막대 숨김 — 넘길 수 있다는 것은 다음 카드가 살짝 보이는 것과 점·안내 문구로 알린다 */
 @utility scrollbar-none {
   scrollbar-width: none;
@@ -160,6 +177,33 @@
 
 /* `/event` 신청을 마친 상태 — 완료 카드에 캐릭터가 있어 왼쪽 마스코트를 숨길 때 쓴다(폼 상태를 끌어올리지 않고 표시만 바꾼다) */
 @custom-variant apply-success (&:where([data-apply-screen]:has([data-application-status="success"]) *));
+
+/*
+ * `/` 첫 화면 캐러셀(1024 미만) — 다음 장 가장자리가 오른쪽에 20 보이게(peek) 장 폭을 줄인다 (STYLE_GUIDE 6장).
+ * 트랙 왼쪽 여백 16(768 이상 20) + 장 왼쪽 여백 4 = 페이지 여백 20(24), 장 사이 8.
+ * 장 폭 = 트랙 안쪽 폭 − 28 → 다음 장 내용이 화면 오른쪽 끝에서 20 보인다.
+ * 2장으로 넘길 때 트랙 이동 = 장 폭 + 사이 8 = 트랙 폭 − 36(768 이상 − 40)
+ */
+@utility w-carousel-peek {
+  width: calc(100% - 28px);
+}
+
+@utility translate-carousel-peek-second {
+  translate: calc(-100% + 36px) 0;
+
+  @variant md {
+    translate: calc(-100% + 40px) 0;
+  }
+}
+
+/* 그림을 통째로 줄인다(글자·여백·테두리 비율 유지, 배치 크기도 함께 줄어든다) — 첫 화면(768 미만)의 리포트 휴대폰·보상 계단 */
+@utility zoom-65 {
+  zoom: 0.65;
+}
+
+@utility zoom-80 {
+  zoom: 0.8;
+}
 
 /* 모바일 플로팅 버튼·끌어서 닫기 영역 — 화면 아래 여백 16 + 기기 아래 안전 영역(홈 표시줄 등) */
 @utility bottom-safe-4 {

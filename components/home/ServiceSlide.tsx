@@ -1,5 +1,6 @@
 // 첫 화면 1장 — 서비스 소개. 태그·H1(페이지 유일)·설명·버튼 | 캐릭터 그림, 아래 수치 띠 + 출처 (SPEC 5-1)
-// 모바일은 글 → 그림 순서, 데스크톱은 그림 | 글 2열
+// 모바일은 글 → 그림 순서, 데스크톱은 그림 | 글 2열.
+// 768 미만은 첫 화면이 한 화면(헤더 아래)에 들어오게 글자 한 단계 작게, 버튼 한 줄, "학습 방법 살펴보기" 숨김, 간격·띠를 줄인다
 import { HighlightedLines } from "@/components/home/HighlightedLines";
 import { HOME_ICONS } from "@/components/home/home-icons";
 import { ReadingCharacterArt } from "@/components/home/ReadingCharacterArt";
@@ -18,28 +19,41 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
   const { tag, titleLines, descriptionLines, primaryCta, secondaryCta, moreLink, stats, source } = SERVICE_SLIDE;
 
   return (
-    <div className="flex h-full flex-col gap-6 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
-      <div className="grid flex-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center lg:order-last lg:items-start lg:text-left screen-shorter:gap-3">
+    <div className="flex h-full flex-col gap-6 max-md:gap-3 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
+      <div className="grid flex-1 items-center gap-8 max-md:gap-3 lg:grid-cols-2 lg:gap-12">
+        <div className="flex flex-col items-center gap-4 text-center max-md:gap-2 lg:order-last lg:items-start lg:text-left screen-shorter:gap-3">
           <Pill variant="white">{tag}</Pill>
           {/* 가장 낮은 화면에서는 좁은 글 칸에서 세 줄로 넘치지 않게 한 단계 작은 글자로 둔다 */}
-          <h1 id={titleId} className="text-display text-ink screen-shorter:text-title-1">
+          <h1 id={titleId} className="text-display text-ink max-md:text-title-1 screen-shorter:text-title-1">
             <HighlightedLines lines={titleLines} />
           </h1>
           {/* 연보라 배경 위라 보조 문구도 ink로 쓴다 (STYLE_GUIDE 2장) */}
-          <p className="text-body-lg text-ink">
+          <p className="text-body-lg text-ink max-md:text-body">
             <TextLines lines={descriptionLines} />
           </p>
-          <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row">
-            <ButtonLink href={primaryCta.href} shape="pill" isExternal>
+          {/* 768 미만은 두 버튼을 한 줄에 나란히(높이 44, 글자 label, 화살표 숨김) */}
+          <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 md:w-auto md:flex-row">
+            <ButtonLink
+              href={primaryCta.href}
+              shape="pill"
+              isExternal
+              className="max-md:h-11 max-md:min-w-0 max-md:flex-auto max-md:px-2 max-md:text-label"
+            >
               {primaryCta.label}
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="max-md:hidden">
+                →
+              </span>
             </ButtonLink>
-            <ButtonLink href={secondaryCta.href} variant="outline" shape="pill">
+            <ButtonLink
+              href={secondaryCta.href}
+              variant="outline"
+              shape="pill"
+              className="max-md:h-11 max-md:min-w-0 max-md:flex-auto max-md:px-2 max-md:text-label"
+            >
               {secondaryCta.label}
             </ButtonLink>
           </div>
-          <a href={moreLink.href} className="text-body font-bold text-primary hover:underline">
+          <a href={moreLink.href} className="text-body font-bold text-primary hover:underline max-md:hidden">
             {moreLink.label} <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -50,7 +64,7 @@ export function ServiceSlide({ titleId }: ServiceSlideProps) {
           const Icon = HOME_ICONS[stat.icon];
           return (
             <SlideBandItem key={stat.id} icon={<Icon className="size-8" />}>
-              <p className="text-title-2 text-ink">{stat.title}</p>
+              <p className="text-title-2 text-ink max-md:text-label">{stat.title}</p>
               <p className="text-caption text-ink-sub">{stat.description}</p>
             </SlideBandItem>
           );

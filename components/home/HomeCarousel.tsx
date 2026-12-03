@@ -2,17 +2,22 @@
 
 // 첫 화면 캐러셀 — 자동 넘김 없이 이전·다음 버튼, 점 버튼, 스와이프, ←/→ 키, 바로가기 칩으로 넘긴다 (STYLE_GUIDE 6장)
 // 장을 가로로 늘어놓은 트랙을 옮겨 옆으로 밀려 넘어가게 하고(350ms), 트랙 높이는 큰 장에 맞춰져 넘길 때 화면이 흔들리지 않는다.
+// 1024 미만은 점·바로가기 칩 대신 위 탭 2개로 장을 고르고, 다음 장 가장자리가 오른쪽에 보이며(peek) 처음 한 번 밀렸다 돌아오는 힌트를 준다.
 // 안 보이는 장은 inert로 Tab·스크린리더에서 빼고, 바뀐 장은 숨김 aria-live 문구로 알린다. reduced-motion이면 전역 규칙이 즉시 전환한다
 import type { ReactNode } from "react";
 
 import { CarouselArrowButton } from "@/components/home/CarouselArrowButton";
 import { CarouselControls } from "@/components/home/CarouselControls";
+import { CarouselTabs } from "@/components/home/CarouselTabs";
 import { useCarousel } from "@/hooks/use-carousel";
 import { cn } from "@/lib/utils/cn";
 
 export type CarouselSlide = {
   id: string;
   name: string;
+  // 1024 미만 탭 이름과 장식 아이콘
+  tabLabel: string;
+  tabIcon?: ReactNode;
   content: ReactNode;
 };
 
@@ -23,6 +28,7 @@ type CarouselShortcut = {
 
 type HomeCarouselProps = {
   label: string;
+  tabListLabel: string;
   slides: readonly CarouselSlide[];
   previousLabel: string;
   nextLabel: string;
@@ -30,10 +36,16 @@ type HomeCarouselProps = {
   shortcut?: CarouselShortcut;
 };
 
-// 인라인 style 없이 트랙 위치를 정하려고 장 순서마다 이동 클래스를 둔다(첫 화면은 2장)
-const TRACK_OFFSET_CLASS_NAMES = ["translate-x-0", "-translate-x-full"];
+// 인라인 style 없이 트랙 위치를 정하려고 장 순서마다 이동 클래스를 둔다(첫 화면은 2장).
+// 1024 미만은 장 폭이 줄어(peek) 2장 이동 거리도 그만큼 짧다(globals.css translate-carousel-peek-second)
+/** 탭의 aria-controls가 가리킬 장 요소 id */
+function getSlideElementId(slideId: string): string {
+  return `home-carousel-slide-${slideId}`;
+}
 
-export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut }: HomeCarouselProps) {
+const TRACK_OFFSET_CLASS_NAMES = ["translate-x-0", "-translate-x-full max-lg:translate-carousel-peek-second"];
+
+export function HomeCarousel({ label, tabListLabel, slides, previousLabel, nextLabel, shortcut }: HomeCarouselProps) {
   const {
     activeIndex,
     hasPrevious,
@@ -44,6 +56,7 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
     previousButtonRef,
     nextButtonRef,
     shortcutButtonRef,
+    tabRefs,
     handleCarouselKeyDown,
     handleSlidesPointerDown,
     handleSlidesPointerUp,
@@ -58,8 +71,20 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
       aria-roledescription="carousel"
       aria-label={label}
       onKeyDown={handleCarouselKeyDown}
-      className="flex flex-col gap-4 lg:gap-6 screen-short:gap-4 screen-shorter:gap-2"
+      className="flex flex-col gap-4 max-md:gap-2 lg:gap-6 screen-short:gap-4 screen-shorter:gap-2"
     >
+      <CarouselTabs
+        label={tabListLabel}
+        tabs={slides.map((slide) => ({
+          id: slide.id,
+          label: slide.tabLabel,
+          icon: slide.tabIcon,
+          panelId: getSlideElementId(slide.id),
+        }))}
+        activeIndex={activeIndex}
+        onTabSelect={goToSlide}
+        tabRefs={tabRefs}
+      />
       <div className="relative">
         {/* 옆 장은 가로로만 잘라 숨긴다(overflow-x: clip이라 띠 그림자·배지는 위아래로 잘리지 않는다).
             1024 미만은 자르는 칸을 페이지 좌우 여백(20, 768 이상 24)까지 넓히고 장 안쪽에 같은 여백을 둔다 —
@@ -68,15 +93,15 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
             좌우 여백(64)은 양옆 화살표 자리라 내용과 겹치지 않는다 */}
         <div className="-mx-5 overflow-x-clip md:-mx-6 lg:mx-16">
           {/* touch-pan-y: 세로 스크롤은 브라우저에 맡기고 가로 밀기만 포인터 이벤트로 받는다.
-              1024 미만은 지금 장의 높이만 차지한다(옆 장은 높이 0, 내용은 옆으로 밀려 잘려 보이지 않음) —
-              짧은 2장 아래에 1장 높이만큼 빈 칸이 생기지 않게 */}
+              1024 미만은 트랙 왼쪽 여백 16(768 이상 20) + 장 사이 8, 장 왼쪽 여백 4로 내용이 페이지 여백에 맞고,
+              장 폭을 줄여 다음 장 가장자리가 오른쪽에 보인다. 두 장 높이는 같다(큰 장 기준) */}
           <div
             ref={slidesRef}
             onPointerDown={handleSlidesPointerDown}
             onPointerUp={handleSlidesPointerUp}
             onPointerCancel={handleSlidesPointerCancel}
             className={cn(
-              "flex touch-pan-y transition-transform duration-350 ease-out max-lg:items-start",
+              "flex touch-pan-y transition-transform duration-350 ease-out max-lg:gap-2 max-lg:motion-safe:animate-carousel-peek-hint max-md:pl-4 md:max-lg:pl-5",
               TRACK_OFFSET_CLASS_NAMES[activeIndex],
             )}
           >
@@ -85,6 +110,7 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
               return (
                 <div
                   key={slide.id}
+                  id={getSlideElementId(slide.id)}
                   ref={(element) => {
                     slideRefs.current[index] = element;
                   }}
@@ -94,10 +120,7 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
                   aria-hidden={isActive ? undefined : true}
                   inert={!isActive}
                   tabIndex={-1}
-                  className={cn(
-                    "w-full shrink-0 rounded-xl px-5 focus-visible:-outline-offset-2 md:px-6 lg:px-1",
-                    !isActive && "max-lg:h-0",
-                  )}
+                  className="w-full shrink-0 rounded-xl focus-visible:-outline-offset-2 max-lg:w-carousel-peek max-lg:pl-1 lg:px-1"
                 >
                   {slide.content}
                 </div>
@@ -124,6 +147,7 @@ export function HomeCarousel({ label, slides, previousLabel, nextLabel, shortcut
         )}
       </div>
 
+      {/* 1024 미만은 위 탭이 같은 일을 해 점·바로가기 칩을 숨긴다 */}
       <CarouselControls
         slideNames={slides.map((slide) => slide.name)}
         activeIndex={activeIndex}

@@ -5,7 +5,7 @@ import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } fr
 // 세로 스크롤과 구분하기 위해 가로로 이만큼 이상 밀었을 때만 장을 넘긴다
 const SWIPE_THRESHOLD_PX = 48;
 
-type FocusTarget = "previous" | "next" | "slide";
+type FocusTarget = "previous" | "next" | "slide" | "tab";
 
 /** 장 수를 받아 현재 장과 조작 핸들러, 포커스 이동에 쓰는 요소 ref를 돌려준다 */
 export function useCarousel(slideCount: number) {
@@ -15,6 +15,8 @@ export function useCarousel(slideCount: number) {
   const previousButtonRef = useRef<HTMLButtonElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const shortcutButtonRef = useRef<HTMLButtonElement>(null);
+  // 1024 미만 장 탭(CarouselTabs). ←/→로 넘기면 포커스를 새 장의 탭으로 옮긴다
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pendingFocusRef = useRef<FocusTarget | null>(null);
   const swipeStartXRef = useRef<number | null>(null);
 
@@ -27,11 +29,15 @@ export function useCarousel(slideCount: number) {
     if (target === "previous") previousButtonRef.current?.focus();
     if (target === "next") nextButtonRef.current?.focus();
     if (target === "slide") slideRefs.current[activeIndex]?.focus();
+    if (target === "tab") tabRefs.current[activeIndex]?.focus();
   }, [activeIndex]);
 
   /** 포커스가 있던 요소가 장이 바뀌며 사라지면 이어서 둘 곳을 고른다. 그대로 남는 요소면 옮기지 않는다 */
   function getFocusTargetAfterChange(nextIndex: number): FocusTarget | null {
     const focusedElement = document.activeElement;
+    if (tabRefs.current.some((tab) => tab !== null && tab === focusedElement)) {
+      return "tab";
+    }
     if (slidesRef.current?.contains(focusedElement) || focusedElement === shortcutButtonRef.current) {
       return "slide";
     }
@@ -84,6 +90,7 @@ export function useCarousel(slideCount: number) {
     previousButtonRef,
     nextButtonRef,
     shortcutButtonRef,
+    tabRefs,
     handleCarouselKeyDown,
     handleSlidesPointerDown,
     handleSlidesPointerUp,

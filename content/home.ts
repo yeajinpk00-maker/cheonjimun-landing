@@ -84,9 +84,13 @@ export const HOME_CAROUSEL = {
   nextLabel: "다음 장 보기",
   // 1장에서 2장(챌린지)으로 바로 넘기는 칩. 화살표(→)는 장식이라 컴포넌트에서 aria-hidden으로 붙인다
   shortcutLabel: "진행 중: 7일 발자국 챌린지",
+  // 1024 미만 장 위 탭 목록 이름(화면 낭독기)
+  tabListLabel: "첫 화면 장 고르기",
 };
 
 export const SERVICE_SLIDE = {
+  // 1024 미만 장 위 탭 이름
+  tabLabel: "서비스 소개",
   id: "service",
   name: "서비스 소개",
   tag: "수능 국어 비문학 · 시선추적 학습",
@@ -152,6 +156,8 @@ const REWARD_STAIR_STEPS: RewardStairStep[] = Array.from({ length: FOOTPRINT_DAY
 
 export const CHALLENGE_SLIDE = {
   id: "challenge",
+  // 1024 미만 장 위 탭 이름(앞에 선물 아이콘)
+  tabLabel: "진행 중 이벤트",
   name: EVENT_HERO.title,
   tag: "진행 중인 이벤트 · 하루 한 지문",
   title: EVENT_HERO.title,

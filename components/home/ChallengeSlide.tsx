@@ -17,26 +17,37 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
   const { tag, title, description, primaryCta, secondaryCta, demoNotice } = CHALLENGE_SLIDE;
 
   return (
-    <div className="flex h-full flex-col gap-6 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
+    <div className="flex h-full flex-col gap-6 max-md:gap-3 lg:gap-8 screen-short:gap-6 screen-shorter:gap-4">
       {/* 모바일은 글 → 계단 → 띠를 위에서부터 붙여 놓는다(1장과 같이 위에서 시작, 남는 높이는 장 아래로).
-          데스크톱은 글 | 계단 2열이 남은 높이를 채운다 */}
-      <div className="grid items-center gap-8 lg:flex-1 lg:grid-cols-2 lg:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left screen-shorter:gap-3">
+          데스크톱은 글 | 계단 2열이 남은 높이를 채운다. 768 미만은 1장과 같은 기준으로 글자·버튼·간격을 줄인다 */}
+      <div className="grid items-center gap-8 max-md:gap-3 lg:flex-1 lg:grid-cols-2 lg:gap-12">
+        <div className="flex flex-col items-center gap-4 text-center max-md:gap-2 lg:items-start lg:text-left screen-shorter:gap-3">
           <Pill variant="white">{tag}</Pill>
-          <h2 id={titleId} className="text-display text-ink">
+          <h2 id={titleId} className="text-display text-ink max-md:text-title-1">
             {title}
           </h2>
-          <p className="text-body-lg text-ink">{description}</p>
-          <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row">
-            <ButtonLink href={primaryCta.href} shape="pill">
+          <p className="text-body-lg text-ink max-md:text-body">{description}</p>
+          <div className="flex w-full flex-col gap-3 pt-2 max-md:flex-row max-md:gap-2 max-md:pt-1 md:w-auto md:flex-row">
+            <ButtonLink
+              href={primaryCta.href}
+              shape="pill"
+              className="max-md:h-11 max-md:min-w-0 max-md:flex-auto max-md:px-2 max-md:text-label"
+            >
               {primaryCta.label}
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="max-md:hidden">
+                →
+              </span>
             </ButtonLink>
-            <ButtonLink href={secondaryCta.href} variant="outline" shape="pill">
+            <ButtonLink
+              href={secondaryCta.href}
+              variant="outline"
+              shape="pill"
+              className="max-md:h-11 max-md:min-w-0 max-md:flex-auto max-md:px-2 max-md:text-label"
+            >
               {secondaryCta.label}
             </ButtonLink>
           </div>
-          <p className="text-body text-ink">{demoNotice}</p>
+          <p className="text-body text-ink max-md:text-caption">{demoNotice}</p>
         </div>
         <RewardStairs />
       </div>
@@ -48,7 +59,7 @@ export function ChallengeSlide({ titleId }: ChallengeSlideProps) {
               <p className="text-label text-primary">{milestone.title}</p>
               {/* 보상이 여럿이면 보상마다 줄을 나눈다 — 줄바꿈된 글 상자는 줄어들지 않아, 칸 묶음 폭을 실제 글 폭에 맞추려고.
                   1024 미만은 긴 보상 이름을 정해 둔 지점에서 한 번 더 나눈다(rewardMobileLines) */}
-              <p className="text-body font-bold text-ink">
+              <p className="text-body font-bold text-ink max-md:text-label">
                 {milestone.rewards.map((reward, index) => {
                   const mobileLines = CHALLENGE_SLIDE.rewardMobileLines[reward];
                   const joiner = index < milestone.rewards.length - 1 ? " +" : null;

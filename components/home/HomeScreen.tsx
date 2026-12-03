@@ -18,14 +18,21 @@ export type HomeScreenTone = keyof typeof HOME_SCREEN_TONE_CLASS_NAMES;
 /** 화면 안 블록(제목·본문·안내)을 세로로 쌓는 간격. 낮은 화면일수록 줄인다 */
 export const SCREEN_STACK_CLASS_NAME = "flex flex-col gap-8 lg:gap-10 screen-short:gap-6 screen-shorter:gap-4";
 
+// compactOnMobile: 768 미만 위아래 여백을 12로 줄인다(첫 화면을 한 화면에 담기)
+const HOME_SCREEN_PADDING_CLASS_NAMES = {
+  default: SCREEN_PADDING_CLASS_NAME,
+  compactOnMobile: "py-3 md:py-16 lg:py-10 screen-short:py-6 screen-shorter:py-4",
+} as const;
+
 type HomeScreenProps = {
   titleId: string;
   tone: HomeScreenTone;
+  padding?: keyof typeof HOME_SCREEN_PADDING_CLASS_NAMES;
   children: ReactNode;
   id?: string;
 };
 
-export function HomeScreen({ titleId, tone, children, id }: HomeScreenProps) {
+export function HomeScreen({ titleId, tone, children, id, padding = "default" }: HomeScreenProps) {
   return (
     <section
       id={id}
@@ -33,7 +40,7 @@ export function HomeScreen({ titleId, tone, children, id }: HomeScreenProps) {
       data-snap-screen
       className={cn(
         "flex flex-col justify-center",
-        SCREEN_PADDING_CLASS_NAME,
+        HOME_SCREEN_PADDING_CLASS_NAMES[padding],
         SNAP_SCREEN_CLASS_NAMES.fixed,
         HOME_SCREEN_TONE_CLASS_NAMES[tone],
       )}

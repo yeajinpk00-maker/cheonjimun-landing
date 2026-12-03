@@ -9,10 +9,11 @@ type SlideBandProps = {
 
 export function SlideBand({ children, note }: SlideBandProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 max-md:gap-1">
       {/* 모바일은 같은 폭 3칸. 1024 이상은 묶음을 글자 폭대로 두고 양 끝 여백을 같게(px-8) 사이를 고르게 벌린다(justify-between).
           세로선도 같은 줄의 항목이라 두 묶음 사이 정중앙에 온다 */}
-      <ul className="grid grid-cols-3 rounded-xl bg-white py-4 shadow-card lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-5 screen-shorter:py-3">
+      {/* 768 미만은 첫 화면을 한 화면에 담으려고 위아래 여백을 8로 줄인다 */}
+      <ul className="grid grid-cols-3 rounded-xl bg-white py-4 shadow-card max-md:py-2 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-5 screen-shorter:py-3">
         {Children.map(children, (child, index) => (
           <>
             {index > 0 && (

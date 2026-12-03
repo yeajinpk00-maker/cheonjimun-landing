@@ -26,7 +26,8 @@ export function RewardStairs() {
   return (
     // 마스코트는 계단 왼쪽 위 빈 삼각형(1~3번 원 위)에 둔다 — 옆에 두면 원을 키울 폭이 없다.
     // 위 여백(pt) = 마스코트 높이 − 3번 원 선물 배지 위 끝까지 높이라, 마스코트가 원·배지에 닿지 않는다
-    <div role="img" aria-label={label} className="relative mx-auto w-fit pt-7 lg:pt-14">
+    // 768 미만은 첫 화면을 한 화면에 담으려고 계단·마스코트를 통째로 80%로 줄인다(zoom — 배치 크기도 함께 줄어든다)
+    <div role="img" aria-label={label} className="relative mx-auto w-fit pt-7 max-md:zoom-80 lg:pt-14">
       <CheerMascot className="absolute top-0 left-0 h-25 w-23 lg:h-40 lg:w-36 xl:h-48 xl:w-44" />
       <ol className="flex items-end gap-2">
         {steps.map((step, index) => {

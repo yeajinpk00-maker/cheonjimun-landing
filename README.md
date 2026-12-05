@@ -1,36 +1,278 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 천지문 랜딩페이지 + 7일 발자국 챌린지 신청
 
-## Getting Started
+시선추적 기반 국어 비문학 학습 앱 **천지문**을 소개하는 랜딩페이지와, 이벤트 신청 폼 + API를 구현했습니다.
 
-First, run the development server:
+- 배포: https://cheonjimun-landing-sand.vercel.app
+- 저장소: https://github.com/yeajinpk00-maker/cheonjimun-landing
+- 스택: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · zod 4 · Vitest 4
+
+| 페이지 | 역할 |
+|---|---|
+| `/` | 서비스 소개 — "천지문이 무엇인지" |
+| `/event` | 7일 발자국 챌린지 — "무엇을 하라는지" + 신청 폼 |
+| `POST /api/applications` | 신청 검증 API (저장하지 않음) |
+
+---
+
+## 1. 실행 방법
+
+**요구 환경**: Node.js 24 (`.nvmrc`)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 목적 | 명령 |
+|---|---|
+| 린트 | `npm run lint` |
+| 타입 검사 | `npm run typecheck` (`next typegen && tsc --noEmit`) |
+| 테스트 | `npm test` (`vitest run`, 한 번 실행 후 종료) |
+| 빌드 · 실행 | `npm run build && npm start` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+환경 변수는 필요 없습니다. API는 DB 없이 동작합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 2. 기획 의도
 
-To learn more about Next.js, take a look at the following resources:
+### 타깃
+중1~고3 중 **비문학 읽기가 막막하고 천지문을 처음 접하는 학생**입니다. 앱의 학년 선택 범위(중1~고3)에 맞췄습니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 목표
+1. 첫 화면에서 "무슨 앱인지" 바로 이해한다.
+2. 앱 설치 또는 "7일 발자국 챌린지" 신청으로 이어진다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 톤
+**차분하고 친근한 해요체, 짧은 문장**입니다. 앱 안의 문구 톤("읽는 힘, 한 칸 더!", "오늘도 한 걸음")에 맞췄습니다. 색은 앱과 같은 보라 계열 하나로 묶고, 앱 마스코트를 길잡이로 썼습니다. 확인되지 않은 기능이나 효과는 쓰지 않았습니다.
 
-## Deploy on Vercel
+### 이벤트: 7일 발자국 챌린지
+하루 한 지문을 읽어 7일 발자국을 채우는 챌린지입니다. 앱 홈의 "이번 주의 발자국 0/7일"과 같은 단위라서, 이벤트가 앱 경험으로 자연스럽게 이어집니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 3. 주요 결정과 이유
+
+### 메시지와 구성
+
+| 결정 | 이유 |
+|---|---|
+| `/`와 `/event` 두 페이지로 분리 | 과제의 "랜딩페이지"와 "이벤트 신청"이 각각 한 가지 목적에 집중하도록 했습니다. |
+| 첫 화면은 질문형 제목 + 시선 분석 리포트 예시 | "새 지문만 나오면, 왜 같은 실수를 할까요?"로 학생의 문제에서 시작하고, 해결 방식(어디서 멈추고 무엇을 다시 읽었는지)을 그림으로 바로 보여줍니다. |
+| `/`는 5개 화면 순서로 설득 | 문제 → 기능 → 시선추적 원리 → 학습 습관 → 신뢰(기술·수상) → 행동 순서입니다. |
+| 첫 화면 캐러셀 2장(서비스 / 이벤트) | 서비스 소개를 우선하면서도, 진행 중인 이벤트를 첫 화면에서 놓치지 않게 했습니다. |
+| 화면 단위 스크롤 (데스크톱, 높이 640px 이상) | 한 화면에 한 메시지만 보이게 합니다. 작은 화면에서는 내용이 잘리지 않도록 일반 스크롤을 씁니다. |
+| 상단 앱 메뉴(홈·나의 여정·탐색 등)는 표시용 | 앱의 정보 구조를 보여주되, 없는 페이지로 보내지 않도록 누르면 "준비 중" 안내를 띄웁니다. 실제 이동은 로고·푸터·본문 버튼이 맡습니다. |
+| 수치마다 출처 표기 | 기사에서 확인한 수치만 쓰고, 눈에 띄지 않는 ⓘ 버튼으로 출처를 보여줍니다. |
+
+### 모바일과 상호작용
+
+| 결정 | 이유 |
+|---|---|
+| 모바일 첫 화면 CTA를 맨 아래로 | 읽고 나서 누르는 흐름이 되도록 했습니다. 두 장의 버튼 높이를 맞춰, 넘겨도 버튼 위치가 튀지 않습니다. |
+| 모바일 캐러셀 탭 대신 점 표시 + 스와이프 안내 1회 | 위쪽을 덜 복잡하게 만들고, 옆에 이벤트 장이 있다는 사실은 처음 한 번만 손가락 안내로 알립니다. 먼저 넘긴 사람에게는 보이지 않습니다. |
+| 앱 버튼을 누르면 Google Play / App Store 선택 | 버튼 수를 늘리지 않고 두 스토어를 모두 안내합니다(데스크톱 팝오버, 모바일 바텀시트). 기기 자동 판별은 데스크톱에서 의미가 없어 쓰지 않았습니다. |
+| 모션 절제 | 반복 애니메이션은 마스코트 3종뿐이고, 나머지는 한 번만 움직입니다. `prefers-reduced-motion`이면 모두 멈춥니다. hover 효과는 마우스 환경에서만 적용됩니다. |
+| 접근성 | 본문 바로가기 링크, 캐러셀 키보드 이동(모바일은 tablist와 화살표 키), 입력마다 label, 오류는 `aria-invalid` + `aria-describedby`, 결과 안내는 `role="status"`/`role="alert"`. |
+
+### 신청 폼
+
+| 결정 | 이유 |
+|---|---|
+| 5개 필드(닉네임·이메일·학년·코스·개인정보 동의) | 이벤트 운영에 필요한 최소 정보이면서, 검증 유형(길이·형식·허용값·boolean)을 고르게 담았습니다. |
+| 학년은 select 대신 라디오 칩 | 6개 선택지를 한눈에 보고 한 번에 고를 수 있습니다. API 값(M1~H3)은 그대로입니다. |
+| 폼 상태 5종(대기·제출 중·성공·필드 오류·네트워크 오류) | 사용자가 지금 무슨 일이 일어나는지 항상 알 수 있게 했습니다. 제출 중 중복 제출을 막습니다. |
+| 만 14세 미만은 안내만 | 데모 범위입니다. 실서비스라면 법정대리인 동의 절차가 필요합니다. |
+
+---
+
+## 4. API 설계 — `POST /api/applications`
+
+요청을 검증하고 결과만 응답합니다. **저장하지 않습니다.**
+
+### 요청
+
+```json
+{
+  "nickname": "읽는새싹",
+  "email": "test@example.com",
+  "grade": "M2",
+  "course": "socratic_ai",
+  "privacyConsent": true
+}
+```
+
+| 필드 | 규칙 |
+|---|---|
+| `nickname` | 앞뒤 공백 제거 후 2~12자 |
+| `email` | 이메일 형식, 254자 이하 |
+| `grade` | `M1` `M2` `M3` `H1` `H2` `H3` 중 하나 |
+| `course` | `socratic_ai` `past_exam` 중 하나 |
+| `privacyConsent` | boolean `true`만 허용(문자열 `"true"`도 거부) |
+
+정의되지 않은 필드는 무시합니다.
+
+### 응답
+
+**성공 — 200**: 저장하지 않으므로 201 대신 200을 씁니다. 이메일은 응답에 넣지 않습니다.
+
+```json
+{
+  "ok": true,
+  "data": { "nickname": "읽는새싹", "grade": "M2", "course": "socratic_ai", "stored": false },
+  "message": "데모 신청이 확인되었습니다. 신청 정보는 저장되지 않습니다."
+}
+```
+
+**실패 — 공통 형식**
+
+```json
+{
+  "ok": false,
+  "error": { "code": "VALIDATION_ERROR", "message": "입력값을 확인해 주세요.", "fields": { "email": "이메일 형식을 확인해 주세요." } }
+}
+```
+
+### 처리 순서와 에러 코드
+
+| 순서 | 상황 | 상태 | `code` |
+|---|---|---|---|
+| 1 | Content-Type이 JSON이 아님 | 415 | `UNSUPPORTED_MEDIA_TYPE` |
+| 2 | 본문이 10KB(10,240바이트) 초과 | 413 | `PAYLOAD_TOO_LARGE` |
+| 3 | JSON 파싱 실패 | 400 | `INVALID_JSON` |
+| 4 | 본문이 객체가 아님(배열, null 등) | 400 | `INVALID_BODY` |
+| 5 | 필드 검증 실패 | 400 | `VALIDATION_ERROR` + `fields` |
+| — | 예상하지 못한 오류 | 500 | `INTERNAL_ERROR` |
+
+- **값싼 검사부터**: 본문을 읽기 전에 거를 수 있는 것(형식·크기)을 먼저 확인합니다.
+- **크기 제한은 두 번**: `Content-Length` 헤더로 먼저 거르고, 헤더가 없거나 거짓이어도 본문을 스트림으로 읽다가 한도를 넘으면 즉시 멈춥니다. 큰 본문을 메모리에 다 올리지 않습니다.
+- **필드 메시지는 화면에 그대로 쓸 수 있는 한국어 문장**이며, 필드마다 첫 번째 위반 하나만 응답합니다.
+- **500에는 내부 정보를 넣지 않고**, 로그에도 오류 이름만 남깁니다(오류 메시지에 이메일이 섞일 수 있어서).
+- 모든 API 응답에 `Cache-Control: no-store`, 모든 페이지·API에 보안 헤더 4종(`nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`)을 붙입니다.
+
+### 코드 구조
+
+FastAPI의 router → service → schema 분리처럼 나눴습니다.
+
+```
+app/api/applications/route.ts       HTTP 처리만 (형식 확인 → 파싱 → lib 호출 → 응답)
+lib/application/schema.ts           zod 스키마 — 서버(최종 판정)와 폼(즉시 피드백)이 함께 사용
+lib/application/validate-application.ts   본문 → 검증 결과 (순수 함수)
+lib/application/constants.ts        허용값·길이 상수
+lib/api/request-body.ts             크기 제한 읽기
+lib/api/response.ts                 성공/실패 응답 형식 통일
+lib/api/error-codes.ts              에러 코드 정의
+```
+
+검증 규칙은 zod 스키마 한 곳에만 있고, 타입은 `z.infer`로 만듭니다. 그래서 폼과 서버의 규칙이 어긋나지 않습니다.
+
+---
+
+## 5. 테스트
+
+`npm test` — Vitest, **95개**
+
+| 범위 | 파일 | 내용 |
+|---|---|---|
+| API | `tests/api/applications.test.ts` | `route.ts`의 `POST`를 직접 import해 `new Request()`로 호출합니다(서버 실행 없음). 정상 200, 415, 413, `INVALID_JSON`, `INVALID_BODY`, 필드별 `VALIDATION_ERROR`, 응답에 이메일이 없는지, `no-store` |
+| 스키마 | `tests/lib/schema.test.ts` | 경계값: 닉네임 1/2/12/13자, 공백만, 이메일 길이, `privacyConsent` 타입 |
+| 요청 처리 | `tests/lib/request-body.test.ts`, `tests/lib/submit-application.test.ts` | 크기 제한 스트림 읽기, 폼 제출 결과 처리 |
+| 컴포넌트 | `tests/components/*` | 신청 폼 상태, 스토어 선택 UI, 캐러셀, 앱 메뉴, 출처 팝오버, 플로팅 버튼, 본문 바로가기 |
+
+---
+
+## 6. CI/CD
+
+GitHub Actions 워크플로 하나(`.github/workflows/ci.yml`)로 검사와 배포를 처리합니다.
+
+```mermaid
+flowchart LR
+  A[push / PR] --> B[검사: lint → typecheck → test → build]
+  B -->|main push만| C[Vercel 빌드 → 배포]
+  C --> D[스모크 테스트: 배포 URL]
+```
+
+### 검사 항목
+
+| 단계 | 이유 |
+|---|---|
+| `npm ci` | lock 파일 그대로 설치해 로컬과 같은 의존성을 보장합니다. |
+| lint | 코드 규칙과 Next.js 권장 규칙 위반을 잡습니다. |
+| typecheck | `next typegen`으로 라우트 타입을 먼저 만든 뒤 `tsc --noEmit`을 돌립니다. |
+| test | API·스키마·컴포넌트 테스트 95개 |
+| build | 실제 배포 빌드가 되는지 확인합니다. |
+
+### 배포
+
+- **CI를 통과한 main push만 배포합니다.** Vercel의 Git 자동 배포는 `vercel.json`에서 끄고, Actions에서 Vercel CLI(`pull → build → deploy --prebuilt`)로 배포합니다. 검사에 실패한 코드가 배포될 길을 없애려는 선택입니다.
+- **배포 후 스모크 테스트**로 공개 URL에 실제 요청을 보내 확인합니다: `/` 200, `/event` 200, 없는 주소 404, 정상 신청 200, 빈 객체 400 `VALIDATION_ERROR`.
+- **그 밖의 설정**
+  - 권한은 `contents: read`만 줍니다.
+  - 시크릿은 env로만 넘깁니다.
+  - Vercel CLI 버전을 고정합니다.
+  - PR은 새 커밋이 오면 이전 실행을 취소하고, main은 배포가 끊기지 않도록 취소하지 않습니다.
+
+### 실제로 겪은 CI 실패
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| CI에서만 `LayoutProps` 타입 없음 | 이 타입은 `next dev`/`build`가 만드는데, 깨끗한 CI 환경에는 아직 없음 | typecheck 앞에 `next typegen` 추가 |
+| 스모크 테스트가 배포 도메인을 못 찾음 | Vercel이 실제 도메인에 `-sand` 접미사를 붙여, API로 조회한 값과 달랐음 | 공개 URL을 저장소 변수 `PRODUCTION_URL`로 고정 |
+
+---
+
+## 7. 폴더 구조
+
+```
+app/            페이지(섹션 조립만) · API route · 전역 스타일(디자인 토큰)
+components/     layout / ui(재사용) / home(/ 전용) / event(/event 전용)
+content/        화면 문구와 반복 목록 데이터 — 컴포넌트에서 문구를 분리
+hooks/          폼 상태·캐러셀·메뉴 등 클라이언트 로직
+lib/            React에 의존하지 않는 순수 TypeScript (검증·응답·요청 처리)
+tests/          api / lib / components
+types/          API 응답 타입
+public/         이미지(앱 캡처·마스코트)
+docs/           SPEC.md(기획·API 계약), STYLE_GUIDE.md(색·글자·간격·모션 규칙)
+scripts/        smoke-test.sh
+```
+
+- 서버 컴포넌트를 기본으로 하고, 상태가 필요한 곳(폼, 메뉴, 캐러셀, 카드 넘김, 스토어 선택, 출처 ⓘ, 플로팅 버튼, 본문 바로가기)만 클라이언트 컴포넌트로 만들었습니다.
+- 색·글자 크기·간격은 `globals.css`의 디자인 토큰만 씁니다.
+
+---
+
+## 8. 알려진 한계와 범위 밖
+
+- **저장하지 않음**: 과제 조건(DB 불필요)에 따라 저장하지 않습니다. 그래서 중복 신청 방지와 rate limit이 없습니다.
+- **CSP 미적용**: Next.js 인라인 스크립트와 충돌할 위험이 있어 이번 범위에서 뺐습니다. 대신 보안 헤더 4종을 적용했습니다.
+- **405 응답**: POST 외 메서드는 Next.js 기본 405 응답이라 `no-store`가 붙지 않습니다(보안 헤더는 붙습니다).
+- **태블릿(768×1024)**: 첫 화면 캐러셀 장 높이가 화면보다 조금 깁니다. 버튼은 화면 안에 있습니다.
+- **모바일 첫 화면 Tab 순서**: 화면에서는 출처 ⓘ가 버튼 위에 있지만, Tab은 버튼을 먼저 지납니다. 데스크톱 구조를 바꾸지 않으려고 CSS `order`로 배치를 바꾼 결과입니다.
+- **표시용 요소**: 상단 앱 메뉴, 챗봇, 보조 링크는 앱 구조를 보여주는 데모 요소입니다.
+- **범위 밖**: 이메일 발송, 로그인, 관리자 화면, 실제 앱 연동, 다국어
+
+---
+
+## 9. AI 도구 활용
+
+과제에서 허용한 AI 도구를 역할을 나눠 사용했습니다.
+
+| 역할 | 사용 방식 |
+|---|---|
+| 설계·리뷰 (Claude) | 기획·API 계약 정리, UI 시안 이미지, 단계별 작업 지시서 작성, 결과 검토 |
+| 구현 (Claude Code) | 지시서 범위 안에서 구현, 검증 명령 실행, 캡처와 측정값 보고 |
+
+- **규칙을 문서로 고정했습니다.** `docs/SPEC.md`(무엇을), `docs/STYLE_GUIDE.md`(어떻게 보이게), `CLAUDE.md`(코드 작성 규칙)를 먼저 쓰고, 문서와 다르게 구현해야 하면 멈추고 보고하게 했습니다.
+- **계획 → 승인 → 구현 → 검증 순서로 진행했습니다.** 모든 변경은 lint·typecheck·test·build 통과와 화면 확인 뒤에만 커밋했고, 한 커밋에 한 목적만 담았습니다.
+- 최종 판단(무엇을 만들고 무엇을 뺄지)은 직접 했습니다.
+
+---
+
+## 10. 출처
+
+| 내용 | 출처 |
+|---|---|
+| 기출 지문 600여 편 · 기출 문항 2,300여 개 · 6개 영역 | 전자신문 (2026.10.20) https://www.etnews.com/20261020000333 |
+| 누적 문해력 평가 데이터 30만 명 · 공급 교육기관 1,500여 곳 | 동행일보, ITWorld — 비주얼캠프 문해력 솔루션 전체 실적이며, 천지문 단독 수치가 아닙니다 |
+| MWC 2021 글로모어워즈 최우수상 | ITWorld (2023.04.03) https://www.itworld.co.kr/article/3550081/ |
+| 마스코트·앱 화면 이미지 | 천지문 앱 자산을 데모용으로 가공. 응원 마스코트는 SVG로 다시 그렸습니다 |
